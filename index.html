@@ -1,142 +1,1180 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CAIN-42 RSI Evidence Dashboard</title>
-<meta name="description" content="Every CAIN-42 recursive-self-improvement study, its sealed verdict and its OMEGA seal. Negatives included. Verify files in your browser.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAIN-42 AGI–RSI Superorganism · Live Interactive Evidence Portal &amp; Scientist Toolbox</title>
+  <meta name="description" content="CAIN-42 is an AGI-RSI superorganism — a governed collective intelligence running on a Byzantine trust fabric. AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+:root {
+  --bg: #050811;
+  --bg2: #0b1120;
+  --card: rgba(15, 23, 42, 0.84);
+  --card-border: rgba(56, 189, 248, 0.22);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--sans); color: var(--text);
+  background: radial-gradient(circle at 12% 10%, rgba(56,189,248,0.12), transparent 36%),
+              radial-gradient(circle at 88% 12%, rgba(167,139,250,0.12), transparent 38%),
+              radial-gradient(circle at 50% 90%, rgba(52,211,153,0.08), transparent 45%),
+              var(--bg);
+  min-height: 100vh; line-height: 1.55;
+}
+a { color: var(--cyan); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre { font-family: var(--mono); }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(5, 8, 17, 0.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(56,189,248,0.22);
+  padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--emerald); box-shadow: 0 0 14px var(--emerald);
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
+.brand h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.04em; font-weight: 700; }
+.brand span { font-size: 0.78rem; color: var(--muted); display: block; }
+.status-pill {
+  font-family: var(--mono); font-size: 0.72rem; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid rgba(251,191,36,0.45); background: rgba(251,191,36,0.11); color: var(--amber);
+  font-weight: 600;
+}
+.wrap { max-width: 1380px; margin: 0 auto; padding: 20px 22px 64px; }
+.honesty-banner {
+  background: linear-gradient(90deg, rgba(251,191,36,0.09), rgba(56,189,248,0.08));
+  border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 12px 16px;
+  font-size: 0.84rem; color: #cbd5e1; margin-bottom: 18px;
+}
+.honesty-banner strong { color: var(--amber); }
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
+  border-bottom: 1px solid rgba(148,163,184,0.16); padding-bottom: 12px;
+}
+.tab-btn {
+  background: rgba(15,23,42,0.75); color: var(--muted); border: 1px solid rgba(148,163,184,0.22);
+  padding: 9px 15px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.84rem;
+  transition: all 0.16s ease;
+}
+.tab-btn:hover { color: var(--text); border-color: var(--cyan); }
+.tab-btn.active {
+  background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(167,139,250,0.2));
+  color: #fff; border-color: var(--cyan); box-shadow: 0 0 18px rgba(56,189,248,0.18);
+}
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px 16px;
+}
+.kpi .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.kpi .val { font-size: 1.55rem; font-weight: 800; font-family: var(--mono); margin: 4px 0 2px; color: #fff; }
+.kpi .sub { font-size: 0.75rem; color: var(--muted); }
+.kpi.cyan .val { color: var(--cyan); }
+.kpi.emerald .val { color: var(--emerald); }
+.kpi.amber .val { color: var(--amber); }
+.kpi.violet .val { color: var(--violet); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; margin-bottom: 18px; }
+.card {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.card h2 { margin: 0 0 8px; font-size: 1.05rem; color: #f8fafc; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card h3 { margin: 14px 0 8px; font-size: 0.92rem; color: var(--cyan); }
+.card p.desc { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--mono);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em;
+}
+.b-pass { background: rgba(52,211,153,0.16); color: var(--emerald); border: 1px solid rgba(52,211,153,0.4); }
+.b-part { background: rgba(251,191,36,0.15); color: var(--amber); border: 1px solid rgba(251,191,36,0.4); }
+.b-fail { background: rgba(251,113,133,0.16); color: var(--rose); border: 1px solid rgba(251,113,133,0.4); }
+.b-pend { background: rgba(167,139,250,0.16); color: var(--violet); border: 1px solid rgba(167,139,250,0.4); }
+.b-info { background: rgba(56,189,248,0.15); color: var(--cyan); border: 1px solid rgba(56,189,248,0.35); }
+.controls-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+.chip {
+  background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.25); color: var(--text);
+  padding: 5px 11px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-family: var(--mono);
+}
+.chip.active, .chip:hover { border-color: var(--cyan); color: #fff; background: rgba(56,189,248,0.2); }
+input[type=text], input[type=number], select, textarea {
+  background: #070d1b; color: #f8fafc; border: 1px solid rgba(56,189,248,0.3); border-radius: 8px;
+  padding: 8px 11px; font-family: var(--mono); font-size: 0.82rem;
+}
+.btn {
+  background: linear-gradient(135deg, #0284c7, #7c3aed); color: #fff; border: none;
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.82rem;
+}
+.btn:hover { filter: brightness(1.12); }
+.table-wrap { overflow-x: auto; max-height: 480px; border: 1px solid rgba(148,163,184,0.15); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(148,163,184,0.12); }
+th { position: sticky; top: 0; background: #0c1426; color: var(--cyan); font-family: var(--mono); font-size: 0.73rem; text-transform: uppercase; cursor: pointer; }
+tr:hover td { background: rgba(56,189,248,0.06); }
+.repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.repo-card {
+  background: rgba(11,17,32,0.9); border: 1px solid rgba(56,189,248,0.22); border-radius: 12px; padding: 14px 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.repo-card h4 { margin: 0; font-size: 0.92rem; color: #fff; font-family: var(--mono); }
+.repo-card p { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.repo-links { display: flex; gap: 10px; font-size: 0.78rem; font-family: var(--mono); }
+pre.codebox {
+  background: #04070f; border: 1px solid rgba(56,189,248,0.22); border-radius: 10px;
+  padding: 12px 14px; overflow-x: auto; font-size: 0.77rem; color: #a5f3fc; max-height: 320px;
+}
+.chart-box { position: relative; height: 340px; width: 100%; }
+.chart-box-tall { position: relative; height: 420px; width: 100%; }
+.ticker-wrap {
+  overflow: hidden; white-space: nowrap; background: rgba(7, 13, 27, 0.92);
+  border-bottom: 1px solid rgba(56,189,248,0.18); padding: 7px 0; font-family: var(--mono); font-size: 0.74rem;
+}
+.ticker-track {
+  display: inline-block; padding-left: 100%;
+  animation: tickerScroll 42s linear infinite;
+}
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+.ticker-item { display: inline-block; margin-right: 36px; color: #cbd5e1; }
+.ticker-item strong { color: var(--emerald); }
+.ticker-item em { color: var(--amber); font-style: normal; }
+.hero-anim-card {
+  position: relative; overflow: hidden;
+  background: radial-gradient(circle at 20% 25%, rgba(56,189,248,0.14), rgba(15,23,42,0.92) 55%),
+              rgba(10,16,30,0.95);
+  border: 1px solid rgba(56,189,248,0.35); border-radius: 16px; padding: 16px 18px; margin-bottom: 18px;
+  box-shadow: 0 0 36px rgba(56,189,248,0.12);
+}
+.hero-anim-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: center; }
+@media (max-width: 900px) { .hero-anim-grid { grid-template-columns: 1fr; } }
+.hero-canvas-box {
+  background: rgba(4, 8, 18, 0.85); border: 1px solid rgba(56,189,248,0.22);
+  border-radius: 12px; padding: 8px; position: relative;
+}
+.hero-canvas-box canvas { width: 100%; height: 245px; display: block; }
+.kpi { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.kpi:hover { transform: translateY(-2px); border-color: var(--cyan); box-shadow: 0 6px 24px rgba(56,189,248,0.14); }
+footer {
+  margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(148,163,184,0.16);
+  font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+}
+</style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>CAIN-42 RSI Evidence Dashboard</h1>
-    <p class="status" id="status"></p>
-    <p class="lede">Every recursive-self-improvement study CAIN-42 has published, with the verdict exactly as sealed, its
-      OMEGA seal, and its evidence bundle on GitHub. Positive, partial and negative results are shown the same way.
-      Filter, sort and open any study, or check a bundle's file hashes yourself in this browser.</p>
-    <div class="ticker" aria-label="Newest OMEGA seals"><div class="ticker-track" id="ticker"></div></div>
-    <div class="pulse"><span class="dot"></span> <span id="pulse-text">loading sealed records…</span></div>
-    <nav>
-      <a href="#latest">Latest</a><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#series">Lines of work</a>
-      <a href="#studies">All studies</a><a href="#verify">Verify a bundle</a><a href="#toolbox">Toolbox</a>
-      <a href="#rules">How to read this</a>
-      <a href="https://github.com/cainstudio/cain-42-rsi-evidence">Evidence repo</a>
-    </nav>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <h1>CAIN-42 AGI–RSI SUPERORGANISM · INTERACTIVE RESEARCH PORTAL</h1>
+        <span>FIRME AI CORPORATION · Governed Collective Intelligence on a Byzantine Trust Fabric · Updated 2026-12-06T12:26:21Z</span>
+      </div>
+    </div>
+    <div class="status-pill">AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED</div>
+  </header>
+
+  <div class="ticker-wrap" aria-label="Live RSI Evidence Stream">
+    <div class="ticker-track" id="evidence-ticker"></div>
   </div>
-</header>
-<main class="wrap">
-  <section id="latest">
-    <h2>Latest sealed evidence</h2>
-    <p class="note">Newest OMEGA seals first. The page is rebuilt from the seal index every day and after every new seal.</p>
-    <div id="latest-list" class="feed"></div>
-  </section>
 
-  <section id="overview">
-    <h2>Overview</h2>
-    <div class="tiles" id="tiles"></div>
-    <div class="grid2">
-      <figure><figcaption>Studies by sealed verdict class</figcaption><div id="donut"></div><div class="legend" id="donut-legend"></div></figure>
-      <figure><figcaption>What each class means</figcaption>
-        <dl class="defs">
-          <dt><span class="sw c-VERIFIED_BOUNDED"></span>VERIFIED_BOUNDED</dt><dd>Preregistered SUPPORTED-class verdict, bounded substrate.</dd>
-          <dt><span class="sw c-PARTIAL"></span>PARTIAL</dt><dd>Some preregistered hypotheses held, others failed.</dd>
-          <dt><span class="sw c-NEGATIVE"></span>NEGATIVE</dt><dd>NOT_SUPPORTED. Published and kept.</dd>
-          <dt><span class="sw c-MEASURED"></span>MEASURED</dt><dd>A map or measurement, not a capability claim.</dd>
-          <dt><span class="sw c-REPORTED"></span>REPORTED</dt><dd>Sealed result with a study-specific verdict string.</dd>
-          <dt><span class="sw c-UNCLASSIFIED"></span>UNCLASSIFIED</dt><dd>The sealed record has no single overall verdict (results are per hypothesis); open the bundle.</dd>
-          <dt><span class="sw c-BUNDLE_ONLY"></span>BUNDLE_ONLY</dt><dd>Sealed bundle on GitHub not linked to a study row.</dd>
-        </dl>
-      </figure>
-    </div>
-  </section>
-
-  <section id="timeline">
-    <h2>Seals over time</h2>
-    <p class="note">Cumulative OMEGA seals of studies in this dashboard, by seal date. Hover for counts.</p>
-    <div id="timeline-chart" class="chart"></div>
-  </section>
-
-  <section id="series">
-    <h2>Lines of work</h2>
-    <p class="note">Studies per line, split by verdict class. Click a bar to filter the table.</p>
-    <div id="series-chart" class="chart"></div>
-  </section>
-
-  <section id="studies">
-    <h2>All studies</h2>
-    <div class="controls">
-      <input id="q" type="search" placeholder="Search id, verdict or bundle…" aria-label="Search">
-      <select id="fclass" aria-label="Class"><option value="">All classes</option></select>
-      <select id="fseries" aria-label="Line"><option value="">All lines</option></select>
-      <label><input type="checkbox" id="fgh"> on GitHub only</label>
-      <button id="reset">Reset</button>
-      <button id="csv">Download CSV</button>
-      <span id="count" class="note"></span>
-    </div>
-    <div class="tablewrap">
-      <table id="t">
-        <thead><tr>
-          <th data-k="id">Study</th><th data-k="class">Class</th><th data-k="verdict">Sealed verdict</th>
-          <th data-k="seal_number">Seal</th><th data-k="sealed_at">Sealed</th><th data-k="files">Files</th>
-          <th>Evidence</th><th></th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <div id="more"></div>
-  </section>
-
-  <section id="verify">
-    <h2>Verify a bundle in your browser</h2>
-    <p class="note">Fetches the bundle's own <code>SHA256SUMS</code> (or manifest) from GitHub, hashes every listed
-      file with WebCrypto SHA-256, and compares the bundle's <code>MERKLE_ROOT.txt</code> with the root recorded in its
-      OMEGA seal. Nothing is sent anywhere. This checks file integrity, not whether the claim is true. For the full
-      check, run the bundle's own verifier (command below).</p>
-    <div class="controls">
-      <input id="vb" list="bundles" placeholder="bundle name, e.g. ksr81-autonomous-invention-meta-improvement-2026-12-06" aria-label="Bundle">
-      <datalist id="bundles"></datalist>
-      <button id="vgo">Verify</button>
-    </div>
-    <pre id="vout" class="out" aria-live="polite"></pre>
-  </section>
-
-  <section id="toolbox">
-    <h2>Toolbox for RSI scientists</h2>
-    <div class="grid2">
-      <div class="card">
-        <h3>Paired-design power and MDE</h3>
-        <p class="note">Two-sided paired t-test, normal approximation (the decidability rule CAIN-42 uses: no MDE, no seal).</p>
-        <label>SD of paired differences <input id="psd" type="number" step="0.01" value="0.15"></label>
-        <label>Paired units n <input id="pn" type="number" value="40"></label>
-        <label>SESOI <input id="pses" type="number" step="0.01" value="0.05"></label>
-        <label>α <input id="palpha" type="number" step="0.005" value="0.05"></label>
-        <label>Power <input id="ppow" type="number" step="0.05" value="0.8"></label>
-        <pre id="pout" class="out"></pre>
+  <main class="wrap">
+    <div class="hero-anim-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <div>
+          <strong style="color:#fff;font-size:0.95rem;letter-spacing:0.03em">LIVE RSI EVIDENCE ENGINE VISUALIZATION</strong>
+          <span style="font-size:0.78rem;color:var(--muted);margin-left:10px">Animated directly from sealed KSR-81R confirmatory trajectories &amp; Micro-IR discoveries</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="badge b-pass" id="anim-live-stage">STAGE: INITIALIZING</span>
+          <button class="chip" onclick="replayHeroAnimation()">Replay Gen 1&rarr;10</button>
+        </div>
       </div>
-      <div class="card">
-        <h3>Reproduce any bundle</h3>
-<pre class="out">git clone --depth 1 https://github.com/cainstudio/cain-42-rsi-evidence
-cd cain-42-rsi-evidence
-pip install cryptography
-python3 verify_all.py                     # every bundle: hashes, Merkle vs seal, verifiers
-B=bundles/&lt;bundle-name&gt;
-python3 -I $B/verify_offline.py $B        # one bundle's own verifier</pre>
-        <h3>Machine-readable data</h3>
-        <p><a href="data.json">data.json</a>: every row on this page (study, sealed verdict, class, seal, Merkle root,
-          bundle). The study index and the seal index it is built from live in the evidence repo.</p>
+      <div class="hero-anim-grid">
+        <div class="hero-canvas-box">
+          <canvas id="rsi-loop-canvas" width="680" height="245"></canvas>
+        </div>
+        <div class="hero-canvas-box">
+          <canvas id="rsi-curve-canvas" width="540" height="245"></canvas>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section id="rules">
-    <h2>How to read this</h2>
-    <ul id="rules-list"></ul>
-    <h3>Standing bottlenecks</h3>
-    <ul id="bottlenecks"></ul>
-  </section>
-</main>
-<footer class="wrap"><p id="foot"></p></footer>
-<script src="app.js"></script>
+    <div class="honesty-banner">
+      <strong>SCIENTIFIC HONESTY &amp; SCOPE DISCLOSURE:</strong>
+      <strong>CAIN-42 is an AGI–RSI superorganism — a governed collective intelligence running on a Byzantine trust fabric.</strong>
+      Mandatory status: <strong>AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED</strong>.
+      Superorganism capability is <em>not supported by E155</em> (sealed, preregistered); E356 supports only governed collective correctness under Byzantine error.
+      Cryptographic OMEGA seals prove <em>artifact integrity</em>, not scientific truth. External blinded novelty judging and independent external reproduction remain <strong>PENDING</strong> until outside parties complete them.
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="showTab('overview', this)">1. Live Daily Evidence Feed</button>
+      <button class="tab-btn" onclick="showTab('ksr81r', this)">2. KSR-81R Charts &amp; Forest Plot</button>
+      <button class="tab-btn" onclick="showTab('sandbox', this)">3. Live Micro-IR AST Sandbox</button>
+      <button class="tab-btn" onclick="showTab('toolbox', this)">4. RSI Scientist Toolbox</button>
+      <button class="tab-btn" onclick="showTab('diagrams', this)">5. Architecture &amp; Causal Diagrams</button>
+      <button class="tab-btn" onclick="showTab('negatives', this)">6. Negative Results &amp; Honesty Ledger</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW & DAILY FEED -->
+    <section id="tab-overview" class="panel active">
+      <div class="kpi-grid" id="kpi-strip"></div>
+
+      <div class="card">
+        <h2>
+          <span>Multi-Repository CAIN-42 RSI Evidence Ecosystem (Live GitHub &amp; GitHub Pages)</span>
+          <span class="badge b-info" id="repo-count-badge"></span>
+        </h2>
+        <p class="desc">Explore dedicated repositories for each sealed experiment, clean-room offline verifier, blinded external review kit, and interactive RSI scientist workbench.</p>
+        <div class="repo-grid" id="repo-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Daily AGI–RSI Superorganism Evidence Ledger (All Sealed &amp; Active Records)</span>
+          <span class="badge b-pass" id="daily-count-badge"></span>
+        </h2>
+        <p class="desc">Live index built directly from workspace <code>rsi-record.json</code> + KSR-81R + KSR-81 + KSR-80. Filter by verdict or search any study ID, OMEGA seal, or metric.</p>
+        <div class="controls-row">
+          <input type="text" id="daily-search" placeholder="Search study ID, OMEGA seal, metric..." style="min-width:260px" oninput="renderDailyTable()" />
+          <button class="chip active" onclick="setDailyFilter('ALL', this)">ALL</button>
+          <button class="chip" onclick="setDailyFilter('PASS', this)">SUPPORTED / PASS</button>
+          <button class="chip" onclick="setDailyFilter('PARTIAL', this)">PARTIAL</button>
+          <button class="chip" onclick="setDailyFilter('NULL', this)">NOT_SUPPORTED / NULL</button>
+          <button class="chip" onclick="setDailyFilter('PENDING', this)">PENDING</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Study ID</th>
+                <th>Verdict</th>
+                <th>OMEGA Seal</th>
+                <th>Measured Result / Falsifier</th>
+                <th>Evidence Bundle</th>
+              </tr>
+            </thead>
+            <tbody id="daily-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KSR-81R CHARTS & FOREST PLOT -->
+    <section id="tab-ksr81r" class="panel">
+      <div class="card">
+        <h2>
+          <span>KSR-81R: 16-Arm Controlled Comparison (n = 40 Disjoint Confirmatory Seeds × 10 Gens)</span>
+          <span class="badge b-pass" id="ksr81r-primary-badge"></span>
+        </h2>
+        <p class="desc">Switch metrics below to compare all 16 executable arms across overall held-out capability, Tier 3–4 composite tasks, empty-library pure inventor ability, unseen 4th-domain (<code>dynamic</code>) transfer, compounding, and compute efficiency.</p>
+        <div class="controls-row" id="metric-chips">
+          <button class="chip active" onclick="switchArmMetric('final_all_solve_rate', 'Held-Out All Tasks Solve Rate', this)">All Held-Out</button>
+          <button class="chip" onclick="switchArmMetric('final_tier34_solve_rate', 'Hard Tier 3–4 Composite Solve Rate', this)">Tier 3–4 Composite</button>
+          <button class="chip" onclick="switchArmMetric('inventor_only_solve_rate', 'Empty-Library Pure Inventor Solve Rate', this)">Inventor-Only (Empty Lib)</button>
+          <button class="chip" onclick="switchArmMetric('transfer_dynamic_rate', 'Unseen 4th-Domain (Dynamic) Transfer Rate', this)">Unseen Dynamic Transfer</button>
+          <button class="chip" onclick="switchArmMetric('compounding_delta', 'Generational Compounding (Late − Early Fresh)', this)">Compounding Delta</button>
+          <button class="chip" onclick="switchArmMetric('ops_per_invention_mean', 'Mean eval_ops per Validated Invention (Lower = Better)', this)">Ops / Invention</button>
+        </div>
+        <div class="chart-box-tall"><canvas id="chart-arms"></canvas></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2><span>10-Generation Compounding Trajectory</span><span class="badge b-info">Fresh Held-Out Tasks</span></h2>
+          <p class="desc">Mean fresh-task solve rate per generation (Gens 1–3: Tiers 1–2; Gens 4–6: Tiers 1–3; Gens 7–10: Tiers 2–4). Recursive inheritance + meta-improvement climbs even as task difficulty increases.</p>
+          <div class="chart-box"><canvas id="chart-gens"></canvas></div>
+        </div>
+        <div class="card">
+          <h2><span>Compute-Efficiency Frontier (Total eval_ops vs Solve Rate)</span><span class="badge b-pass">Strict Compute Parity</span></h2>
+          <p class="desc"><code>FULL_RECURSIVE_META</code> (including ALL meta-probe ops!) sits strictly up-and-left of both 2× and 3× brute-force nonrecursive controls.</p>
+          <div class="chart-box"><canvas id="chart-frontier"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>Forest Plot — All 14 Preregistered Holm-Bonferroni Primary Contrasts</span><span class="badge b-info">95% Paired-t CIs · SESOI = 0.05</span></h2>
+        <p class="desc">Every rate contrast (P1–P13) plotted with exact paired-t 95% confidence intervals against the preregistered SESOI dashed line (<code>+0.05</code>). Efficiency contrast P14 is shown in the full statistical table below.</p>
+        <div id="forest-svg-wrap" style="overflow-x:auto"></div>
+        <h3>Complete Primary Contrasts Statistical Table</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Contrast</th><th>Treat</th><th>Ctrl</th><th>Diff</th><th>95% CI</th><th>p</th><th>p (Holm)</th><th>MDE80</th><th>Gate</th></tr>
+            </thead>
+            <tbody id="primary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2><span>Second-Order Meta-Improver Lever Adoptions (40 Seeds)</span><span class="badge b-violet">7 Executable Levers</span></h2>
+          <p class="desc">Validated online adoptions on fresh out-of-sample meta-probe tasks (disjoint seed namespace) across 160 meta-decision steps.</p>
+          <div class="chart-box"><canvas id="chart-levers"></canvas></div>
+        </div>
+        <div class="card">
+          <h2><span>Phase 12 Separate 13-Category Scientific Verdicts</span><span class="badge b-pend">External Gates Separate</span></h2>
+          <p class="desc">Mechanical verdicts computed strictly from preregistered gates. Internal PASS never upgrades external novelty or reproduction.</p>
+          <div class="table-wrap" style="max-height:340px">
+            <table>
+              <thead><tr><th>Category</th><th>Verdict</th></tr></thead>
+              <tbody id="verdicts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE MICRO-IR AST SANDBOX -->
+    <section id="tab-sandbox" class="panel">
+      <div class="card">
+        <h2>
+          <span>Live In-Browser Micro-IR AST Primitive Sandbox &amp; V0 Boundary Demonstrator</span>
+          <span class="badge b-pass">100% Client-Side Execution</span>
+        </h2>
+        <p class="desc">Select any genuinely invented Micro-IR AST primitive from KSR-81R's sealed registry, inspect its raw JSON AST, edit the live input (vector, sequence, graph, or parameter), and execute it in your browser side-by-side against frozen <code>V0</code> local operators.</p>
+        <div class="controls-row">
+          <select id="prim-select" style="min-width:340px" onchange="selectPrimitive()"></select>
+          <button class="btn" onclick="runSandbox()">Execute Micro-IR AST Live</button>
+          <button class="chip" onclick="randomizeSandboxInput()">Randomize Larger Input (N=14)</button>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3>Discovered Micro-IR AST (Pure JSON)</h3>
+            <pre class="codebox" id="prim-ast-box"></pre>
+            <div id="prim-meta-info" style="font-size:0.8rem;color:var(--muted);margin-top:8px"></div>
+          </div>
+          <div>
+            <h3>Live Input (Editable JSON)</h3>
+            <textarea id="sandbox-input" rows="5" style="width:100%"></textarea>
+            <h3>Live Micro-IR Output vs Frozen V0 Local Ops</h3>
+            <pre class="codebox" id="sandbox-output"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RSI SCIENTIST TOOLBOX -->
+    <section id="tab-toolbox" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2><span>Statistical Power, MDE80 &amp; Holm-Bonferroni Calculator</span><span class="badge b-info">Exact Student-t</span></h2>
+          <p class="desc">Design powered RSI experiments before preregistration. Computes exact two-sided Student-t p-value, 95% CI, MDE at 80% power, required N, and Bonferroni/Holm-adjusted threshold.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+            <label style="font-size:0.78rem;color:var(--muted)">Observed Diff<br><input id="calc-diff" type="number" step="0.01" value="0.25" style="width:100%" oninput="runStatCalc()"/></label>
+            <label style="font-size:0.78rem;color:var(--muted)">Paired SD<br><input id="calc-sd" type="number" step="0.01" value="0.10" style="width:100%" oninput="runStatCalc()"/></label>
+            <label style="font-size:0.78rem;color:var(--muted)">Seeds (N)<br><input id="calc-n" type="number" step="1" value="40" style="width:100%" oninput="runStatCalc()"/></label>
+            <label style="font-size:0.78rem;color:var(--muted)">SESOI<br><input id="calc-sesoi" type="number" step="0.01" value="0.05" style="width:100%" oninput="runStatCalc()"/></label>
+            <label style="font-size:0.78rem;color:var(--muted)">Family Contrasts (m)<br><input id="calc-m" type="number" step="1" value="14" style="width:100%" oninput="runStatCalc()"/></label>
+            <label style="font-size:0.78rem;color:var(--muted)">Alpha<br><input id="calc-alpha" type="number" step="0.01" value="0.05" style="width:100%" oninput="runStatCalc()"/></label>
+          </div>
+          <pre class="codebox" id="stat-calc-out"></pre>
+        </div>
+
+        <div class="card">
+          <h2><span>In-Browser WebCrypto SHA-256 Evidence Verifier</span><span class="badge b-pass">Zero Server Trust</span></h2>
+          <p class="desc">Verify any KSR-81R JSON or text payload locally in your browser using <code>crypto.subtle.digest('SHA-256')</code> against the published KSR-81R manifest hashes.</p>
+          <textarea id="hash-input" rows="6" style="width:100%" placeholder="Paste any JSON / file text or drop a file below to compute SHA-256 and check against MANIFEST.sha256..."></textarea>
+          <div class="controls-row" style="margin-top:10px">
+            <input type="file" id="hash-file" onchange="hashUploadedFile()" style="font-size:0.78rem" />
+            <button class="btn" onclick="hashTextArea()">Compute SHA-256</button>
+          </div>
+          <pre class="codebox" id="hash-out">Ready. Select a file or paste text above.</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><span>One-Command Independent Clean-Room Verification &amp; Reproduction</span><span class="badge b-pend">External Reproduction: PENDING</span></h2>
+        <p class="desc">Every CAIN-42 RSI bundle ships with a zero-dependency Python 3 stdlib verifier (no CAIN imports). Run these commands locally on a clean checkout to independently re-verify every hash, Merkle root, Micro-IR primitive, and Holm-corrected contrast.</p>
+        <pre class="codebox">git clone https://github.com/cainstudio/cain-42-ksr81r-autonomous-invention.git
+cd cain-42-ksr81r-autonomous-invention
+python3 -I evidence/verify_ksr81r_offline.py evidence/
+
+# Optional: full end-to-end re-execution from raw source (40 seeds x 10 gens x 16 arms, $0 API):
+python3 src/domains.py
+python3 src/run_confirm.py --workers 6</pre>
+      </div>
+    </section>
+
+    <!-- TAB 5: ARCHITECTURE & CAUSAL DIAGRAMS -->
+    <section id="tab-diagrams" class="panel">
+      <div class="card">
+        <h2><span>The CAIN-42 Recursive Self-Improvement (RSI) Loop Implemented in KSR-81R</span><span class="badge b-info">Mermaid Live</span></h2>
+        <div class="mermaid">
+flowchart LR
+  A["1. DISCOVER LIMITATIONS<br/>Frozen V0 = 0/40 Tasks"] --> B["2. BLACK-BOX DIAGNOSIS<br/>Observable I/O Probes<br/>Zero Ground-Truth Leakage"]
+  B --> C["3. INVENT MICRO-IR AST<br/>SEQ_SCAN · FIXPOINT_ITER<br/>WINDOW · 2-STAGE COMPOSE"]
+  C --> D["4. TEST &amp; VERIFY<br/>Size Extrapolation + Adversarial<br/>Anti-Wrapper Cl2(V0) Gate"]
+  D --> E["5. INHERIT &amp; TRANSFER<br/>Object Library + Lifted Schemas<br/>Unseen Dynamic Domain"]
+  E --> F["6. IMPROVE THE IMPROVER<br/>7-Lever Executable MetaStrategy<br/>Fresh Probe LCB + Rollback"]
+  F -->|"Next Generation"| A
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2><span>7-Moat Byzantine Trust Fabric Enforcement Pipeline</span><span class="badge b-pass">NO AUTH -> NO EXEC</span></h2>
+          <div class="mermaid">
+flowchart TD
+  P["AGENT PROPOSES"] --> C["CAIN-42 DECIDES<br/>7-Moat Trust Control Plane"]
+  C --> M["MCPGATE ENFORCES<br/>Default-Deny Boundary"]
+  M --> W["WORKER EXECUTES<br/>Bounded Capability Token"]
+  W --> V["INDEPENDENT AGENT VERIFIES<br/>Clean-Room Offline Verifier"]
+  V --> X["CLAWX &amp; OMEGA PRESERVE<br/>Hash-Chained Merkle Seal"]
+          </div>
+        </div>
+        <div class="card">
+          <h2><span>KSR-71 to KSR-81R Scientific Lineage &amp; Falsification Trail</span><span class="badge b-violet">Full Lineage</span></h2>
+          <div class="mermaid">
+flowchart TD
+  K71["KSR-71: 411/500 Cumulative<br/>Efficiency Confirmed"] --> K76["KSR-76: Failure-Directed<br/>3-Rung Compounding -> Plateau"]
+  K76 --> K78["KSR-78: Core 10/10 PASS<br/>Second-Order FAIL"]
+  K78 --> K80["KSR-80: Portfolio PASS<br/>META_FROZEN > FULL · Open Stalled"]
+  K80 --> K81["KSR-81 (OMEGA-000002015)<br/>Invention PASS · Meta INVALID_NO_HEADROOM"]
+  K81 --> K81R["KSR-81R: Micro-IR Beyond V0<br/>7-Lever Meta Beats FROZEN_META<br/>Non-Ceiling 4th-Domain Transfer"]
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: NEGATIVE RESULTS & HONESTY LEDGER -->
+    <section id="tab-negatives" class="panel">
+      <div class="card">
+        <h2><span>Published Negative Results, Nulls, Plateaus &amp; Scope Boundaries</span><span class="badge b-fail">Demand 10: Anti-Self-Deception</span></h2>
+        <p class="desc">CAIN-42 preserves negative results, failed hypotheses, and nulls permanently on the public record. Every breakthrough claim must survive attempts to disprove it.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Study</th><th>Outcome Class</th><th>Exact Negative / Null / Limitation Finding</th><th>Disposition</th></tr>
+            </thead>
+            <tbody id="negatives-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>FIRME AI CORPORATION</strong> (California) · Founder Vincent Noriega &amp; two co-founders · CAIN-42 AGI–RSI Superorganism</div>
+      <div><code>AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED</code> · External Reproduction: <code>PENDING</code></div>
+    </footer>
+  </main>
+
+  <script>
+    const DATA = {"generated_utc":"2026-12-06T12:26:21Z","status_line":"AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED","ksr81r":{"schema":"cain42.ksr81r.final_report.v1","study":"KSR-81R","generated_utc":"2026-12-06T12:04:52Z","status_line":"AGI: NOT ESTABLISHED \u00b7 RSI: EXPERIMENTAL \u00b7 LEVEL E: NOT ESTABLISHED","overall":"PASS_INTERNAL_PENDING_EXTERNAL","external_novelty":"PENDING","external_reproduction":"PENDING","supersedes_preserved":"KSR-81 (OMEGA-000002015, preserved untouched)","prereg_sha256":"55475a35a52827d309a64272b4419c26573bb3ee3d4d28068a5ee24b7e1e345f","design":{"alpha":0.05,"api_budget_ceiling_usd":5.0,"arms":["FULL_RECURSIVE_META","FROZEN_META","FIRST_ORDER_ONLY","NO_META","RESET_META","RANDOM_META_CHANGE","HUMAN_DESIGNED_META","COMPUTE_MATCHED_NONRECURSIVE","LARGER_BUDGET_NONRECURSIVE","NO_FAILURE_DIAGNOSIS","RANDOM_DIAGNOSIS","SHUFFLED_FAILURE_MEMORY","NO_FAILURE_MEMORY","OBJECT_KNOWLEDGE_ONLY","STRATEGY_KNOWLEDGE_ONLY","FROZEN_V0_BASELINE"],"base_eval_budget_ops":260,"compute_matched_multiplier":2,"confirmatory_seeds":[1000,1001,1002,1003,1004,1005,1006,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1039],"expected_api_calls":0,"generations":10,"held_out_transfer_domain":"dynamic","larger_budget_multiplier":3,"meta_step_schedule":[2,4,6,8],"multiple_testing":"Holm-Bonferroni across all 14 primary contrasts","n_arms":16,"n_seeds":40,"pilot_seeds_excluded":[0,1,2,3,4,5],"sesoi_efficiency_ops":100.0,"sesoi_rate":0.05,"shared_task_draws_per_seed_gen":true,"target_power":0.8,"test_statistic":"two-sided paired Student-t across 40 seeds (df=39)","train_domains":["algebraic","graph","sequential"]},"primary_pass_count":14,"primary_total":14,"primary_contrasts":{"P1_meta_vs_frozen_all":{"id":"P1_meta_vs_frozen_all","a":"FULL_RECURSIVE_META","b":"FROZEN_META","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.53,"mean_diff":0.19583333333333336,"sd_diff":0.09731070454669014,"se":0.015386173354162187,"t_stat":12.727877739682269,"df":39,"p":1.8257174634596087e-15,"ci95":[0.16471186019576184,0.22695480647090488],"cohens_dz":2.012454171877582,"mde80":0.04407079974207484,"sesoi":0.05,"wins_a":39,"wins_b":1,"ties":0,"p_holm":1.0954304780757652e-14,"pass":true},"P2_meta_vs_frozen_inventor":{"id":"P2_meta_vs_frozen_inventor","a":"FULL_RECURSIVE_META","b":"FROZEN_META","metric":"inventor_only_solve_rate","n":40,"mean_a":0.8625,"mean_b":0.3875,"mean_diff":0.475,"sd_diff":0.14506223353653133,"se":0.022936353022335064,"t_stat":20.70948243329933,"df":39,"p":1.201308042340682e-22,"ci95":[0.4286068470029709,0.521393152997029],"cohens_dz":3.2744566826235975,"mde80":0.06569686936403969,"sesoi":0.05,"wins_a":40,"wins_b":0,"ties":0,"p_holm":1.681831259276955e-21,"pass":true},"P3_meta_vs_frozen_transfer":{"id":"P3_meta_vs_frozen_transfer","a":"FULL_RECURSIVE_META","b":"FROZEN_META","metric":"transfer_dynamic_rate","n":40,"mean_a":0.5925,"mean_b":0.2975,"mean_diff":0.295,"sd_diff":0.1413306724471336,"se":0.02234634140880726,"t_stat":13.201266131364706,"df":39,"p":5.709913249597073e-16,"ci95":[0.24980025813636972,0.3401997418636302],"cohens_dz":2.0873034486576025,"mde80":0.06400689206645203,"sesoi":0.05,"wins_a":37,"wins_b":1,"ties":2,"p_holm":4.889054875419778e-15,"pass":true},"P4_meta_vs_first_order_all":{"id":"P4_meta_vs_first_order_all","a":"FULL_RECURSIVE_META","b":"FIRST_ORDER_ONLY","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.5066666666666666,"mean_diff":0.21916666666666668,"sd_diff":0.10483673373746791,"se":0.01657614305315077,"t_stat":13.221813178368281,"df":39,"p":5.432283194910865e-16,"ci95":[0.18563825262383238,0.252695080709501],"cohens_dz":2.0905522220436943,"mde80":0.047479244135370094,"sesoi":0.05,"wins_a":40,"wins_b":0,"ties":0,"p_holm":4.889054875419778e-15,"pass":true},"P5_meta_vs_reset_meta_all":{"id":"P5_meta_vs_reset_meta_all","a":"FULL_RECURSIVE_META","b":"RESET_META","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.5,"mean_diff":0.22583333333333333,"sd_diff":0.1047279748584337,"se":0.016558946764475026,"t_stat":13.638145985095386,"df":39,"p":1.999869677444808e-16,"ci95":[0.1923397020674618,0.25932696459920485],"cohens_dz":2.1563802187391103,"mde80":0.04742998860073577,"sesoi":0.05,"wins_a":38,"wins_b":2,"ties":0,"p_holm":1.9998696774448077e-15,"pass":true},"P6_meta_vs_random_meta_all":{"id":"P6_meta_vs_random_meta_all","a":"FULL_RECURSIVE_META","b":"RANDOM_META_CHANGE","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.6016666666666667,"mean_diff":0.12416666666666669,"sd_diff":0.1129726538274662,"se":0.017862544970426605,"t_stat":6.951230458607,"df":39,"p":2.5004343240858537e-08,"ci95":[0.08803625914624101,0.16029707418709238],"cohens_dz":1.0990860394967457,"mde80":0.05116390048098109,"sesoi":0.05,"wins_a":33,"wins_b":4,"ties":3,"p_holm":7.501302972257561e-08,"pass":true},"P7_full_vs_compute_matched_all":{"id":"P7_full_vs_compute_matched_all","a":"FULL_RECURSIVE_META","b":"COMPUTE_MATCHED_NONRECURSIVE","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.3875,"mean_diff":0.3383333333333333,"sd_diff":0.11804436849961518,"se":0.01866445347075085,"t_stat":18.12714922853418,"df":39,"p":1.342196820165669e-20,"ci95":[0.3005809127706017,0.3760857538960649],"cohens_dz":2.866153952396605,"mde80":0.053460816557238416,"sesoi":0.05,"wins_a":40,"wins_b":0,"ties":0,"p_holm":1.7448558662153698e-19,"pass":true},"P8_full_vs_larger_budget_all":{"id":"P8_full_vs_larger_budget_all","a":"FULL_RECURSIVE_META","b":"LARGER_BUDGET_NONRECURSIVE","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.47416666666666674,"mean_diff":0.25166666666666665,"sd_diff":0.10376117658537691,"se":0.016406082535436184,"t_stat":15.339839119002436,"df":39,"p":4.1229956791364736e-18,"ci95":[0.21848223248887036,0.28485110084446297],"cohens_dz":2.4254415278299195,"mde80":0.04699213776735262,"sesoi":0.05,"wins_a":40,"wins_b":0,"ties":0,"p_holm":4.9475948149637686e-17,"pass":true},"P9_diag_vs_no_diag_all":{"id":"P9_diag_vs_no_diag_all","a":"FULL_RECURSIVE_META","b":"NO_FAILURE_DIAGNOSIS","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.6508333333333333,"mean_diff":0.07500000000000001,"sd_diff":0.12715380909784485,"se":0.020104782495771478,"t_stat":3.7304556771889636,"df":39,"p":0.0006074099772668747,"ci95":[0.03433423899649413,0.1156657610035059],"cohens_dz":0.589836832511148,"mde80":0.057586368152379566,"sesoi":0.05,"wins_a":26,"wins_b":8,"ties":6,"p_holm":0.0006074099772668747,"pass":true},"P10_diag_vs_rand_diag_all":{"id":"P10_diag_vs_rand_diag_all","a":"FULL_RECURSIVE_META","b":"RANDOM_DIAGNOSIS","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.6533333333333333,"mean_diff":0.07250000000000002,"sd_diff":0.10618682133692971,"se":0.01678961064590319,"t_stat":4.318146592499491,"df":39,"p":0.00010458343248018808,"ci95":[0.03853980699558336,0.10646019300441668],"cohens_dz":0.6827589251396674,"mde80":0.04809068190583234,"sesoi":0.05,"wins_a":28,"wins_b":7,"ties":5,"p_holm":0.00020916686496037616,"pass":true},"P11_transfer_full_vs_obj_only":{"id":"P11_transfer_full_vs_obj_only","a":"FULL_RECURSIVE_META","b":"OBJECT_KNOWLEDGE_ONLY","metric":"transfer_dynamic_rate","n":40,"mean_a":0.5925,"mean_b":0.3075,"mean_diff":0.285,"sd_diff":0.1369072304284538,"se":0.0216469338149712,"t_stat":13.165836900323113,"df":39,"p":6.223098128669417e-16,"ci95":[0.2412149435258265,0.32878505647417344],"cohens_dz":2.081701595365614,"mde80":0.062003570558463346,"sesoi":0.05,"wins_a":39,"wins_b":0,"ties":1,"p_holm":4.889054875419778e-15,"pass":true},"P12_transfer_strat_only_vs_frozen":{"id":"P12_transfer_strat_only_vs_frozen","a":"STRATEGY_KNOWLEDGE_ONLY","b":"FROZEN_META","metric":"transfer_dynamic_rate","n":40,"mean_a":0.585,"mean_b":0.2975,"mean_diff":0.2875,"sd_diff":0.147087101353638,"se":0.023256512735476582,"t_stat":12.36212854739111,"df":39,"p":4.566113683363161e-15,"ci95":[0.2404592628582381,0.33454073714176186],"cohens_dz":1.9546241468772343,"mde80":0.06661390664670641,"sesoi":0.05,"wins_a":39,"wins_b":1,"ties":0,"p_holm":2.2830568416815802e-14,"pass":true},"P13_compounding_vs_nonrec":{"id":"P13_compounding_vs_nonrec","a":"FULL_RECURSIVE_META","b":"COMPUTE_MATCHED_NONRECURSIVE","metric":"compounding_delta","n":40,"mean_a":0.43194444444444446,"mean_b":0.051388888888888894,"mean_diff":0.3805555555555556,"sd_diff":0.16951507098460258,"se":0.02680268610182329,"t_stat":14.198411088718,"df":39,"p":5.378686281242842e-17,"ci95":[0.3263420057448089,0.43476910536630226],"cohens_dz":2.244965909786996,"mde80":0.07677125329044927,"sesoi":0.05,"wins_a":39,"wins_b":0,"ties":1,"p_holm":5.916554909367126e-16,"pass":true},"P14_efficiency_ops_per_inv_vs_frozen":{"id":"P14_efficiency_ops_per_inv_vs_frozen","a":"FROZEN_META","b":"FULL_RECURSIVE_META","metric":"ops_per_invention","n":40,"mean_a":829.6857369019868,"mean_b":493.7695602184408,"mean_diff":335.91617668354604,"sd_diff":227.55280465020516,"se":35.97925753270015,"t_stat":9.336384342513039,"df":39,"p":1.72402129200902e-11,"ci95":[263.14125916249833,408.69109420459375],"cohens_dz":1.4762119816537413,"mde80":103.05581622497634,"sesoi":100.0,"wins_a":38,"wins_b":2,"ties":0,"p_holm":6.89608516803608e-11,"pass":true}},"secondary_contrasts":{"S1_full_vs_human_meta_all":{"id":"S1_full_vs_human_meta_all","a":"FULL_RECURSIVE_META","b":"HUMAN_DESIGNED_META","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.7666666666666667,"mean_diff":-0.04083333333333335,"sd_diff":0.07529145647949324,"se":0.011904624541332062,"t_stat":-3.4300395776080754,"df":39,"p":0.001439705249996329,"ci95":[-0.06491270929952948,-0.016753957367137223],"cohens_dz":-0.54233687648817,"mde80":0.034098557977296565,"sesoi":0.05,"wins_a":8,"wins_b":23,"ties":9,"pass_uncorrected":false},"S2_full_vs_human_meta_transfer":{"id":"S2_full_vs_human_meta_transfer","a":"FULL_RECURSIVE_META","b":"HUMAN_DESIGNED_META","metric":"transfer_dynamic_rate","n":40,"mean_a":0.5925,"mean_b":0.63,"mean_diff":-0.03749999999999999,"sd_diff":0.11021540680610807,"se":0.017426585937466273,"t_stat":-2.1518844904311925,"df":39,"p":0.037656243803129194,"ci95":[-0.0727485971429489,-0.0022514028570510755],"cohens_dz":-0.34024281256766875,"mde80":0.04991517782622522,"sesoi":0.05,"wins_a":8,"wins_b":16,"ties":16,"pass_uncorrected":false},"S3_full_vs_shuffled_mem_all":{"id":"S3_full_vs_shuffled_mem_all","a":"FULL_RECURSIVE_META","b":"SHUFFLED_FAILURE_MEMORY","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.7483333333333333,"mean_diff":-0.022500000000000013,"sd_diff":0.09164141066214636,"se":0.014489779284161087,"t_stat":-1.552818684035786,"df":39,"p":0.1285447264032895,"ci95":[-0.05180834499140573,0.006808344991405698],"cohens_dz":-0.24552219174092135,"mde80":0.04150324752232065,"sesoi":0.05,"wins_a":15,"wins_b":19,"ties":6,"pass_uncorrected":false},"S4_full_vs_no_mem_all":{"id":"S4_full_vs_no_mem_all","a":"FULL_RECURSIVE_META","b":"NO_FAILURE_MEMORY","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.7283333333333333,"mean_diff":-0.002500000000000005,"sd_diff":0.11507151251049497,"se":0.018194403666686218,"t_stat":-0.13740488810729648,"df":39,"p":0.8914177109107574,"ci95":[-0.03930165509208515,0.034301655092085145],"cohens_dz":-0.021725620402981972,"mde80":0.05211444730044527,"sesoi":0.05,"wins_a":16,"wins_b":19,"ties":5,"pass_uncorrected":false},"S5_full_vs_strat_only_tier34":{"id":"S5_full_vs_strat_only_tier34","a":"FULL_RECURSIVE_META","b":"STRATEGY_KNOWLEDGE_ONLY","metric":"final_tier34_solve_rate","n":40,"mean_a":0.4020833333333333,"mean_b":0.21666666666666665,"mean_diff":0.18541666666666667,"sd_diff":0.145550702926874,"se":0.023013586814372898,"t_stat":8.056834780350997,"df":39,"p":7.950005101119758e-10,"ci95":[0.13886729357976274,0.2319660397535706],"cohens_dz":1.2738974318785785,"mde80":0.06591809103520328,"sesoi":0.05,"wins_a":33,"wins_b":2,"ties":5,"pass_uncorrected":true},"S6_full_vs_no_meta_all":{"id":"S6_full_vs_no_meta_all","a":"FULL_RECURSIVE_META","b":"NO_META","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.49749999999999994,"mean_diff":0.22833333333333333,"sd_diff":0.07864594830749506,"se":0.01243501626977744,"t_stat":18.362125821120458,"df":39,"p":8.550589729085477e-21,"ci95":[0.20318113883394825,0.2534855278327184],"cohens_dz":2.903307013866509,"mde80":0.035617765327371424,"sesoi":0.05,"wins_a":40,"wins_b":0,"ties":0,"pass_uncorrected":true},"S7_full_vs_v0_all":{"id":"S7_full_vs_v0_all","a":"FULL_RECURSIVE_META","b":"FROZEN_V0_BASELINE","metric":"final_all_solve_rate","n":40,"mean_a":0.7258333333333333,"mean_b":0.0,"mean_diff":0.7258333333333333,"sd_diff":0.07453082117381579,"se":0.011784357539598105,"t_stat":61.59294903386708,"df":39,"p":1.7913110467583398e-40,"ci95":[0.7019972203395245,0.7496694463271422],"cohens_dz":9.73870033768437,"mde80":0.03375407577064294,"sesoi":0.05,"wins_a":40,"wins_b":0,"ties":0,"pass_uncorrected":true},"S8_full_vs_no_diag_inventor":{"id":"S8_full_vs_no_diag_inventor","a":"FULL_RECURSIVE_META","b":"NO_FAILURE_DIAGNOSIS","metric":"inventor_only_solve_rate","n":40,"mean_a":0.8625,"mean_b":0.7319444444444445,"mean_diff":0.13055555555555556,"sd_diff":0.17457495979529164,"se":0.027602724769272186,"t_stat":4.7298068088152005,"df":39,"p":2.926420981946974e-05,"ci95":[0.07472377479648191,0.18638733631462923],"cohens_dz":0.74784812042143,"mde80":0.07906281358211327,"sesoi":0.05,"wins_a":29,"wins_b":5,"ties":6,"pass_uncorrected":true},"S9_full_vs_rand_diag_inventor":{"id":"S9_full_vs_rand_diag_inventor","a":"FULL_RECURSIVE_META","b":"RANDOM_DIAGNOSIS","metric":"inventor_only_solve_rate","n":40,"mean_a":0.8625,"mean_b":0.7180555555555556,"mean_diff":0.14444444444444443,"sd_diff":0.18395603477111486,"se":0.029086002960492706,"t_stat":4.966115304349044,"df":39,"p":1.393683341841077e-05,"ci95":[0.08561245035610086,0.20327643853278798],"cohens_dz":0.7852117742381637,"mde80":0.0833113849859564,"sesoi":0.05,"wins_a":30,"wins_b":6,"ties":4,"pass_uncorrected":true},"S10_full_late_vs_early_fresh":{"id":"S10_full_late_vs_early_fresh","a":"FULL_RECURSIVE_META","b":"FULL_RECURSIVE_META","metric":"late_vs_early_fresh","n":40,"mean_a":0.7347222222222223,"mean_b":0.30277777777777776,"mean_diff":0.43194444444444446,"sd_diff":0.1578822233646785,"se":0.024963371394191847,"t_stat":17.303129357957783,"df":39,"p":6.772589977212006e-20,"ci95":[0.3814512597919135,0.4824376290969754],"cohens_dz":2.7358649709836764,"mde80":0.07150288224868206,"sesoi":0.05,"wins_a":40,"wins_b":0,"ties":0,"pass_uncorrected":true},"S11_full_vs_frozen_tier34":{"id":"S11_full_vs_frozen_tier34","a":"FULL_RECURSIVE_META","b":"FROZEN_META","metric":"final_tier34_solve_rate","n":40,"mean_a":0.4020833333333333,"mean_b":0.3145833333333333,"mean_diff":0.08750000000000001,"sd_diff":0.14853270956919157,"se":0.023485083463746625,"t_stat":3.725769173231669,"df":39,"p":0.0006157733318969516,"ci95":[0.039996934921580185,0.13500306507841983],"cohens_dz":0.5890958311727259,"mde80":0.06726860450826172,"sesoi":0.05,"wins_a":27,"wins_b":9,"ties":4,"pass_uncorrected":true},"S12_full_vs_first_order_transfer":{"id":"S12_full_vs_first_order_transfer","a":"FULL_RECURSIVE_META","b":"FIRST_ORDER_ONLY","metric":"transfer_dynamic_rate","n":40,"mean_a":0.5925,"mean_b":0.3,"mean_diff":0.2925,"sd_diff":0.1525635638861423,"se":0.024122417491640957,"t_stat":12.125650345839459,"df":39,"p":8.332442023041649e-15,"ci95":[0.243707805170328,0.341292194829672],"cohens_dz":1.917233660183055,"mde80":0.06909412796140434,"sesoi":0.05,"wins_a":38,"wins_b":1,"ties":1,"pass_uncorrected":true}},"verdicts":{"1_autonomous_primitive_invention":"PASS","2_genuine_primitive_novelty":"PASS_INTERNAL_PENDING_EXTERNAL","3_failure_directed_invention":"PASS","4_object_level_capability_improvement":"PASS","5_research_efficiency_improvement":"PASS","6_causal_knowledge_inheritance":"PASS","7_meta_improver_improvement":"PASS","8_cross_domain_transfer":"PASS","9_generational_improvement":"PASS","10_generational_compounding":"PASS","11_reliability_preservation":"PASS_INTERNAL","12_independent_scientific_validation":"PENDING","13_external_reproduction":"PENDING"},"key_numbers":{"full_final_all":0.7258333333333333,"frozen_meta_final_all":0.53,"full_inventor_only":0.8625,"frozen_meta_inventor_only":0.3875,"full_transfer_dynamic":0.5925,"frozen_meta_transfer_dynamic":0.2975,"object_only_transfer_dynamic":0.3075,"strategy_only_transfer_dynamic":0.585,"human_meta_final_all":0.7666666666666667,"compute_matched_2x_final_all":0.3875,"larger_budget_3x_final_all":0.47416666666666674,"v0_baseline_final_all":0.0,"full_compounding_delta":0.43194444444444446,"compute_matched_compounding_delta":0.051388888888888894,"full_ops_per_invention":493.7695602184408,"frozen_meta_ops_per_invention":829.6857369019868,"ops_reduction_pct":40.48715817845002,"full_total_eval_ops":26714.6,"compute_matched_2x_total_eval_ops":27444.375,"larger_budget_3x_total_eval_ops":37062.45,"full_meta_adoptions_mean":2.125,"full_meta_rollbacks_total":14,"full_false_positives_total":0,"unique_novel_primitives_discovered":27,"lever_adoption_counts":{"screening_mode":42,"diag_prior_strength":28,"memory_boost":13,"compose_budget_frac":2},"final_lever_distribution":{"screening_mode":{"fail_fast_1ex":38,"full_eval":2},"dedup_semantics":{"False":40},"diag_prior_strength":{"0.55":14,"0.25":17,"0.85":9},"memory_boost":{"0.0":31,"1.0":3,"0.5":6},"use_lifted_schemas":{"False":40},"compose_budget_frac":{"0.15":39,"0.5":1},"adv_screen_first":{"False":40}}},"api":{"provider":"Anthropic","authorized_ceiling_usd":5.0,"calls":0,"tokens_in":0,"tokens_out":0,"spent_usd":0.0,"remaining_usd":5.0,"note":"Zero API calls were needed; full micro-IR synthesis, diagnosis, and meta-improvement ran locally at $0.00."},"wall_s":620.0},"ksr81r_arms":{"FULL_RECURSIVE_META":{"n_seeds":40,"final_all_solve_rate":0.7258333333333333,"final_all_sd":0.07453082117381579,"final_reuse_rate":0.5833333333333333,"final_tier34_solve_rate":0.4020833333333333,"inventor_only_solve_rate":0.8625,"inventor_only_ops_per_solve":119.79218442505207,"transfer_dynamic_rate":0.5925,"transfer_dynamic_t12_rate":0.9125,"transfer_dynamic_t34_rate":0.1125,"transfer_dynamic_inventions":5.95,"transfer_ops_per_solve":286.72047619047623,"early_fresh_solve":0.30277777777777776,"late_fresh_solve":0.7347222222222223,"compounding_delta":0.43194444444444446,"inventions_admitted_mean":17.5,"inventions_admitted_total":700,"seeds_with_ge1_invention":40,"library_size_final_mean":17.5,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":2.125,"meta_adoptions_total":85,"meta_rollbacks_total":14,"false_positives_total":0,"eval_ops_search_mean":8102.8,"eval_ops_validation_mean":195.55,"eval_ops_meta_mean":16799.275,"eval_ops_transfer_mean":1616.975,"eval_ops_total_mean":26714.6,"ops_per_invention_mean":493.7695602184408,"failed_search_ops_mean":5854.275,"duplicates_skipped_mean":0.0,"candidates_tested_mean":4579.925,"inventions_rejected_total":58,"wall_s_mean":7.175015540269669,"wall_s_total":287.00062161078677},"FROZEN_META":{"n_seeds":40,"final_all_solve_rate":0.53,"final_all_sd":0.07540961269367245,"final_reuse_rate":0.4325,"final_tier34_solve_rate":0.3145833333333333,"inventor_only_solve_rate":0.3875,"inventor_only_ops_per_solve":588.0963591269841,"transfer_dynamic_rate":0.2975,"transfer_dynamic_t12_rate":0.4875,"transfer_dynamic_t34_rate":0.0125,"transfer_dynamic_inventions":2.975,"transfer_ops_per_solve":850.9333333333334,"early_fresh_solve":0.2847222222222222,"late_fresh_solve":0.5138888888888888,"compounding_delta":0.22916666666666666,"inventions_admitted_mean":12.975,"inventions_admitted_total":519,"seeds_with_ge1_invention":40,"library_size_final_mean":12.975,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":0.0,"meta_adoptions_total":0,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":10204.95,"eval_ops_validation_mean":145.375,"eval_ops_meta_mean":0.0,"eval_ops_transfer_mean":2181.975,"eval_ops_total_mean":12532.3,"ops_per_invention_mean":829.6857369019868,"failed_search_ops_mean":8302.25,"duplicates_skipped_mean":0.0,"candidates_tested_mean":1914.425,"inventions_rejected_total":58,"wall_s_mean":5.004154968966032,"wall_s_total":200.16619875864126},"FIRST_ORDER_ONLY":{"n_seeds":40,"final_all_solve_rate":0.5066666666666666,"final_all_sd":0.07518258875844627,"final_reuse_rate":0.38583333333333336,"final_tier34_solve_rate":0.25416666666666665,"inventor_only_solve_rate":0.33472222222222225,"inventor_only_ops_per_solve":727.4050099206349,"transfer_dynamic_rate":0.3,"transfer_dynamic_t12_rate":0.4916666666666667,"transfer_dynamic_t34_rate":0.0125,"transfer_dynamic_inventions":3.0,"transfer_ops_per_solve":851.5395833333334,"early_fresh_solve":0.2513888888888889,"late_fresh_solve":0.475,"compounding_delta":0.22361111111111112,"inventions_admitted_mean":11.575,"inventions_admitted_total":463,"seeds_with_ge1_invention":40,"library_size_final_mean":11.575,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":0.0,"meta_adoptions_total":0,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":10728.375,"eval_ops_validation_mean":129.275,"eval_ops_meta_mean":0.0,"eval_ops_transfer_mean":2179.25,"eval_ops_total_mean":13036.9,"ops_per_invention_mean":994.1930446106182,"failed_search_ops_mean":9030.325,"duplicates_skipped_mean":0.0,"candidates_tested_mean":2022.675,"inventions_rejected_total":44,"wall_s_mean":5.40963835719158,"wall_s_total":216.38553428766318},"NO_META":{"n_seeds":40,"final_all_solve_rate":0.49749999999999994,"final_all_sd":0.07136739341817691,"final_reuse_rate":0.39583333333333337,"final_tier34_solve_rate":0.25833333333333336,"inventor_only_solve_rate":0.3472222222222222,"inventor_only_ops_per_solve":699.0996626984127,"transfer_dynamic_rate":0.3175,"transfer_dynamic_t12_rate":0.5291666666666667,"transfer_dynamic_t34_rate":0.0,"transfer_dynamic_inventions":3.175,"transfer_ops_per_solve":827.7716666666668,"early_fresh_solve":0.2638888888888889,"late_fresh_solve":0.47638888888888886,"compounding_delta":0.2125,"inventions_admitted_mean":11.875,"inventions_admitted_total":475,"seeds_with_ge1_invention":40,"library_size_final_mean":11.875,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":0.0,"meta_adoptions_total":0,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":10486.0,"eval_ops_validation_mean":133.4,"eval_ops_meta_mean":0.0,"eval_ops_transfer_mean":2197.6,"eval_ops_total_mean":12817.0,"ops_per_invention_mean":934.6454506951383,"failed_search_ops_mean":8809.975,"duplicates_skipped_mean":0.0,"candidates_tested_mean":1973.7,"inventions_rejected_total":58,"wall_s_mean":5.190016948425909,"wall_s_total":207.60067793703638},"RESET_META":{"n_seeds":40,"final_all_solve_rate":0.5,"final_all_sd":0.07240279857964912,"final_reuse_rate":0.3933333333333333,"final_tier34_solve_rate":0.23333333333333334,"inventor_only_solve_rate":0.3736111111111111,"inventor_only_ops_per_solve":594.8041513347764,"transfer_dynamic_rate":0.3275,"transfer_dynamic_t12_rate":0.5291666666666667,"transfer_dynamic_t34_rate":0.025,"transfer_dynamic_inventions":3.275,"transfer_ops_per_solve":750.4279166666666,"early_fresh_solve":0.2597222222222222,"late_fresh_solve":0.4666666666666666,"compounding_delta":0.20694444444444443,"inventions_admitted_mean":11.8,"inventions_admitted_total":472,"seeds_with_ge1_invention":40,"library_size_final_mean":11.8,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":2.925,"meta_adoptions_total":117,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":10444.55,"eval_ops_validation_mean":133.025,"eval_ops_meta_mean":20256.3,"eval_ops_transfer_mean":2152.875,"eval_ops_total_mean":32986.75,"ops_per_invention_mean":951.721876560939,"failed_search_ops_mean":8706.15,"duplicates_skipped_mean":0.0,"candidates_tested_mean":1964.1,"inventions_rejected_total":63,"wall_s_mean":8.229367160279072,"wall_s_total":329.17468641116284},"RANDOM_META_CHANGE":{"n_seeds":40,"final_all_solve_rate":0.6016666666666667,"final_all_sd":0.11814086912353809,"final_reuse_rate":0.45999999999999996,"final_tier34_solve_rate":0.30208333333333337,"inventor_only_solve_rate":0.7138888888888889,"inventor_only_ops_per_solve":235.3025106511136,"transfer_dynamic_rate":0.44749999999999995,"transfer_dynamic_t12_rate":0.7,"transfer_dynamic_t34_rate":0.06875,"transfer_dynamic_inventions":4.475,"transfer_ops_per_solve":604.93625,"early_fresh_solve":0.2930555555555555,"late_fresh_solve":0.5736111111111111,"compounding_delta":0.28055555555555556,"inventions_admitted_mean":13.8,"inventions_admitted_total":552,"seeds_with_ge1_invention":40,"library_size_final_mean":13.8,"lifted_schemas_final_mean":2.425,"meta_adoptions_mean":4.0,"meta_adoptions_total":160,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":9469.35,"eval_ops_validation_mean":154.675,"eval_ops_meta_mean":0.0,"eval_ops_transfer_mean":1911.45,"eval_ops_total_mean":11535.475,"ops_per_invention_mean":751.058267317263,"failed_search_ops_mean":7498.175,"duplicates_skipped_mean":9.925,"candidates_tested_mean":3111.75,"inventions_rejected_total":48,"wall_s_mean":5.231702580611454,"wall_s_total":209.26810322445817},"HUMAN_DESIGNED_META":{"n_seeds":40,"final_all_solve_rate":0.7666666666666667,"final_all_sd":0.03459163477751809,"final_reuse_rate":0.6758333333333333,"final_tier34_solve_rate":0.4270833333333333,"inventor_only_solve_rate":0.9819444444444445,"inventor_only_ops_per_solve":54.603227124183,"transfer_dynamic_rate":0.63,"transfer_dynamic_t12_rate":0.9791666666666666,"transfer_dynamic_t34_rate":0.10625,"transfer_dynamic_inventions":6.3,"transfer_ops_per_solve":247.8596130952381,"early_fresh_solve":0.6569444444444444,"late_fresh_solve":0.7833333333333333,"compounding_delta":0.1263888888888889,"inventions_admitted_mean":20.275,"inventions_admitted_total":811,"seeds_with_ge1_invention":40,"library_size_final_mean":20.275,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":0.0,"meta_adoptions_total":0,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":4795.975,"eval_ops_validation_mean":228.275,"eval_ops_meta_mean":0.0,"eval_ops_transfer_mean":1535.825,"eval_ops_total_mean":6560.075,"ops_per_invention_mean":249.5634385979966,"failed_search_ops_mean":2792.2,"duplicates_skipped_mean":0.0,"candidates_tested_mean":3781.125,"inventions_rejected_total":77,"wall_s_mean":5.494409815920517,"wall_s_total":219.77639263682067},"COMPUTE_MATCHED_NONRECURSIVE":{"n_seeds":40,"final_all_solve_rate":0.3875,"final_all_sd":0.07941649738549326,"final_reuse_rate":0.05083333333333333,"final_tier34_solve_rate":0.10833333333333332,"inventor_only_solve_rate":0.5458333333333333,"inventor_only_ops_per_solve":661.0185634504385,"transfer_dynamic_rate":0.44000000000000006,"transfer_dynamic_t12_rate":0.7083333333333333,"transfer_dynamic_t34_rate":0.0375,"transfer_dynamic_inventions":4.4,"transfer_ops_per_solve":906.7637500000001,"early_fresh_solve":0.3194444444444444,"late_fresh_solve":0.3708333333333333,"compounding_delta":0.051388888888888894,"inventions_admitted_mean":24.75,"inventions_admitted_total":990,"seeds_with_ge1_invention":40,"library_size_final_mean":1.525,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":0.0,"meta_adoptions_total":0,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":23379.5,"eval_ops_validation_mean":277.0,"eval_ops_meta_mean":0.0,"eval_ops_transfer_mean":3787.875,"eval_ops_total_mean":27444.375,"ops_per_invention_mean":988.3756501958884,"failed_search_ops_mean":18332.125,"duplicates_skipped_mean":0.0,"candidates_tested_mean":4590.3,"inventions_rejected_total":101,"wall_s_mean":8.0051370998146,"wall_s_total":320.20548399258405},"LARGER_BUDGET_NONRECURSIVE":{"n_seeds":40,"final_all_solve_rate":0.47416666666666674,"final_all_sd":0.05870759062149626,"final_reuse_rate":0.06916666666666667,"final_tier34_solve_rate":0.13958333333333334,"inventor_only_solve_rate":0.6861111111111111,"inventor_only_ops_per_solve":661.5572473359973,"transfer_dynamic_rate":0.5325,"transfer_dynamic_t12_rate":0.85,"transfer_dynamic_t34_rate":0.05625,"transfer_dynamic_inventions":5.325,"transfer_ops_per_solve":964.2926785714286,"early_fresh_solve":0.40555555555555556,"late_fresh_solve":0.47916666666666663,"compounding_delta":0.07361111111111113,"inventions_admitted_mean":31.05,"inventions_admitted_total":1242,"seeds_with_ge1_invention":40,"library_size_final_mean":2.075,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":0.0,"meta_adoptions_total":0,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":31690.35,"eval_ops_validation_mean":348.825,"eval_ops_meta_mean":0.0,"eval_ops_transfer_mean":5023.275,"eval_ops_total_mean":37062.45,"ops_per_invention_mean":1058.5230306833973,"failed_search_ops_mean":22583.7,"duplicates_skipped_mean":0.0,"candidates_tested_mean":6252.075,"inventions_rejected_total":133,"wall_s_mean":10.271597108984134,"wall_s_total":410.86388435936533},"NO_FAILURE_DIAGNOSIS":{"n_seeds":40,"final_all_solve_rate":0.6508333333333333,"final_all_sd":0.09725213215131691,"final_reuse_rate":0.4916666666666667,"final_tier34_solve_rate":0.38958333333333334,"inventor_only_solve_rate":0.7319444444444445,"inventor_only_ops_per_solve":227.642727750191,"transfer_dynamic_rate":0.5525,"transfer_dynamic_t12_rate":0.8666666666666666,"transfer_dynamic_t34_rate":0.08125,"transfer_dynamic_inventions":5.525,"transfer_ops_per_solve":357.8435416666667,"early_fresh_solve":0.24861111111111106,"late_fresh_solve":0.6416666666666666,"compounding_delta":0.3930555555555556,"inventions_admitted_mean":14.75,"inventions_admitted_total":590,"seeds_with_ge1_invention":40,"library_size_final_mean":14.75,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":0.975,"meta_adoptions_total":39,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":9794.025,"eval_ops_validation_mean":165.175,"eval_ops_meta_mean":19885.9,"eval_ops_transfer_mean":1845.925,"eval_ops_total_mean":31691.025,"ops_per_invention_mean":737.2287596499003,"failed_search_ops_mean":7535.425,"duplicates_skipped_mean":0.0,"candidates_tested_mean":6033.1,"inventions_rejected_total":62,"wall_s_mean":7.935536034312099,"wall_s_total":317.42144137248397},"RANDOM_DIAGNOSIS":{"n_seeds":40,"final_all_solve_rate":0.6533333333333333,"final_all_sd":0.08988755241840819,"final_reuse_rate":0.5008333333333332,"final_tier34_solve_rate":0.38958333333333334,"inventor_only_solve_rate":0.7180555555555556,"inventor_only_ops_per_solve":248.7315001114082,"transfer_dynamic_rate":0.5575,"transfer_dynamic_t12_rate":0.8541666666666666,"transfer_dynamic_t34_rate":0.1125,"transfer_dynamic_inventions":5.575,"transfer_ops_per_solve":346.0163095238095,"early_fresh_solve":0.25277777777777777,"late_fresh_solve":0.625,"compounding_delta":0.37222222222222223,"inventions_admitted_mean":15.025,"inventions_admitted_total":601,"seeds_with_ge1_invention":40,"library_size_final_mean":15.025,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":1.25,"meta_adoptions_total":50,"meta_rollbacks_total":4,"false_positives_total":0,"eval_ops_search_mean":9891.7,"eval_ops_validation_mean":167.95,"eval_ops_meta_mean":20021.05,"eval_ops_transfer_mean":1862.275,"eval_ops_total_mean":31942.975,"ops_per_invention_mean":719.9745123480321,"failed_search_ops_mean":7582.85,"duplicates_skipped_mean":0.0,"candidates_tested_mean":5914.7,"inventions_rejected_total":57,"wall_s_mean":7.914108241302893,"wall_s_total":316.5643296521157},"SHUFFLED_FAILURE_MEMORY":{"n_seeds":40,"final_all_solve_rate":0.7483333333333333,"final_all_sd":0.06874951437279925,"final_reuse_rate":0.5958333333333333,"final_tier34_solve_rate":0.43125,"inventor_only_solve_rate":0.9194444444444445,"inventor_only_ops_per_solve":100.0516625368096,"transfer_dynamic_rate":0.595,"transfer_dynamic_t12_rate":0.9541666666666666,"transfer_dynamic_t34_rate":0.05625,"transfer_dynamic_inventions":5.95,"transfer_ops_per_solve":272.6924404761905,"early_fresh_solve":0.3458333333333333,"late_fresh_solve":0.7416666666666666,"compounding_delta":0.39583333333333337,"inventions_admitted_mean":17.875,"inventions_admitted_total":715,"seeds_with_ge1_invention":40,"library_size_final_mean":17.875,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":2.05,"meta_adoptions_total":82,"meta_rollbacks_total":10,"false_positives_total":0,"eval_ops_search_mean":7960.35,"eval_ops_validation_mean":198.5,"eval_ops_meta_mean":16757.3,"eval_ops_transfer_mean":1570.5,"eval_ops_total_mean":26486.65,"ops_per_invention_mean":467.85379841262966,"failed_search_ops_mean":5681.0,"duplicates_skipped_mean":0.0,"candidates_tested_mean":4290.775,"inventions_rejected_total":34,"wall_s_mean":7.909417711058632,"wall_s_total":316.37670844234526},"NO_FAILURE_MEMORY":{"n_seeds":40,"final_all_solve_rate":0.7283333333333333,"final_all_sd":0.08558496553008786,"final_reuse_rate":0.5916666666666666,"final_tier34_solve_rate":0.4166666666666667,"inventor_only_solve_rate":0.8958333333333334,"inventor_only_ops_per_solve":114.45242458521871,"transfer_dynamic_rate":0.585,"transfer_dynamic_t12_rate":0.925,"transfer_dynamic_t34_rate":0.075,"transfer_dynamic_inventions":5.85,"transfer_ops_per_solve":296.53523809523807,"early_fresh_solve":0.3402777777777778,"late_fresh_solve":0.7416666666666667,"compounding_delta":0.4013888888888889,"inventions_admitted_mean":17.75,"inventions_admitted_total":710,"seeds_with_ge1_invention":40,"library_size_final_mean":17.75,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":1.875,"meta_adoptions_total":75,"meta_rollbacks_total":9,"false_positives_total":0,"eval_ops_search_mean":7955.2,"eval_ops_validation_mean":198.475,"eval_ops_meta_mean":17261.075,"eval_ops_transfer_mean":1560.125,"eval_ops_total_mean":26974.875,"ops_per_invention_mean":479.84677151344533,"failed_search_ops_mean":5747.025,"duplicates_skipped_mean":0.0,"candidates_tested_mean":4007.475,"inventions_rejected_total":67,"wall_s_mean":8.049218285823008,"wall_s_total":321.9687314329203},"OBJECT_KNOWLEDGE_ONLY":{"n_seeds":40,"final_all_solve_rate":0.47750000000000004,"final_all_sd":0.08815536013974148,"final_reuse_rate":0.37666666666666665,"final_tier34_solve_rate":0.24166666666666664,"inventor_only_solve_rate":0.3472222222222222,"inventor_only_ops_per_solve":661.4733234126984,"transfer_dynamic_rate":0.3075,"transfer_dynamic_t12_rate":0.5125,"transfer_dynamic_t34_rate":0.0,"transfer_dynamic_inventions":3.075,"transfer_ops_per_solve":811.6370833333333,"early_fresh_solve":0.26111111111111107,"late_fresh_solve":0.4819444444444444,"compounding_delta":0.2208333333333333,"inventions_admitted_mean":11.3,"inventions_admitted_total":452,"seeds_with_ge1_invention":40,"library_size_final_mean":11.3,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":0.0,"meta_adoptions_total":0,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":10844.425,"eval_ops_validation_mean":126.425,"eval_ops_meta_mean":0.0,"eval_ops_transfer_mean":2192.95,"eval_ops_total_mean":13163.8,"ops_per_invention_mean":1035.144307942874,"failed_search_ops_mean":9140.675,"duplicates_skipped_mean":0.0,"candidates_tested_mean":2046.825,"inventions_rejected_total":44,"wall_s_mean":4.656946650589816,"wall_s_total":186.27786602359265},"STRATEGY_KNOWLEDGE_ONLY":{"n_seeds":40,"final_all_solve_rate":0.6174999999999999,"final_all_sd":0.10701532227807006,"final_reuse_rate":0.0925,"final_tier34_solve_rate":0.21666666666666665,"inventor_only_solve_rate":0.8930555555555555,"inventor_only_ops_per_solve":117.3275551266544,"transfer_dynamic_rate":0.585,"transfer_dynamic_t12_rate":0.9166666666666666,"transfer_dynamic_t34_rate":0.0875,"transfer_dynamic_inventions":5.85,"transfer_ops_per_solve":294.57660714285714,"early_fresh_solve":0.29027777777777775,"late_fresh_solve":0.625,"compounding_delta":0.33472222222222225,"inventions_admitted_mean":31.1,"inventions_admitted_total":1244,"seeds_with_ge1_invention":40,"library_size_final_mean":2.775,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":2.05,"meta_adoptions_total":82,"meta_rollbacks_total":12,"false_positives_total":0,"eval_ops_search_mean":10140.025,"eval_ops_validation_mean":347.425,"eval_ops_meta_mean":17559.925,"eval_ops_transfer_mean":1623.575,"eval_ops_total_mean":29670.95,"ops_per_invention_mean":370.37269785345904,"failed_search_ops_mean":7349.025,"duplicates_skipped_mean":0.0,"candidates_tested_mean":5850.825,"inventions_rejected_total":98,"wall_s_mean":7.011451340140775,"wall_s_total":280.458053605631},"FROZEN_V0_BASELINE":{"n_seeds":40,"final_all_solve_rate":0.0,"final_all_sd":0.0,"final_reuse_rate":0.0,"final_tier34_solve_rate":0.0,"inventor_only_solve_rate":0.0,"inventor_only_ops_per_solve":0.0,"transfer_dynamic_rate":0.0,"transfer_dynamic_t12_rate":0.0,"transfer_dynamic_t34_rate":0.0,"transfer_dynamic_inventions":0.0,"transfer_ops_per_solve":64.875,"early_fresh_solve":0.0,"late_fresh_solve":0.0,"compounding_delta":0.0,"inventions_admitted_mean":0.0,"inventions_admitted_total":0,"seeds_with_ge1_invention":0,"library_size_final_mean":0.0,"lifted_schemas_final_mean":0.0,"meta_adoptions_mean":0.0,"meta_adoptions_total":0,"meta_rollbacks_total":0,"false_positives_total":0,"eval_ops_search_mean":421.725,"eval_ops_validation_mean":0.0,"eval_ops_meta_mean":0.0,"eval_ops_transfer_mean":64.875,"eval_ops_total_mean":486.6,"ops_per_invention_mean":421.725,"failed_search_ops_mean":0.0,"duplicates_skipped_mean":0.0,"candidates_tested_mean":0.0,"inventions_rejected_total":0,"wall_s_mean":0.4287850273773074,"wall_s_total":17.151401095092297}},"ksr81r_gens":{"FULL_RECURSIVE_META":[{"gen":1,"dev_solve_rate":0.29166666666666663,"fresh_solve_rate":0.19166666666666665,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.19166666666666665,"library_size_mean":1.75,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.4416666666666667,"fresh_solve_rate":0.20416666666666666,"fresh_reuse_rate":0.04583333333333333,"fresh_novel_rate":0.16666666666666666,"library_size_mean":3.75,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":38,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.8166666666666667,"fresh_solve_rate":0.5125,"fresh_reuse_rate":0.10416666666666666,"fresh_novel_rate":0.45666666666666667,"library_size_mean":7.275,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":1},{"gen":4,"dev_solve_rate":0.6958333333333333,"fresh_solve_rate":0.5666666666666667,"fresh_reuse_rate":0.26666666666666666,"fresh_novel_rate":0.4,"library_size_mean":9.7,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":18,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.7541666666666667,"fresh_solve_rate":0.6083333333333333,"fresh_reuse_rate":0.2875,"fresh_novel_rate":0.44749999999999995,"library_size_mean":11.65,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":7},{"gen":6,"dev_solve_rate":0.7958333333333333,"fresh_solve_rate":0.6041666666666667,"fresh_reuse_rate":0.3583333333333333,"fresh_novel_rate":0.37916666666666665,"library_size_mean":13.425,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":18,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.5958333333333333,"fresh_solve_rate":0.7458333333333333,"fresh_reuse_rate":0.4666666666666667,"fresh_novel_rate":0.52125,"library_size_mean":14.875,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":3},{"gen":8,"dev_solve_rate":0.55,"fresh_solve_rate":0.725,"fresh_reuse_rate":0.5125,"fresh_novel_rate":0.42333333333333334,"library_size_mean":15.75,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":11,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.65,"fresh_solve_rate":0.7416666666666667,"fresh_reuse_rate":0.5416666666666666,"fresh_novel_rate":0.47375,"library_size_mean":16.625,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":3},{"gen":10,"dev_solve_rate":0.6208333333333333,"fresh_solve_rate":0.7375,"fresh_reuse_rate":0.5375,"fresh_novel_rate":0.39583333333333337,"library_size_mean":17.5,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"FROZEN_META":[{"gen":1,"dev_solve_rate":0.3875,"fresh_solve_rate":0.2708333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.2708333333333333,"library_size_mean":2.325,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.4375,"fresh_solve_rate":0.2708333333333333,"fresh_reuse_rate":0.05833333333333333,"fresh_novel_rate":0.22374999999999998,"library_size_mean":4.15,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.5416666666666667,"fresh_solve_rate":0.3125,"fresh_reuse_rate":0.10416666666666666,"fresh_novel_rate":0.2345833333333333,"library_size_mean":5.875,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.4916666666666667,"fresh_solve_rate":0.4333333333333333,"fresh_reuse_rate":0.2125,"fresh_novel_rate":0.26958333333333334,"library_size_mean":7.375,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.5375,"fresh_solve_rate":0.4083333333333333,"fresh_reuse_rate":0.20833333333333331,"fresh_novel_rate":0.2504166666666667,"library_size_mean":8.4,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.5666666666666667,"fresh_solve_rate":0.4666666666666667,"fresh_reuse_rate":0.26666666666666666,"fresh_novel_rate":0.2679166666666667,"library_size_mean":9.75,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.3833333333333333,"fresh_solve_rate":0.4708333333333333,"fresh_reuse_rate":0.3333333333333333,"fresh_novel_rate":0.18791666666666668,"library_size_mean":10.6,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.4,"fresh_solve_rate":0.5208333333333333,"fresh_reuse_rate":0.3833333333333333,"fresh_novel_rate":0.22166666666666668,"library_size_mean":11.375,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.475,"fresh_solve_rate":0.525,"fresh_reuse_rate":0.375,"fresh_novel_rate":0.2475,"library_size_mean":12.175,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.4583333333333333,"fresh_solve_rate":0.4958333333333333,"fresh_reuse_rate":0.4,"fresh_novel_rate":0.16208333333333333,"library_size_mean":12.975,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"FIRST_ORDER_ONLY":[{"gen":1,"dev_solve_rate":0.2833333333333333,"fresh_solve_rate":0.20416666666666666,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.20416666666666666,"library_size_mean":1.7,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.4208333333333333,"fresh_solve_rate":0.2208333333333333,"fresh_reuse_rate":0.03333333333333333,"fresh_novel_rate":0.195,"library_size_mean":3.675,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.4916666666666666,"fresh_solve_rate":0.32916666666666666,"fresh_reuse_rate":0.10833333333333332,"fresh_novel_rate":0.2475,"library_size_mean":5.25,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.5083333333333333,"fresh_solve_rate":0.3458333333333333,"fresh_reuse_rate":0.18333333333333332,"fresh_novel_rate":0.19375,"library_size_mean":6.75,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.5,"fresh_solve_rate":0.39166666666666666,"fresh_reuse_rate":0.1875,"fresh_novel_rate":0.2475,"library_size_mean":7.9,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.5291666666666667,"fresh_solve_rate":0.4083333333333333,"fresh_reuse_rate":0.21666666666666665,"fresh_novel_rate":0.24083333333333332,"library_size_mean":8.9,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.3125,"fresh_solve_rate":0.4875,"fresh_reuse_rate":0.3083333333333333,"fresh_novel_rate":0.26875,"library_size_mean":9.625,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.36666666666666664,"fresh_solve_rate":0.4833333333333333,"fresh_reuse_rate":0.3625,"fresh_novel_rate":0.18916666666666665,"library_size_mean":10.4,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.425,"fresh_solve_rate":0.4583333333333333,"fresh_reuse_rate":0.35,"fresh_novel_rate":0.16125,"library_size_mean":11.1,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.375,"fresh_solve_rate":0.4833333333333333,"fresh_reuse_rate":0.35416666666666663,"fresh_novel_rate":0.21958333333333332,"library_size_mean":11.575,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"NO_META":[{"gen":1,"dev_solve_rate":0.3125,"fresh_solve_rate":0.23333333333333334,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.23333333333333334,"library_size_mean":1.875,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.3833333333333333,"fresh_solve_rate":0.2958333333333333,"fresh_reuse_rate":0.05,"fresh_novel_rate":0.2558333333333333,"library_size_mean":3.45,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.5166666666666667,"fresh_solve_rate":0.2625,"fresh_reuse_rate":0.07916666666666666,"fresh_novel_rate":0.20166666666666666,"library_size_mean":5.2,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.4541666666666667,"fresh_solve_rate":0.3708333333333333,"fresh_reuse_rate":0.2,"fresh_novel_rate":0.21000000000000002,"library_size_mean":6.55,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.4833333333333333,"fresh_solve_rate":0.375,"fresh_reuse_rate":0.1875,"fresh_novel_rate":0.22666666666666666,"library_size_mean":7.75,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.5375,"fresh_solve_rate":0.4083333333333333,"fresh_reuse_rate":0.2208333333333333,"fresh_novel_rate":0.23374999999999999,"library_size_mean":8.8,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.39166666666666666,"fresh_solve_rate":0.4583333333333333,"fresh_reuse_rate":0.325,"fresh_novel_rate":0.19624999999999998,"library_size_mean":9.875,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.3958333333333333,"fresh_solve_rate":0.4583333333333333,"fresh_reuse_rate":0.3208333333333333,"fresh_novel_rate":0.2033333333333333,"library_size_mean":10.55,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.4666666666666667,"fresh_solve_rate":0.4708333333333333,"fresh_reuse_rate":0.32916666666666666,"fresh_novel_rate":0.21166666666666667,"library_size_mean":11.25,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.4125,"fresh_solve_rate":0.5,"fresh_reuse_rate":0.3625,"fresh_novel_rate":0.205,"library_size_mean":11.875,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"RESET_META":[{"gen":1,"dev_solve_rate":0.35,"fresh_solve_rate":0.18333333333333332,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.18333333333333332,"library_size_mean":2.1,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.4333333333333333,"fresh_solve_rate":0.3,"fresh_reuse_rate":0.04583333333333333,"fresh_novel_rate":0.26416666666666666,"library_size_mean":4.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":36,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.5083333333333333,"fresh_solve_rate":0.2958333333333333,"fresh_reuse_rate":0.12083333333333332,"fresh_novel_rate":0.19666666666666666,"library_size_mean":5.65,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.4166666666666667,"fresh_solve_rate":0.3875,"fresh_reuse_rate":0.20833333333333331,"fresh_novel_rate":0.22208333333333333,"library_size_mean":6.575,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":25,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.5166666666666667,"fresh_solve_rate":0.3875,"fresh_reuse_rate":0.19166666666666665,"fresh_novel_rate":0.23875000000000002,"library_size_mean":7.825,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.5291666666666667,"fresh_solve_rate":0.4,"fresh_reuse_rate":0.2625,"fresh_novel_rate":0.18041666666666667,"library_size_mean":8.875,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":33,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.4208333333333333,"fresh_solve_rate":0.4208333333333333,"fresh_reuse_rate":0.25,"fresh_novel_rate":0.22708333333333336,"library_size_mean":9.925,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.37916666666666665,"fresh_solve_rate":0.4791666666666667,"fresh_reuse_rate":0.3416666666666667,"fresh_novel_rate":0.20833333333333334,"library_size_mean":10.7,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":23,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.4125,"fresh_solve_rate":0.4625,"fresh_reuse_rate":0.3416666666666667,"fresh_novel_rate":0.18875,"library_size_mean":11.15,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.4541666666666667,"fresh_solve_rate":0.4583333333333333,"fresh_reuse_rate":0.3416666666666667,"fresh_novel_rate":0.18666666666666668,"library_size_mean":11.8,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"RANDOM_META_CHANGE":[{"gen":1,"dev_solve_rate":0.4166666666666667,"fresh_solve_rate":0.2708333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.2708333333333333,"library_size_mean":2.5,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.4708333333333333,"fresh_solve_rate":0.24166666666666664,"fresh_reuse_rate":0.06666666666666667,"fresh_novel_rate":0.19083333333333333,"library_size_mean":4.425,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.6041666666666667,"fresh_solve_rate":0.36666666666666664,"fresh_reuse_rate":0.14166666666666666,"fresh_novel_rate":0.25083333333333335,"library_size_mean":6.325,"lifted_schemas_mean":0.15,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.5208333333333333,"fresh_solve_rate":0.425,"fresh_reuse_rate":0.22916666666666666,"fresh_novel_rate":0.25416666666666665,"library_size_mean":7.625,"lifted_schemas_mean":0.325,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.6083333333333333,"fresh_solve_rate":0.4916666666666667,"fresh_reuse_rate":0.225,"fresh_novel_rate":0.34458333333333335,"library_size_mean":8.975,"lifted_schemas_mean":0.75,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.625,"fresh_solve_rate":0.5208333333333333,"fresh_reuse_rate":0.29166666666666663,"fresh_novel_rate":0.32875,"library_size_mean":10.35,"lifted_schemas_mean":1.175,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.475,"fresh_solve_rate":0.575,"fresh_reuse_rate":0.3583333333333333,"fresh_novel_rate":0.33999999999999997,"library_size_mean":11.5,"lifted_schemas_mean":1.5,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.4375,"fresh_solve_rate":0.5333333333333333,"fresh_reuse_rate":0.35416666666666663,"fresh_novel_rate":0.27083333333333337,"library_size_mean":12.075,"lifted_schemas_mean":1.7,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.5208333333333333,"fresh_solve_rate":0.5875,"fresh_reuse_rate":0.4,"fresh_novel_rate":0.33875,"library_size_mean":12.975,"lifted_schemas_mean":2.1,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.5041666666666667,"fresh_solve_rate":0.6,"fresh_reuse_rate":0.4541666666666667,"fresh_novel_rate":0.28583333333333333,"library_size_mean":13.8,"lifted_schemas_mean":2.425,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"HUMAN_DESIGNED_META":[{"gen":1,"dev_solve_rate":0.9666666666666666,"fresh_solve_rate":0.6166666666666667,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.6166666666666667,"library_size_mean":5.8,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.9541666666666666,"fresh_solve_rate":0.6791666666666667,"fresh_reuse_rate":0.15416666666666665,"fresh_novel_rate":0.6133333333333334,"library_size_mean":9.475,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.9708333333333334,"fresh_solve_rate":0.675,"fresh_reuse_rate":0.26666666666666666,"fresh_novel_rate":0.545,"library_size_mean":11.95,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.8666666666666666,"fresh_solve_rate":0.7291666666666667,"fresh_reuse_rate":0.4125,"fresh_novel_rate":0.51875,"library_size_mean":14.2,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.875,"fresh_solve_rate":0.7041666666666667,"fresh_reuse_rate":0.4291666666666667,"fresh_novel_rate":0.4341666666666667,"library_size_mean":15.575,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.9083333333333334,"fresh_solve_rate":0.6916666666666667,"fresh_reuse_rate":0.4583333333333333,"fresh_novel_rate":0.4208333333333333,"library_size_mean":16.925,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.675,"fresh_solve_rate":0.8,"fresh_reuse_rate":0.6291666666666667,"fresh_novel_rate":0.4770833333333333,"library_size_mean":18.3,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.6083333333333333,"fresh_solve_rate":0.7875,"fresh_reuse_rate":0.625,"fresh_novel_rate":0.42125,"library_size_mean":19.15,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.7,"fresh_solve_rate":0.7958333333333333,"fresh_reuse_rate":0.675,"fresh_novel_rate":0.4166666666666667,"library_size_mean":19.85,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.65,"fresh_solve_rate":0.7666666666666667,"fresh_reuse_rate":0.65,"fresh_novel_rate":0.37083333333333335,"library_size_mean":20.275,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"COMPUTE_MATCHED_NONRECURSIVE":[{"gen":1,"dev_solve_rate":0.5625,"fresh_solve_rate":0.32916666666666666,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.32916666666666666,"library_size_mean":3.375,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.5208333333333333,"fresh_solve_rate":0.3208333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.3208333333333333,"library_size_mean":3.125,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.5833333333333333,"fresh_solve_rate":0.3083333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.3083333333333333,"library_size_mean":3.5,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.4041666666666667,"fresh_solve_rate":0.30416666666666664,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.30416666666666664,"library_size_mean":2.425,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.4541666666666667,"fresh_solve_rate":0.36666666666666664,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.36666666666666664,"library_size_mean":2.725,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.4541666666666667,"fresh_solve_rate":0.3875,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.3875,"library_size_mean":2.725,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.2708333333333333,"fresh_solve_rate":0.35416666666666663,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.35416666666666663,"library_size_mean":1.625,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.2958333333333333,"fresh_solve_rate":0.4291666666666667,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.4291666666666667,"library_size_mean":1.775,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.325,"fresh_solve_rate":0.3416666666666667,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.3416666666666667,"library_size_mean":1.95,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.25416666666666665,"fresh_solve_rate":0.3416666666666667,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.3416666666666667,"library_size_mean":1.525,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"LARGER_BUDGET_NONRECURSIVE":[{"gen":1,"dev_solve_rate":0.6916666666666667,"fresh_solve_rate":0.3958333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.3958333333333333,"library_size_mean":4.15,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.7208333333333333,"fresh_solve_rate":0.3875,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.3875,"library_size_mean":4.325,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.7375,"fresh_solve_rate":0.4333333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.4333333333333333,"library_size_mean":4.425,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.525,"fresh_solve_rate":0.4708333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.4708333333333333,"library_size_mean":3.15,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.5458333333333333,"fresh_solve_rate":0.4583333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.4583333333333333,"library_size_mean":3.275,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.5625,"fresh_solve_rate":0.4208333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.4208333333333333,"library_size_mean":3.375,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.35,"fresh_solve_rate":0.5125,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.5125,"library_size_mean":2.1,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.3125,"fresh_solve_rate":0.475,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.475,"library_size_mean":1.875,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.3833333333333333,"fresh_solve_rate":0.525,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.525,"library_size_mean":2.3,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.3458333333333333,"fresh_solve_rate":0.4375,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.4375,"library_size_mean":2.075,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"NO_FAILURE_DIAGNOSIS":[{"gen":1,"dev_solve_rate":0.19583333333333333,"fresh_solve_rate":0.14166666666666666,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.14166666666666666,"library_size_mean":1.175,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.2708333333333333,"fresh_solve_rate":0.1625,"fresh_reuse_rate":0.020833333333333332,"fresh_novel_rate":0.14416666666666667,"library_size_mean":2.325,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":29,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.6125,"fresh_solve_rate":0.4416666666666667,"fresh_reuse_rate":0.07916666666666666,"fresh_novel_rate":0.4020833333333333,"library_size_mean":5.25,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.5541666666666667,"fresh_solve_rate":0.4833333333333333,"fresh_reuse_rate":0.20833333333333331,"fresh_novel_rate":0.35791666666666666,"library_size_mean":7.225,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":7,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.6416666666666667,"fresh_solve_rate":0.5125,"fresh_reuse_rate":0.2,"fresh_novel_rate":0.38875000000000004,"library_size_mean":9.025,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.7,"fresh_solve_rate":0.5208333333333333,"fresh_reuse_rate":0.25416666666666665,"fresh_novel_rate":0.36083333333333334,"library_size_mean":10.675,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":3,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.5083333333333333,"fresh_solve_rate":0.6291666666666667,"fresh_reuse_rate":0.3833333333333333,"fresh_novel_rate":0.40166666666666667,"library_size_mean":11.975,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.5,"fresh_solve_rate":0.625,"fresh_reuse_rate":0.3833333333333333,"fresh_novel_rate":0.39666666666666667,"library_size_mean":13.05,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.5666666666666667,"fresh_solve_rate":0.6541666666666667,"fresh_reuse_rate":0.4625,"fresh_novel_rate":0.35458333333333336,"library_size_mean":13.975,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.5833333333333333,"fresh_solve_rate":0.6458333333333333,"fresh_reuse_rate":0.45,"fresh_novel_rate":0.33416666666666667,"library_size_mean":14.75,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"RANDOM_DIAGNOSIS":[{"gen":1,"dev_solve_rate":0.24166666666666664,"fresh_solve_rate":0.1375,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.1375,"library_size_mean":1.45,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.25,"fresh_solve_rate":0.19583333333333333,"fresh_reuse_rate":0.029166666666666664,"fresh_novel_rate":0.16833333333333333,"library_size_mean":2.5,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":29,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.6458333333333333,"fresh_solve_rate":0.425,"fresh_reuse_rate":0.08333333333333333,"fresh_novel_rate":0.36916666666666664,"library_size_mean":5.45,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":1},{"gen":4,"dev_solve_rate":0.5833333333333333,"fresh_solve_rate":0.4458333333333333,"fresh_reuse_rate":0.2208333333333333,"fresh_novel_rate":0.2875,"library_size_mean":7.625,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":8,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.6125,"fresh_solve_rate":0.4916666666666667,"fresh_reuse_rate":0.2125,"fresh_novel_rate":0.34750000000000003,"library_size_mean":9.15,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":1},{"gen":6,"dev_solve_rate":0.625,"fresh_solve_rate":0.5166666666666667,"fresh_reuse_rate":0.30416666666666664,"fresh_novel_rate":0.31999999999999995,"library_size_mean":10.575,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":9,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.4916666666666667,"fresh_solve_rate":0.6416666666666667,"fresh_reuse_rate":0.3583333333333333,"fresh_novel_rate":0.4320833333333334,"library_size_mean":11.95,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":1},{"gen":8,"dev_solve_rate":0.5083333333333333,"fresh_solve_rate":0.5958333333333333,"fresh_reuse_rate":0.4,"fresh_novel_rate":0.3416666666666667,"library_size_mean":13.125,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":4,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.5791666666666667,"fresh_solve_rate":0.6291666666666667,"fresh_reuse_rate":0.4541666666666667,"fresh_novel_rate":0.32416666666666666,"library_size_mean":14.3,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":1},{"gen":10,"dev_solve_rate":0.5666666666666667,"fresh_solve_rate":0.65,"fresh_reuse_rate":0.475,"fresh_novel_rate":0.3083333333333333,"library_size_mean":15.025,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"SHUFFLED_FAILURE_MEMORY":[{"gen":1,"dev_solve_rate":0.375,"fresh_solve_rate":0.2791666666666667,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.2791666666666667,"library_size_mean":2.25,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.4875,"fresh_solve_rate":0.2708333333333333,"fresh_reuse_rate":0.03333333333333333,"fresh_novel_rate":0.2425,"library_size_mean":4.225,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":34,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.7625,"fresh_solve_rate":0.4875,"fresh_reuse_rate":0.13333333333333333,"fresh_novel_rate":0.4095833333333333,"library_size_mean":7.2,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":1},{"gen":4,"dev_solve_rate":0.6583333333333333,"fresh_solve_rate":0.5791666666666667,"fresh_reuse_rate":0.29166666666666663,"fresh_novel_rate":0.40374999999999994,"library_size_mean":9.5,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":18,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.7708333333333333,"fresh_solve_rate":0.6,"fresh_reuse_rate":0.2791666666666667,"fresh_novel_rate":0.4375,"library_size_mean":11.275,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":5},{"gen":6,"dev_solve_rate":0.8041666666666666,"fresh_solve_rate":0.6291666666666667,"fresh_reuse_rate":0.35416666666666663,"fresh_novel_rate":0.40875000000000006,"library_size_mean":13.275,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":14,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.6166666666666667,"fresh_solve_rate":0.7541666666666667,"fresh_reuse_rate":0.4625,"fresh_novel_rate":0.5320833333333332,"library_size_mean":14.825,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":1},{"gen":8,"dev_solve_rate":0.5375,"fresh_solve_rate":0.75,"fresh_reuse_rate":0.525,"fresh_novel_rate":0.4575,"library_size_mean":15.85,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":16,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.6708333333333333,"fresh_solve_rate":0.7375,"fresh_reuse_rate":0.5333333333333333,"fresh_novel_rate":0.4429166666666666,"library_size_mean":17.05,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":3},{"gen":10,"dev_solve_rate":0.6416666666666667,"fresh_solve_rate":0.7375,"fresh_reuse_rate":0.5333333333333333,"fresh_novel_rate":0.4116666666666666,"library_size_mean":17.875,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"NO_FAILURE_MEMORY":[{"gen":1,"dev_solve_rate":0.3958333333333333,"fresh_solve_rate":0.2125,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.2125,"library_size_mean":2.375,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.4541666666666667,"fresh_solve_rate":0.3,"fresh_reuse_rate":0.07083333333333333,"fresh_novel_rate":0.24874999999999997,"library_size_mean":4.3,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":37,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.775,"fresh_solve_rate":0.5083333333333333,"fresh_reuse_rate":0.125,"fresh_novel_rate":0.4220833333333333,"library_size_mean":7.5,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":4},{"gen":4,"dev_solve_rate":0.6458333333333333,"fresh_solve_rate":0.5875,"fresh_reuse_rate":0.2875,"fresh_novel_rate":0.4345833333333333,"library_size_mean":9.5,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":20,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.7666666666666667,"fresh_solve_rate":0.6125,"fresh_reuse_rate":0.29166666666666663,"fresh_novel_rate":0.4541666666666667,"library_size_mean":11.45,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":2},{"gen":6,"dev_solve_rate":0.8,"fresh_solve_rate":0.6041666666666666,"fresh_reuse_rate":0.3458333333333333,"fresh_novel_rate":0.38416666666666666,"library_size_mean":13.175,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":7,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.6083333333333333,"fresh_solve_rate":0.7208333333333333,"fresh_reuse_rate":0.4708333333333333,"fresh_novel_rate":0.48875,"library_size_mean":14.8,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":2},{"gen":8,"dev_solve_rate":0.5583333333333333,"fresh_solve_rate":0.7416666666666667,"fresh_reuse_rate":0.5125,"fresh_novel_rate":0.4520833333333333,"library_size_mean":15.9,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":11,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.6666666666666667,"fresh_solve_rate":0.7666666666666667,"fresh_reuse_rate":0.55,"fresh_novel_rate":0.495,"library_size_mean":16.95,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":1},{"gen":10,"dev_solve_rate":0.6166666666666667,"fresh_solve_rate":0.7166666666666667,"fresh_reuse_rate":0.5666666666666667,"fresh_novel_rate":0.3883333333333333,"library_size_mean":17.75,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"OBJECT_KNOWLEDGE_ONLY":[{"gen":1,"dev_solve_rate":0.2791666666666667,"fresh_solve_rate":0.25416666666666665,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.25416666666666665,"library_size_mean":1.675,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.425,"fresh_solve_rate":0.2333333333333333,"fresh_reuse_rate":0.0375,"fresh_novel_rate":0.20375000000000001,"library_size_mean":3.6,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.4333333333333333,"fresh_solve_rate":0.2958333333333333,"fresh_reuse_rate":0.10833333333333332,"fresh_novel_rate":0.20458333333333334,"library_size_mean":5.025,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.4041666666666667,"fresh_solve_rate":0.3708333333333333,"fresh_reuse_rate":0.17083333333333334,"fresh_novel_rate":0.24375,"library_size_mean":6.225,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.5416666666666666,"fresh_solve_rate":0.375,"fresh_reuse_rate":0.19166666666666665,"fresh_novel_rate":0.21416666666666667,"library_size_mean":7.5,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.4875,"fresh_solve_rate":0.4291666666666667,"fresh_reuse_rate":0.2458333333333333,"fresh_novel_rate":0.21791666666666668,"library_size_mean":8.55,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.35416666666666663,"fresh_solve_rate":0.4541666666666666,"fresh_reuse_rate":0.3125,"fresh_novel_rate":0.20541666666666666,"library_size_mean":9.5,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.3708333333333333,"fresh_solve_rate":0.475,"fresh_reuse_rate":0.32916666666666666,"fresh_novel_rate":0.22208333333333333,"library_size_mean":10.175,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.4333333333333333,"fresh_solve_rate":0.5083333333333333,"fresh_reuse_rate":0.3583333333333333,"fresh_novel_rate":0.22708333333333336,"library_size_mean":10.775,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.4125,"fresh_solve_rate":0.4625,"fresh_reuse_rate":0.3416666666666667,"fresh_novel_rate":0.17958333333333334,"library_size_mean":11.3,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"STRATEGY_KNOWLEDGE_ONLY":[{"gen":1,"dev_solve_rate":0.3333333333333333,"fresh_solve_rate":0.21666666666666665,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.21666666666666665,"library_size_mean":2.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.3375,"fresh_solve_rate":0.2,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.2,"library_size_mean":2.025,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":35,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.725,"fresh_solve_rate":0.4541666666666667,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.4541666666666667,"library_size_mean":4.35,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":4},{"gen":4,"dev_solve_rate":0.5458333333333333,"fresh_solve_rate":0.4541666666666667,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.4541666666666667,"library_size_mean":3.275,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":17,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.6708333333333333,"fresh_solve_rate":0.525,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.525,"library_size_mean":4.025,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":2},{"gen":6,"dev_solve_rate":0.6458333333333333,"fresh_solve_rate":0.5625,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.5625,"library_size_mean":3.875,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":18,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.5041666666666667,"fresh_solve_rate":0.6208333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.6208333333333333,"library_size_mean":3.025,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":4},{"gen":8,"dev_solve_rate":0.4625,"fresh_solve_rate":0.6208333333333333,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.6208333333333333,"library_size_mean":2.775,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":12,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.4958333333333333,"fresh_solve_rate":0.65,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.65,"library_size_mean":2.975,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":2},{"gen":10,"dev_solve_rate":0.4625,"fresh_solve_rate":0.6041666666666667,"fresh_reuse_rate":0.0,"fresh_novel_rate":0.6041666666666667,"library_size_mean":2.775,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}],"FROZEN_V0_BASELINE":[{"gen":1,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":2,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":3,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":4,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":5,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":6,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":7,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":8,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":9,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0},{"gen":10,"dev_solve_rate":0.0,"fresh_solve_rate":0.0,"fresh_reuse_rate":0.0,"fresh_novel_rate":1.0,"library_size_mean":0.0,"lifted_schemas_mean":0.0,"meta_adoptions_in_gen":0,"rollbacks_in_gen":0}]},"ksr81r_seal":{"schema":"cain42.ksr81r.omega_seal_record.v1","seal_label":"OMEGA-000002034","verdict":"ALLOWED","bundle":"clawx-site/evidence/ksr81r-autonomous-invention-meta-improvement-2026-12-06","bundle_merkle_root":"b1b436f131f69e78fafd4a556874eaa44e98ef1324db8d9b88436e6a8dcde0c5","artifact_merkle_root":"b1b436f131f69e78fafd4a556874eaa44e98ef1324db8d9b88436e6a8dcde0c5","file_count":66,"verifier":"verify_ksr81r_offline.py (stdlib, zero CAIN imports): 13/13 PASS","tamper":"10/10 rejected (8 with manifest+Merkle re-hashed)","sealed_at_utc":"2026-12-06T12:21:52Z","means":"Re-verification of the record and exact statistical recomputation at sealing time. Cryptographic integrity != scientific truth. External novelty and reproduction remain PENDING."},"primitives":[{"behavioral_sig":"495c0ae4ce46f0ab19bf60af","sample_id":"prim_alg_g9_017_d5b1d7","domain":"algebraic","out_type":"list","first_seen_seed":1000,"first_seen_gen":9,"diagnosed_cause":"algebraic_recurrence_or_polynomial_fold_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"mod","args":[{"op":"add","args":[{"op":"mul","args":["acc","p"]},"x"]},997]},"emit":"vec","family_tag":"poly","step_tag":"horner_997"},"program_hash":"d5b1d754573320ed","ast_size":16,"seeds_rediscovered":39},{"behavioral_sig":"3d1114770fb77cf538b0b20c","sample_id":"prim_gra_g8_016_3d1330","domain":"graph","out_type":"list","first_seen_seed":1000,"first_seen_gen":8,"diagnosed_cause":"graph_multihop_fixpoint_propagation_missing","program":{"kind":"FIXPOINT_ITER","init":"node_val","agg":"nbr_max","relax":"max_self_agg","emit":"vec"},"program_hash":"3d13302475961534","ast_size":6,"seeds_rediscovered":38},{"behavioral_sig":"8426c0393b23f27cd4f3e11a","sample_id":"prim_seq_g1_001_ccd292","domain":"sequential","out_type":"int","first_seen_seed":1000,"first_seen_gen":1,"diagnosed_cause":"conditional_run_or_event_counter_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"if_pos_idx","args":[{"op":"if_ge","args":["x","prev_x",{"op":"add","args":["acc",1]},1]},1]},"emit":"max_vec","family_tag":"cond_run","step_tag":"nondec_run"},"program_hash":"ccd292f06ea7bf86","ast_size":18,"seeds_rediscovered":37},{"behavioral_sig":"027b9d6d2769059ed64be322","sample_id":"prim_alg_g3_005_2f9085","domain":"algebraic","out_type":"int","first_seen_seed":1000,"first_seen_gen":3,"diagnosed_cause":"algebraic_recurrence_or_polynomial_fold_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"add","args":["acc",{"op":"mul","args":[{"op":"add","args":["idx",1]},"x"]}]},"emit":"last","family_tag":"poly","step_tag":"weighted_idx"},"program_hash":"2f90851ae39dfca5","ast_size":16,"seeds_rediscovered":35},{"behavioral_sig":"4b2fce07ab8ce1d07868ab7f","sample_id":"prim_seq_g10_019_626625","domain":"sequential","out_type":"int","first_seen_seed":1000,"first_seen_gen":10,"diagnosed_cause":"conditional_run_or_event_counter_missing","program":{"kind":"SEQ_SCAN","init":"const_1","step_ast":{"op":"if_pos_idx","args":[{"op":"if_cross_up","args":["prev_x","x","p",{"op":"add","args":["acc",1]},"acc"]},0]},"emit":"max_vec","family_tag":"cond_run","step_tag":"cross_up_p"},"program_hash":"6266256bd237259e","ast_size":19,"seeds_rediscovered":35},{"behavioral_sig":"39cd2369bb4fb78f7f5466bf","sample_id":"prim_gra_g3_006_5deaea","domain":"graph","out_type":"list","first_seen_seed":1000,"first_seen_gen":3,"diagnosed_cause":"graph_multihop_fixpoint_propagation_missing","program":{"kind":"FIXPOINT_ITER","init":"node_idx","agg":"nbr_min","relax":"min_self_agg","emit":"vec"},"program_hash":"5deaeac4557ade75","ast_size":6,"seeds_rediscovered":33},{"behavioral_sig":"6ce4be145f302b17b4db5732","sample_id":"prim_seq_g2_003_945fbb","domain":"sequential","out_type":"list","first_seen_seed":1000,"first_seen_gen":2,"diagnosed_cause":"monotonic_stateful_scan_missing","program":{"kind":"SEQ_SCAN","init":"first_x","step_ast":{"op":"max","args":["acc","x"]},"emit":"vec","family_tag":"accum","step_tag":"max"},"program_hash":"945fbbb2f3767015","ast_size":10,"seeds_rediscovered":33},{"behavioral_sig":"a4b27242f56284ac98250490","sample_id":"prim_alg_g4_009_6bf010","domain":"algebraic","out_type":"int","first_seen_seed":1001,"first_seen_gen":4,"diagnosed_cause":"algebraic_recurrence_or_polynomial_fold_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"if_pos_idx","args":[{"op":"add","args":["acc",{"op":"mul","args":[{"op":"sub","args":["x","prev_x"]},{"op":"sub","args":["x","prev_x"]}]}]},"acc"]},"emit":"last","family_tag":"poly","step_tag":"sq_diff_sum"},"program_hash":"6bf010f64b5ee340","ast_size":22,"seeds_rediscovered":32},{"behavioral_sig":"e97a295bf372fa885594a925","sample_id":"prim_seq_g1_002_f1c3e3","domain":"sequential","out_type":"list","first_seen_seed":1000,"first_seen_gen":1,"diagnosed_cause":"sequential_scan_or_variable_window_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"xor","args":["acc","x"]},"emit":"vec","family_tag":"accum","step_tag":"xor"},"program_hash":"f1c3e3e429cdde86","ast_size":10,"seeds_rediscovered":32},{"behavioral_sig":"9c7101c4d37b5115ef9f0b61","sample_id":"prim_seq_g6_013_f58056","domain":"sequential","out_type":"list","first_seen_seed":1000,"first_seen_gen":6,"diagnosed_cause":"sequential_scan_or_variable_window_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"add","args":["acc","x"]},"emit":"vec","family_tag":"accum","step_tag":"add"},"program_hash":"f580563dfa3b06ee","ast_size":10,"seeds_rediscovered":32},{"behavioral_sig":"64c4611bda3445466278c535","sample_id":"prim_gra_g6_012_83ed9e","domain":"graph","out_type":"int","first_seen_seed":1000,"first_seen_gen":6,"diagnosed_cause":"graph_fixpoint_or_masked_reduction_missing","program":{"kind":"FIXPOINT_ITER","init":"src_1_else_0","agg":"nbr_sum","relax":"max_self_agg","emit":"count_pos"},"program_hash":"83ed9e0cc3b60f5a","ast_size":6,"seeds_rediscovered":31},{"behavioral_sig":"51dbe12d6937876662bb2a0c","sample_id":"prim_seq_g5_011_257ccb","domain":"sequential","out_type":"int","first_seen_seed":1000,"first_seen_gen":5,"diagnosed_cause":"sequential_scan_or_variable_window_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"max","args":[0,{"op":"add","args":["acc","x"]}]},"emit":"max_vec","family_tag":"cond_run","step_tag":"kadane"},"program_hash":"257ccb8fbea1d4ca","ast_size":13,"seeds_rediscovered":31},{"behavioral_sig":"008be613b5008ca5b1a3ec24","sample_id":"prim_alg_g5_009_d04073","domain":"algebraic","out_type":"int","first_seen_seed":1000,"first_seen_gen":5,"diagnosed_cause":"algebraic_recurrence_or_polynomial_fold_missing","program":{"kind":"SEQ_SCAN","init":"const_1","step_ast":{"op":"mod","args":[{"op":"mul","args":["acc",{"op":"add","args":["x","p"]}]},97]},"emit":"last","family_tag":"poly","step_tag":"mod_prod_97"},"program_hash":"d040734ab86b63f8","ast_size":16,"seeds_rediscovered":28},{"behavioral_sig":"51484149143d5926ee808f18","sample_id":"prim_gra_g1_000_08d328","domain":"graph","out_type":"list","first_seen_seed":1000,"first_seen_gen":1,"diagnosed_cause":"graph_multihop_fixpoint_propagation_missing","program":{"kind":"FIXPOINT_ITER","init":"src_1_else_0","agg":"nbr_max","relax":"max_self_agg","emit":"vec"},"program_hash":"08d3287991ab69f0","ast_size":6,"seeds_rediscovered":28},{"behavioral_sig":"6b60308ea132cbf2b47e672d","sample_id":"prim_alg_g6_015_b66a0e","domain":"algebraic","out_type":"int","first_seen_seed":1001,"first_seen_gen":6,"diagnosed_cause":"algebraic_global_reduction_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"add","args":["acc",{"op":"sub","args":["x","p"]}]},"emit":"max_vec","family_tag":"accum","step_tag":"add_p"},"program_hash":"b66a0e3dbe66d583","ast_size":13,"seeds_rediscovered":26},{"behavioral_sig":"36cff753f204780b8b5d7001","sample_id":"prim_gra_g7_014_ed3e9a","domain":"graph","out_type":"int","first_seen_seed":1000,"first_seen_gen":7,"diagnosed_cause":"graph_fixpoint_or_masked_reduction_missing","program":{"kind":"FIXPOINT_ITER","init":"src_0_else_99","agg":"nbr_min","relax":"min_self_agg_plus1","emit":"max_finite"},"program_hash":"ed3e9a6aa628dae3","ast_size":6,"seeds_rediscovered":26},{"behavioral_sig":"ca8dd887725f6f83f6b96f32","sample_id":"prim_gra_g10_018_9dd2aa","domain":"graph","out_type":"int","first_seen_seed":1000,"first_seen_gen":10,"diagnosed_cause":"graph_fixpoint_or_masked_reduction_missing","program":{"kind":"TWO_STAGE_COMP","stage1":{"kind":"FIXPOINT_ITER","init":"src_1_else_0","agg":"nbr_max","relax":"max_self_agg","emit":"vec"},"combiner":"emit_mask_sum_vals"},"program_hash":"9dd2aaafa2c983d0","ast_size":9,"seeds_rediscovered":25},{"behavioral_sig":"22c228400f07b85cec8fba8d","sample_id":"prim_alg_g3_004_306c4a","domain":"algebraic","out_type":"int","first_seen_seed":1000,"first_seen_gen":3,"diagnosed_cause":"algebraic_recurrence_or_polynomial_fold_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"mod","args":[{"op":"add","args":[{"op":"mul","args":["acc","p"]},"x"]},997]},"emit":"last","family_tag":"poly","step_tag":"horner_997"},"program_hash":"306c4a5e99688734","ast_size":16,"seeds_rediscovered":24},{"behavioral_sig":"7e938903865d84f8c337b6e9","sample_id":"prim_alg_g5_008_839074","domain":"algebraic","out_type":"int","first_seen_seed":1000,"first_seen_gen":5,"diagnosed_cause":"algebraic_global_reduction_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"if_even_idx","args":[{"op":"add","args":["acc","x"]},{"op":"sub","args":["acc","x"]}]},"emit":"last","family_tag":"poly","step_tag":"alt_sum"},"program_hash":"839074ebfcb12c75","ast_size":16,"seeds_rediscovered":22},{"behavioral_sig":"b8791dba6cfa78bc5e1ae656","sample_id":"prim_gra_g4_007_7148b1","domain":"graph","out_type":"list","first_seen_seed":1000,"first_seen_gen":4,"diagnosed_cause":"graph_multihop_fixpoint_propagation_missing","program":{"kind":"FIXPOINT_ITER","init":"src_0_else_99","agg":"nbr_min","relax":"min_self_agg_plus1","emit":"vec"},"program_hash":"7148b102262da190","ast_size":6,"seeds_rediscovered":22},{"behavioral_sig":"d769d06ce6f135ed86ce3d83","sample_id":"prim_gra_g5_010_2f7f33","domain":"graph","out_type":"int","first_seen_seed":1000,"first_seen_gen":5,"diagnosed_cause":"graph_fixpoint_or_masked_reduction_missing","program":{"kind":"TWO_STAGE_COMP","stage1":{"kind":"FIXPOINT_ITER","init":"src_0_else_99","agg":"nbr_min","relax":"min_self_agg_plus1","emit":"vec"},"combiner":"emit_weighted_vals"},"program_hash":"2f7f33e60c1db385","ast_size":9,"seeds_rediscovered":20},{"behavioral_sig":"214d79fa2bdde58582717fac","sample_id":"prim_alg_g5_013_9bb32e","domain":"algebraic","out_type":"int","first_seen_seed":1001,"first_seen_gen":5,"diagnosed_cause":"algebraic_global_reduction_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"add","args":["acc","x"]},"emit":"last","family_tag":"accum","step_tag":"add"},"program_hash":"9bb32e094575f9ae","ast_size":10,"seeds_rediscovered":19},{"behavioral_sig":"ee8ac12abc2217085c75f0c8","sample_id":"prim_gra_g8_015_8dcfed","domain":"graph","out_type":"int","first_seen_seed":1000,"first_seen_gen":8,"diagnosed_cause":"graph_multistage_distance_filter_missing","program":{"kind":"TWO_STAGE_COMP","stage1":{"kind":"FIXPOINT_ITER","init":"src_0_else_99","agg":"nbr_min","relax":"min_self_agg_plus1","emit":"vec"},"combiner":"emit_ge3_max_vals"},"program_hash":"8dcfed99df1cfa87","ast_size":9,"seeds_rediscovered":19},{"behavioral_sig":"ca6bb7818104ef9443051c1f","sample_id":"prim_seq_g8_013_ce3753","domain":"sequential","out_type":"int","first_seen_seed":1002,"first_seen_gen":8,"diagnosed_cause":"sequential_scan_or_variable_window_missing","program":{"kind":"WINDOW_REDUCE","win_mode":"param_k","agg":"sum","emit":"max_vec"},"program_hash":"ce375304f49c4960","ast_size":5,"seeds_rediscovered":18},{"behavioral_sig":"1a6d48521646652d94d012d1","sample_id":"prim_alg_g7_016_37da0f","domain":"algebraic","out_type":"int","first_seen_seed":1011,"first_seen_gen":7,"diagnosed_cause":"conditional_run_or_event_counter_missing","program":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"max","args":[0,{"op":"sub","args":[{"op":"add","args":["acc","x"]},"p"]}]},"emit":"sum_vec","family_tag":"cond_run","step_tag":"cusum_p"},"program_hash":"37da0ff4066ec4b9","ast_size":16,"seeds_rediscovered":10},{"behavioral_sig":"0ce25197abd8135a2576fe20","sample_id":"prim_seq_g9_018_722c09","domain":"sequential","out_type":"int","first_seen_seed":1015,"first_seen_gen":9,"diagnosed_cause":"sequential_scan_or_variable_window_missing","program":{"kind":"TWO_STAGE_COMP","stage1":{"kind":"SEQ_SCAN","init":"first_x","step_ast":{"op":"max","args":["acc","x"]},"emit":"vec","family_tag":"accum","step_tag":"max"},"combiner":"emit_max_z_minus_x"},"program_hash":"722c0949f609b02b","ast_size":13,"seeds_rediscovered":4},{"behavioral_sig":"c505521319074563499d78f7","sample_id":"prim_seq_g10_016_69b177","domain":"sequential","out_type":"int","first_seen_seed":1039,"first_seen_gen":10,"diagnosed_cause":"conditional_run_or_event_counter_missing","program":{"kind":"TWO_STAGE_COMP","stage1":{"kind":"SEQ_SCAN","init":"first_x","step_ast":{"op":"max","args":["acc","x"]},"emit":"vec","family_tag":"accum","step_tag":"max"},"combiner":"pipe_above_half_z","stage2":{"kind":"SEQ_SCAN","init":"const_0","step_ast":{"op":"if_gt","args":["x","p",{"op":"add","args":["acc",1]},0]},"emit":"max_vec","family_tag":"cond_run","step_tag":"debounce_gt_p"}},"program_hash":"69b17796b474d9f4","ast_size":28,"seeds_rediscovered":1}],"manifest_sample":{"GOVERNANCE.json":"93cfb8492be8469c4dae302e3557c7a6ef5ebeefaf12ea3a65b945fd33b635ad","KSR81R_CLAIMS_AND_LIMITATIONS.md":"65f385e70b0581de187efc7f3daa38fcdd7a2e411ac9d4acbca8769798baf7a6","KSR81R_COMPUTE_PROFILE.json":"59d14aaa84b8683f1a5ccc0e78bb7d53446de6f82dca0daf7476a2583ab9f1e0","KSR81R_CONTROL_RESULTS.json":"ad43fe384ff31d0cc67805299b2c6cd0ebeaf839b453e445841e74bb5640c897","KSR81R_COST_LEDGER.json":"2d88050e6ac88178cc572d5f04ebea10f7de732726cb6083da6b2d53156c6417","KSR81R_DIAGNOSIS.md":"52d5d614f15a533f05d4f8c07583b972c58a26f99c5abd4fdfccb0569b9756dc","KSR81R_EXTERNAL_REVIEW_PACKAGE/ATTESTATION_TEMPLATE.json":"d42ce166b4aef673d822bfa727df15eeb78974b62a3a1076273cf3508676e63d","KSR81R_EXTERNAL_REVIEW_PACKAGE/BLINDED_CANDIDATES.json":"41ad2d6838ba93b1b187b195c028b6d00e6753636ec77acc359a8ea1744e5b92","KSR81R_EXTERNAL_REVIEW_PACKAGE/JUDGE_INSTRUCTIONS.md":"1700714889cf72719436180a5f8651b93db42a08e925bfdf803c070db486fc68","KSR81R_EXTERNAL_REVIEW_PACKAGE/UNBLINDING_KEY_COMMITMENT.sha256":"51ce2385dcbe89988fd9760c1f97d8e95599b17548518d813b8a36638e0193de","KSR81R_FAILURE_ANALYSIS.md":"d4b6b215c01a0c3bc93538a12b8cce21b3bd273855be7c98fc75ac5adc7f408b","KSR81R_FINAL_REPORT.json":"3aafe760c5c104115d0086469b5ba6c749ebe49c708adc8212a5fde0ce6c8653","KSR81R_FINAL_REPORT.md":"c7dde79073e8776b404c1868fa0c22fae34084d5a91b70d4587f1c315481274c","KSR81R_GENERATION_HISTORY.json":"8e793dba6881bc6d9241c7b23ae81efce53f29be854e0f94d7616146ddf78926","KSR81R_META_IMPROVER_ANALYSIS.md":"1845b29902a784de94d30310a1cc45e40f506ad7d5ad02c762034537083fd205","KSR81R_PREREGISTRATION.json":"55475a35a52827d309a64272b4419c26573bb3ee3d4d28068a5ee24b7e1e345f","KSR81R_PREREGISTRATION.md":"8533a9618df5c33ad090fc69f3498cd188827c876821ffb8378eefa14990cc70","KSR81R_PRIMITIVE_REGISTRY.json":"05b5a88d0960b22de1c7ce366360fff56560d6741dfdbca072ef45d4b577433c","KSR81R_RAW_RESULTS/seed_1000.json":"4947b72b9fca2b976d5e63faf65968d294b8e28f6c03cd0d88d835e3d604f33c","KSR81R_RAW_RESULTS/seed_1001.json":"a79e625d47a669b7054f63785afd8593eb3e8e52b7ec449dc90cd204be2aaff1","KSR81R_RAW_RESULTS/seed_1002.json":"e36b415fedf769af3aa9095c1adc6eae63e7cefb32c544ee93852fac6dfb1429","KSR81R_RAW_RESULTS/seed_1003.json":"ebf257f38042e8bc7259fcb6556b0b49a47acae35e564f9bec5a31b11015a52d","KSR81R_RAW_RESULTS/seed_1004.json":"ce85dcbc5663eb0b5ca23bc85da9ebddf480f2a95ea2e747f2c158b453b1f928","KSR81R_RAW_RESULTS/seed_1005.json":"2341c9842b2f3c691782b75e4db8130f40e39ec97bd8a62de5a15d0495a05ebb","KSR81R_RAW_RESULTS/seed_1006.json":"3eb8e56bb5a746386eddb7e5d69c7ea24a63fb2b518a33ac6c7afe9bdedc6a0c","KSR81R_RAW_RESULTS/seed_1007.json":"ab4ea8cbf1aa34b65949925fbac1e12b0ac8b53997ba841f74f87ade2c48cfdc","KSR81R_RAW_RESULTS/seed_1008.json":"43cf808df576b6a61a1bb20b9c2a4a9ad43df3e1fc5ed039dee23aaa2d940a54","KSR81R_RAW_RESULTS/seed_1009.json":"c4c483fbd9a3cbe4ca4ea97580e35c03dd6757a3eacb3c93d3eed2c2634906a4","KSR81R_RAW_RESULTS/seed_1010.json":"d4ec28369112e75b9f93ef7079fd82297cdcda4b31166e716e8284bc02447ee0","KSR81R_RAW_RESULTS/seed_1011.json":"c7dfa02b71bc0462728494a54cc0d0b15e3b3bc2d3b8b40de1850c9e503d3458","KSR81R_RAW_RESULTS/seed_1012.json":"cd74a6f62ffb2be46a07aedb853a6003341d68cd273f71ffe392237882a7d19e","KSR81R_RAW_RESULTS/seed_1013.json":"41b86a65f94d09201406af7a797893487f6169d6c55072a7e5b06631fae1bc8d","KSR81R_RAW_RESULTS/seed_1014.json":"a7033c5ecd06a9d94aaa3116b135b55ec2f253be1aab77701ebc98c50af2847e","KSR81R_RAW_RESULTS/seed_1015.json":"39d2b178e33bbbf853c06f7eb8ef4166491b407e890bbfb88e7f3d4aca9f786b","KSR81R_RAW_RESULTS/seed_1016.json":"54bd46fc71baa1034157974aca449fec98c382b6058c82f24002633829cec514","KSR81R_RAW_RESULTS/seed_1017.json":"975daff85cb990093d4bdbb24ceddf7631b037744e7d150184fc4da12e7d6a21","KSR81R_RAW_RESULTS/seed_1018.json":"0e73aa67a89efa49c55dcec7dd239c44dd19928f7e201da784bbb50588488c84","KSR81R_RAW_RESULTS/seed_1019.json":"2e0e7146dbfe4edabf2f9ba3de440f8766ae48f7d45a5e3252e5707078db0732","KSR81R_RAW_RESULTS/seed_1020.json":"9c91f3bf13339e8b3fa730535622adf5f3d069f09aeaea6405f17af21951d318","KSR81R_RAW_RESULTS/seed_1021.json":"0964d16862763498e277bb82031afaf285fb51af1f0af32ff67ae4cabeb04aa6","KSR81R_RAW_RESULTS/seed_1022.json":"45a3c7612ca85ca4fbcaa6d9c40f6dd0476bb8a16abe63f1564e9ecc3ca7fa6a","KSR81R_RAW_RESULTS/seed_1023.json":"8d17e934dfadb0c60d36ba0796f1077e18993497a370e8b461187e3b281840f5","KSR81R_RAW_RESULTS/seed_1024.json":"c39d806096b679b0e465438fdd23224e9c06791ff4d28c4b31c68154b007cd71","KSR81R_RAW_RESULTS/seed_1025.json":"2b2c2f37d35129711de20c4c0c9b03b69cd9b8cfc20b6a571442e526bd5bae74","KSR81R_RAW_RESULTS/seed_1026.json":"c58d9cb5a076f9305482b37fbeec7989ecda0083eb912aa2f99b08a0215e3bf4","KSR81R_RAW_RESULTS/seed_1027.json":"bb0cb55abb70e41766ff9ca8279e3fb7ee508b76e341b70c996ca10ca168f5b8","KSR81R_RAW_RESULTS/seed_1028.json":"eba0bab5c93baa2c4020e9c8094f510b55d68ead84070567aa4be05757479bf5","KSR81R_RAW_RESULTS/seed_1029.json":"f2f6b82d75ac8fcb0210199a7ddaa9f63bb44c373f5cc3f8de14c7c6367b3120","KSR81R_RAW_RESULTS/seed_1030.json":"28fca4da1e7d42be2aad7907387872ebe7370266777d9cedec9e491904173bc0","KSR81R_RAW_RESULTS/seed_1031.json":"f4c6f2753248bcd58fcc55f35ac682fd9cf349ae134e8aebf9d5302949b8d32c","KSR81R_RAW_RESULTS/seed_1032.json":"1609b2cd7cccf3ed55c899fa4f9411071ab4b93400cd2202674ee35b044c1e4f","KSR81R_RAW_RESULTS/seed_1033.json":"8f7410d86e4d5a822c7e7d141e502e6fa360d17427799862172e94a8d75e34b3","KSR81R_RAW_RESULTS/seed_1034.json":"0574781642b30cd1e780fa941dac6383aef7f55bfbcfe238c1bdce3c3d1a9e94","KSR81R_RAW_RESULTS/seed_1035.json":"d0155e3b9e9540a2be53c7f8711634ca5bbacb1a39bf7d429d1b24f4e8953155","KSR81R_RAW_RESULTS/seed_1036.json":"9823e39034177570db57cc55a2f3e27ba822eec9cc4479c74d546b348e2c70b7","KSR81R_RAW_RESULTS/seed_1037.json":"71f52f3332b6179775d8f4c514056214f3b6d78382b40d00e019829401a8efdf","KSR81R_RAW_RESULTS/seed_1038.json":"e5294b4b02e11e98297dba2482600d3226303590fead2bcf658adb7a32b7fdb8","KSR81R_RAW_RESULTS/seed_1039.json":"743bff9ba788d9ca5717d42145f3e90545927eff1c9d4121617e817b2961b740","KSR81R_REPRODUCE.md":"88d392c9c41d7a4bb912c20a5c340ac89a17968b29b1ed5e0be964d3111d9ed2","KSR81R_STATISTICS.json":"ad53cbe71878e832b7c5b1464bdde85d34b0ab1048117f2edaa4eca1946b68be","KSR81R_VERIFICATION_REPORT.md":"ee84c9c8176a915a835b0e64cbe9ad28fc1bb7211ffa8467db7183499e567ac1","README.md":"145df60b88aacebbc423206f6f1dbd739a4bb24a9cf6c1bf11e417525b7befcf","diagnosis/KSR81R_DIAGNOSIS.json":"b1c5c443848f7b384959484b8da6c279bafd699c6b9a853ff05b292a5b3fae25","diagnosis/KSR81R_DIAGNOSIS.md":"52d5d614f15a533f05d4f8c07583b972c58a26f99c5abd4fdfccb0569b9756dc","prereg_sha256.txt":"5dd381ca02ad1d5323a31697cc6811341dd79e52ff7cdd43b0a6694928f59e32","verify_ksr81r_offline.py":"de89aca850cdb158905f560304ae9cf4883dd21222972da3de65c91d79492ef6"},"daily_records":[{"id":"KSR-81R","verdict":"PASS_INTERNAL_PENDING_EXTERNAL","seal":"OMEGA-000002034","metric":"14/14 Holm primary gates PASS (n=40); FULL vs FROZEN_META 0.726 vs 0.530 (All), 0.863 vs 0.388 (Empty-Lib Inventor), 0.593 vs 0.297 (Unseen Dynamic Transfer); -40.5% ops/inv; 0 FP; $0 API; External PENDING","url":"https://cainstudio.github.io/cain-42-ksr81r-autonomous-invention/"},{"id":"KSR-81","verdict":"PARTIAL","seal":"OMEGA-000002015","metric":"Preserved untouched: 40x12x13 finite-carrier confirmatory; invention & diagnosis PASS; meta INVALID_NO_HEADROOM (+0.000, 0 adoptions); transfer PARTIAL_CEILING; External PENDING","url":"https://cainstudio.github.io/cain-42-ksr81-omega-000002015/"},{"id":"KSR-80","verdict":"PARTIAL_NOT_ISSUED","seal":"PORTFOLIO_45_45","metric":"Portfolio track PASS internally (G0-G3); second-order NULL (META_FROZEN 0.7561 > FULL 0.7397, 8.125% adoption); 30x20 open-invention stalled at 0/30 seeds (99.96% in find_match)","url":"https://cainstudio.github.io/cain-42-ksr80-forensic-reconstruction/"},{"id":"KSR-78","verdict":"PARTIAL","seal":"SEALED_32_SEED","metric":"32-seed cross-generational meta-learning core 10/10 PASS; second-order FAIL; 24-seed independent non-replication preserved","url":"https://cainstudio.github.io/cain-42-ksr-lineage-71-to-81r/"},{"id":"KSR-76","verdict":"PARTIAL","seal":"SEALED_LINEAGE","metric":"Failure-directed invention 0.870 vs frozen 0.350; 3-rung compounding then plateau; third-order NULL","url":"https://cainstudio.github.io/cain-42-ksr-lineage-71-to-81r/"},{"id":"KSR-71","verdict":"PARTIAL","seal":"SEALED_FDD1ED08","metric":"411/500 cumulative; 224/300 new earned; efficiency -2.617 tests confirmed; higher-order partial","url":"https://cainstudio.github.io/cain-42-ksr-lineage-71-to-81r/"},{"id":"LEV-3","verdict":"NOT_SUPPORTED","seal":"OMEGA-000001488","metric":"","url":"https://clawx.click/evidence/e486-lev3-selection-fidelity-2026-12-01/"},{"id":"PDI-1","verdict":"PRIMITIVE_DISAMBIGUATION_SUPPORTED","seal":"OMEGA-000001486","metric":"","url":"https://clawx.click/evidence/e485-pdi1-primitive-identification-2026-12-01/"},{"id":"KSR-25L","verdict":"LONG_HORIZON_PERSISTENCE_PARTIAL","seal":"OMEGA-000001657","metric":"","url":"https://clawx.click/evidence/ksr25l-long-horizon-memory-rsi-2026-12-02/"},{"id":"KSR-25","verdict":"SUBGOAL_DEPTH3_DECISION_GRADE","seal":"OMEGA-000001653","metric":"","url":"https://clawx.click/evidence/ksr25-latent-subgoal-rsi-2026-12-02/"},{"id":"RDX-2","verdict":"PARTIAL","seal":"OMEGA-000001506","metric":"","url":"https://clawx.click/evidence/e487-rdx2-hard-family-2026-12-01/"},{"id":"KSR-25M","verdict":"UTILITY_RETENTION_PARTIAL","seal":"OMEGA-000001658","metric":"","url":"https://clawx.click/evidence/ksr25m-long-horizon-memory-rsi-2026-12-02/"},{"id":"E95","verdict":"POSITIVE_BOUNDED","seal":"","metric":"","url":"https://clawx.click/evidence/e95-recursive-intelligence-2026-11-18/"},{"id":"E129","verdict":"POSITIVE_BOUNDED","seal":"","metric":"","url":"https://clawx.click/evidence/e129-rsi-2026-11-21/"},{"id":"E130","verdict":"NEGATIVE_OR_PARTIAL","seal":"","metric":"","url":"https://clawx.click/evidence/e130-rsi-2026-11-21/"},{"id":"E131","verdict":"NEGATIVE_OR_PARTIAL","seal":"","metric":"","url":"https://clawx.click/evidence/e131-rsi-2026-11-21/"},{"id":"E132","verdict":"NEGATIVE_OR_PARTIAL","seal":"","metric":"","url":"https://clawx.click/evidence/e132-rsi-2026-11-21/"},{"id":"E135","verdict":"POSITIVE_BOUNDED","seal":"","metric":"","url":"https://clawx.click/evidence/e135-rsi-2026-11-21/"},{"id":"E136","verdict":"NEGATIVE_OR_PARTIAL","seal":"","metric":"","url":"https://clawx.click/evidence/e136-rsi-2026-11-21/"},{"id":"E145","verdict":"NEGATIVE","seal":"","metric":"","url":"https://clawx.click/evidence/e145-mass-scale-research-2026-11-22/"},{"id":"E146","verdict":"INCONCLUSIVE","seal":"","metric":"","url":"https://clawx.click/evidence/e146-rsi-acceptance-fix-2026-11-22/"},{"id":"E147","verdict":"INCONCLUSIVE","seal":"","metric":"","url":"https://clawx.click/evidence/e147-diagnosing-proposer-2026-11-22/"},{"id":"E148","verdict":"INCONCLUSIVE","seal":"","metric":"","url":"https://clawx.click/evidence/e148-confirmatory-rsi-2026-11-22/"},{"id":"E149","verdict":"REPLICATION_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/e149-replication-2026-11-22/"},{"id":"E150","verdict":"EFFICIENCY_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/e150-recursive-research-2026-11-22/"},{"id":"E152","verdict":"CODE_CHANGES_ACCEPTED_NOT_CONFIRMED","seal":"","metric":"","url":"https://clawx.click/evidence/e152-compounding-code-2026-11-23/"},{"id":"E151","verdict":"NO_ACCEPTED_CODE_CHANGE","seal":"","metric":"","url":"https://clawx.click/evidence/e151-self-writing-research-2026-11-23/"},{"id":"E156","verdict":"INCONCLUSIVE_EFFICIENCY_RULE","seal":"","metric":"","url":"https://clawx.click/evidence/e156-atlas-replication-2026-11-23/"},{"id":"E155","verdict":"NAME_RULE_NOT_MET","seal":"","metric":"","url":"https://clawx.click/evidence/e155-superorganism-test-2026-11-23/"},{"id":"E154","verdict":"MODEL_ASSISTED_RESEARCH_NO_CAPABILITY_CLAIM","seal":"","metric":"","url":"https://clawx.click/evidence/e154-claude-research-r2-2026-11-23/"},{"id":"E153","verdict":"IN_PROGRESS","seal":"","metric":"","url":"https://cainstudio.online/e153-dev.json"},{"id":"RSD-1","verdict":"RSI_DECIDABILITY_AUDITED","seal":"","metric":"","url":"https://clawx.click/evidence/rsd-rsi-decidability-2026-11-30/"},{"id":"SIA-1","verdict":"ADAPTIVE_ALLOCATION_SHIFTS_THE_FRONTIER","seal":"","metric":"","url":"https://clawx.click/evidence/sia-1-adaptive-allocation-2026-11-30/"},{"id":"SIA-2","verdict":"SPARSE_DISCOVERY_FRONTIER_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia2-sparse-discovery-2026-11-30/"},{"id":"SIA-3","verdict":"DISCOVERY_COST_CURVE_MEASURED","seal":"","metric":"","url":"https://clawx.click/evidence/sia3-discovery-cost-2026-11-30/"},{"id":"SIA-6","verdict":"HETEROGENEITY_ROBUST_METHOD_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia6-heterogeneous-loading-2026-11-30/"},{"id":"RSI-NINTH","verdict":"RSI_NINTH_RUNG_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/rsi-ninth-rung-2026-11-30/"},{"id":"RSI-TWELFTH","verdict":"RSI_TWELFTH_RUNG_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/rsi-twelfth-rung-2026-11-30/"},{"id":"RSI-SIXTH","verdict":"RSI_SIXTH_RUNG_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/rsi-sixth-rung-2026-11-30/"},{"id":"RSI-ALPHABET","verdict":"RSI_ALPHABET_EXPANSION_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/rsi-alphabet-expansion-2026-11-30/"},{"id":"RSI-ASCENT","verdict":"RSI_FIFTH_RUNG_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/rsi-ascent-fifth-rung-2026-11-30/"},{"id":"SIA-21A","verdict":"ALIAS_RESOLUTION_GATE_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia21a-alias-gate-2026-11-30/"},{"id":"KSR-13","verdict":"NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/ksr13-structural-selection-2026-12-02/"},{"id":"CEIL-1","verdict":"CEILING_CONFIRMED","seal":"","metric":"","url":"https://clawx.click/evidence/ceil1-nonrecursive-control-ceiling-2026-12-01/"},{"id":"KSR-8","verdict":"PARTIAL_OR_NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/ksr8-supreme-trinity-agi-rsi-2026-12-01/"},{"id":"SIA-20M","verdict":"GUARD_MUTATION_AUDITED_GAP_FIXED","seal":"","metric":"","url":"https://clawx.click/evidence/sia20m-guard-audit-2026-11-30/"},{"id":"SIA-19V","verdict":"STATISTICAL_CORE_UNDER_TESTED_REPAIR_PROVEN","seal":"","metric":"","url":"https://clawx.click/evidence/sia19v-mutation-audit-2026-11-30/"},{"id":"SIA-18C","verdict":"STREAMING_PRECISION_ROBUST","seal":"","metric":"","url":"https://clawx.click/evidence/sia18c-cost-aware-streaming-2026-11-30/"},{"id":"SIA-17S","verdict":"STREAMING_CONCENTRATION_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia17s-streaming-discovery-2026-11-30/"},{"id":"SIA-13R","verdict":"CV_SHRINKAGE_SAFETY_FIX_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia13r-cv-shrinkage-2026-11-30/"},{"id":"SIA-12M","verdict":"PILOT_OPTIMISM_MEASURED","seal":"","metric":"","url":"https://clawx.click/evidence/sia12m-pilot-audit-2026-11-30/"},{"id":"SIA-11R","verdict":"NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia11r-real-cladder-2026-11-30/"},{"id":"SIA-10C","verdict":"SHARED_TIME_CHANGE_ABSORBED_BY_MORE_FACTORS","seal":"","metric":"","url":"https://clawx.click/evidence/sia10c-segmented-factor-2026-11-30/"},{"id":"RSI-KIT-2","verdict":"CLEAN_COPY_8_OF_8","seal":"","metric":"","url":"https://clawx.click/evidence/rsi-kit-2-2026-11-30/"},{"id":"SIA-9C","verdict":"NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia9c-rotating-contrast-2026-11-30/"},{"id":"SIA-8C","verdict":"SPARSE_CONTRAST_BOUNDARY_MAPPED","seal":"","metric":"","url":"https://clawx.click/evidence/sia8c-sparse-contrast-2026-11-30/"},{"id":"SIA-7C","verdict":"MULTIFACTOR_SHOCK_MODEL_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia7c-contrast-shock-2026-11-30/"},{"id":"SIA-7F","verdict":"MULTIFACTOR_METHOD_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia7f-multifactor-2026-11-30/"},{"id":"SIA-8F","verdict":"STOPPED_MULTIFACTOR_EFFICIENCY_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia8f-stopped-multifactor-2026-11-30/"},{"id":"RBL-1","verdict":"REPEATED_BLOCK_DECISION_CONFIRMED","seal":"","metric":"","url":"https://clawx.click/evidence/rbl-repeated-block-2026-11-30/"},{"id":"BID-1","verdict":"BLOCK_IDENTIFIABILITY_CORRECTED","seal":"","metric":"","url":"https://clawx.click/evidence/bid-block-identifiability-2026-11-30/"},{"id":"PWR-1","verdict":"BLOCK_BUDGET_MAPPED","seal":"","metric":"","url":"https://clawx.click/evidence/pwr-block-budget-2026-11-30/"},{"id":"BLV-1","verdict":"BLOCKED_VARIANCE_CORRECTED","seal":"","metric":"","url":"https://clawx.click/evidence/blv-blocked-variance-2026-11-30/"},{"id":"BLC-1","verdict":"BLOCKED_REDECISION_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/blc-blocked-redecision-2026-11-30/"},{"id":"HPX-1","verdict":"HEADROOM_MEASURED_POLICY_SELECTION_UNREACHABLE","seal":"","metric":"","url":"https://clawx.click/evidence/hpx-operator-headroom-2026-11-30/"},{"id":"RTR-1","verdict":"SEALED","seal":"","metric":"","url":"https://clawx.click/evidence/rtr-waste-router-2026-11-30/"},{"id":"SIA-7","verdict":"COVARIATE_ADJUSTED_META_DISCOVERY_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia7-covariate-meta-2026-11-30/"},{"id":"FRD-1","verdict":"FRONTIER_DOCKET_VERIFIED","seal":"","metric":"","url":"https://clawx.click/evidence/frd-frontier-docket-2026-11-30/"},{"id":"RSI-KIT-3","verdict":"CLEAN_COPY_4_OF_4","seal":"","metric":"","url":"https://clawx.click/evidence/rsi-kit-3-2026-11-30/"},{"id":"PPS-1","verdict":"NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/pps-poisoned-pilot-2026-11-30/"},{"id":"CSP-3","verdict":"NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/csp3-sesoi-boundary-2026-11-30/"},{"id":"CSP-2","verdict":"PROTOCOL_GAIN_REPLICATES","seal":"","metric":"","url":"https://clawx.click/evidence/csp2-protocol-replication-2026-11-30/"},{"id":"CSP-1","verdict":"PROTOCOL_GAIN_GENERALIZES","seal":"","metric":"","url":"https://clawx.click/evidence/csp-confirm-to-decide-contrast-2026-11-30/"},{"id":"XLT-1","verdict":"NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/xlt-cross-lineage-transfer-2026-11-30/"},{"id":"SIA-5","verdict":"ADAPTIVE_DISCOVERY_METHOD_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/sia5-adaptive-discovery-2026-11-30/"},{"id":"SIA-4","verdict":"REGIME_TRANSFER_PARTIAL","seal":"","metric":"","url":"https://clawx.click/evidence/sia4-regime-transfer-2026-11-30/"},{"id":"RSI-KIT","verdict":"RECORD_LEVEL_REPRODUCTION_4_OF_4","seal":"","metric":"","url":"https://clawx.click/evidence/rsi-reviewer-kit-2026-11-30/"},{"id":"LEX-3","verdict":"LEVEL_E_NOT_SUPPORTED_DESPITE_HIGHER_R","seal":"","metric":"","url":"https://clawx.click/evidence/lex3-fidelity-falsification-2026-12-01/"},{"id":"CLT-2B","verdict":"OPEN_WORLD_CROSS_LINEAGE_TRANSFER_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/clt-2b-residual-gate-transfer-2026-12-01/"},{"id":"KSR-1","verdict":"REAL_CODE_REPAIR_PROCESS_IMPROVEMENT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/ksr1-real-code-repair-process-2026-12-01/"},{"id":"KSR-2","verdict":"PARTIAL","seal":"","metric":"","url":"https://clawx.click/evidence/ksr2-keystone-supreme-rsi-evolution-2026-12-01/"},{"id":"KSR-3","verdict":"PARTIAL","seal":"","metric":"","url":"https://clawx.click/evidence/ksr3-proofloop-falsework-keystone-rsi-2026-12-01/"},{"id":"KSR-4","verdict":"LIVE_LLM_TRINITY_WITNESS_RSI_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/ksr4-live-llm-trinity-rsi-2026-12-01/"},{"id":"KSR-18","verdict":"SEALED","seal":"","metric":"","url":"https://clawx.click/evidence/ksr18-external-task-bank-2026-12-02/"},{"id":"KSR-14-ENSEMBLE","verdict":"SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/ksr14-ensemble-controlled-2026-12-01/"},{"id":"KSR-14-SCALE100","verdict":"PARTIAL","seal":"","metric":"","url":"https://clawx.click/evidence/ksr14-scale100-bounded-rsi-2026-12-02/"},{"id":"KSR-16","verdict":"SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/ksr16-freeform-ast-rsi-2026-12-02/"},{"id":"KSR-17","verdict":"SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/ksr17-meta-ast-rsi-2026-12-02/"},{"id":"E157","verdict":"POSITIVE_BOUNDED_NO_COMPOUNDING","seal":"","metric":"","url":"https://clawx.click/evidence/e157-research-organism-2026-11-23/"},{"id":"E162","verdict":"NEGATIVE_NO_BREAKTHROUGH","seal":"","metric":"","url":"https://clawx.click/evidence/e162-generalization-2026-11-23/"},{"id":"E166","verdict":"POSITIVE_BOUNDED_NOT_GENERAL","seal":"","metric":"","url":"https://clawx.click/evidence/e166-generalization-firewall-2026-11-24/"},{"id":"E167","verdict":"NEGATIVE_OR_PARTIAL","seal":"","metric":"","url":"https://clawx.click/evidence/e167-written-vs-chosen-2026-11-24/"},{"id":"E180","verdict":"MULTIGEN_COMPOUNDING_NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/e180-prereg-chain-2026-11-24/"},{"id":"E181","verdict":"SIX_GENERATIONS_REPLICATED (H4 self-written code NOT_SUPPORTED)","seal":"","metric":"","url":"https://clawx.click/evidence/e181-compounding-chains-2026-11-24/"},{"id":"E184 / E185","verdict":"AUDITED_WITH_CORRECTIONS","seal":"","metric":"","url":"https://clawx.click/evidence/e185-audit-of-e184-2026-11-24/"},{"id":"E186","verdict":"CONDITIONAL_COMPOUNDING_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/e186-compounding-conditions-2026-11-24/"},{"id":"E187","verdict":"NO_NEW_MECHANISM_ADOPTED","seal":"","metric":"","url":"https://clawx.click/evidence/e187-strengthened-learner-2026-11-24/"},{"id":"E192","verdict":"RECOVERY_SUPPORTED (2 of 4 hypotheses failed)","seal":"","metric":"","url":"https://clawx.click/evidence/e192-drift-recovery-2026-11-24/"},{"id":"E195","verdict":"MULTIDOMAIN_RSI_NOT_FULLY_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/e195-multidomain-rsi-organism-2026-11-24/"},{"id":"E200","verdict":"TWO_RULES_PASSED (constructed substrate only)","seal":"","metric":"","url":"https://clawx.click/evidence/e200-library-rules-2026-11-24/"},{"id":"E201","verdict":"PARTIAL_TWO_STEPS","seal":"","metric":"","url":"https://clawx.click/evidence/e201-program-disjoint-2026-11-24/"},{"id":"E203","verdict":"NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/e203-new-families-2026-11-24/"},{"id":"E205","verdict":"NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/e205-new-families-2026-11-24/"},{"id":"E231","verdict":"TRANSFER_SUPPORTED_BOUNDED","seal":"","metric":"","url":"https://clawx.click/evidence/e231-open-world-2026-11-24/"},{"id":"E232","verdict":"CONTENT_TRANSFER_SUPPORTED_BOUNDED","seal":"","metric":"","url":"https://clawx.click/evidence/e232-content-transfer-2026-11-24/"},{"id":"E233","verdict":"FORENSIC_AUDIT_NO_NEW_CAPABILITY","seal":"","metric":"","url":"https://clawx.click/evidence/e233-forensic-2026-11-24/"},{"id":"E234","verdict":"GOVERNED_RUNNER_PASS_NONIDENTITY_NOT_SUPPORTED","seal":"","metric":"","url":"https://clawx.click/evidence/e234-governed-nonidentity-2026-11-24/"},{"id":"SMF \u2014 the governed-memory frontier law","verdict":"POSITIVE_BOUNDED","seal":"","metric":"","url":"https://clawx.click/evidence/smf-frontier-law-2026-11-27/"},{"id":"KSR-28P","verdict":"PERSISTENT_GOVERNED_MEMORY_RSI_PARTIAL","seal":"OMEGA-000001661","metric":"cumulative depth-3 0.0634 -> 0.3998","url":"https://clawx.click/evidence/ksr28-persistent-governed-memory-rsi-2026-12-02/"},{"id":"LVE-9","verdict":"NOT_SUPPORTED","seal":"OMEGA-000001537","metric":"process +0.0254 at MDE 0.0107; below SESOI; random and existing CAIN beat it; Level E not established","url":"https://clawx.click/evidence/lve9-compounding-process-2026-12-01/"},{"id":"LVE-10","verdict":"NOT_SUPPORTED","seal":"OMEGA-000001545","metric":"three admission rules converge; EBEST = existing CAIN; random equal or better; operator-supply bound","url":"https://clawx.click/evidence/lve10-gate-calibration-2026-12-01/"},{"id":"LVE-11","verdict":"NOT_SUPPORTED","seal":"OMEGA-000001552","metric":"cardinality rejected 0/48 by the measured gate; random beats it; justification filters unknown unknowns","url":"https://clawx.click/evidence/lve11-operator-supply-2026-12-01/"},{"id":"LVE-12","verdict":"NOT_SUPPORTED","seal":"OMEGA-000001571","metric":"frontier repair +0.037 (below SESOI); matches oracle; random equal","url":"https://clawx.click/evidence/lve12-frontier-acquisition-2026-12-01/"},{"id":"LEX-1","verdict":"NOT_SUPPORTED","seal":"OMEGA-000001533","metric":"NOT_SUPPORTED (OMEGA-000001533): A2-C2 = -0.012 (p=0.678, MDE 0.065); A3-A2 = -0.009; Level E NOT ESTABLISHED","url":"https://clawx.click/evidence/lex1-recursive-process-2026-12-01/"}],"negative_ledger":[{"study":"E155","cls":"NOT_SUPPORTED","finding":"Superorganism capability (colonies vs single researchers) not supported by E155 (sealed, preregistered); E356 supports only governed collective correctness under Byzantine error.","disposition":"Mandatory qualifier retained on all public surfaces."},{"study":"KSR-81R (Secondary)","cls":"NULL_AND_BOUNDED","finding":"Tabular failure-memory ablations near-null (SHUFFLED_FAILURE_MEMORY diff -0.023, NO_FAILURE_MEMORY diff -0.003); static HUMAN_DESIGNED_META still slightly ahead (0.767 vs 0.726); Micro-IR synthesis is structured, not unrestricted arbitrary Python.","disposition":"Preserved openly in KSR81R_FAILURE_ANALYSIS.md and KSR81R_CLAIMS_AND_LIMITATIONS.md."},{"study":"KSR-81 (OMEGA-000002015)","cls":"INVALID_NO_HEADROOM","finding":"Meta-improver scored +0.000 vs FROZEN (0/360 adoptions; 10/11 static procedures tied at 0.750); cross-domain transfer hit ceiling (PARTIAL_CEILING); RANDOM_DIAGNOSIS NOT RUN.","disposition":"Preserved untouched; superseded by KSR-81R."},{"study":"KSR-80","cls":"FAIL_NULL_AND_STALL","finding":"META_FROZEN (0.7561) beat FULL_PORTFOLIO (0.7397) due to in-sample overfitting (+0.162 in-sample -> -0.021 out-of-sample, 8.125% adoption); 30x20 open-invention completed 0/30 seeds (99.96% in find_match + exponential budget bug).","disposition":"Preserved untouched; forensically reconstructed in KSR-81R Phase 1."},{"study":"KSR-78","cls":"FAIL_SECOND_ORDER","finding":"Second-order meta-learning FAIL; independent 24-seed replication did not replicate.","disposition":"Preserved permanently in lineage."},{"study":"FRD-1 (OMEGA-000001260)","cls":"PLATEAU","finding":"No capability gain measured between CSP-2 and FRD-1; real-data CLADDER saturated (99.5-100%); persistent poison not repairable by re-reading; 0 external attestations.","disposition":"Published on the record."},{"study":"KSR-28P (OMEGA-000001661)","cls":"PARTIAL_H5_MISS","finding":"H5 (verified loads vs trust insider) measured +0.0445 \u2014 underpowered below 0.05 SESOI, published openly as a miss.","disposition":"Published as PERSISTENT_GOVERNED_MEMORY_RSI_PARTIAL."},{"study":"External Validation","cls":"PENDING","finding":"0 independent external reproductions and 0 external blinded novelty attestations completed across the RSI docket.","disposition":"Kept strictly PENDING on every repo and portal."}]};
+    const REPOS = [{"name":"cain-42-agi-rsi-portal","pages":true,"desc":"CAIN-42 Bleeding-Edge AGI-RSI Superorganism Live Interactive Portal: 60fps On-Load Animations, Daily Evidence Feed (114 Records), KSR-81R Charts, Live Micro-IR Sandbox & Scientist Toolbox."},{"name":"cain42-rsi-evidence","pages":true,"desc":"CAIN-42 Master RSI Evidence Repository + KSR-81R Sealed Bundle (OMEGA-000002034) & Interactive Portal."},{"name":"cain-42-rsi-scientist-toolbox","pages":true,"desc":"Interactive RSI Scientist Toolbox Dashboard: Live Micro-IR AST Executor, Student-t Power/MDE80/Holm Calculator, WebCrypto SHA-256 Verifier & Clean-Room Scripts."},{"name":"cain-42-ksr81r-autonomous-invention","pages":true,"desc":"KSR-81R Complete Confirmatory Evidence (OMEGA-000002034): 40 Seeds x 10 Gens x 16 Arms, 14/14 Holm Primary Gates PASS, 15/15 Clean-Room Verifier & 10/10 Tamper Suite."},{"name":"cain-42-ksr81r-blinded-novelty-review","pages":true,"desc":"Standalone Blinded External Novelty Judging & Independent Reproduction Kit for KSR-81R (16 Anonymized Candidates, Unblinding Commitment, PENDING)."},{"name":"cain-42-ksr81-omega-000002015","pages":true,"desc":"Preserved Historical KSR-81 (OMEGA-000002015) Evidence Bundle \u2014 PARTIAL, Meta INVALID_NO_HEADROOM, Transfer PARTIAL_CEILING (Preserved Untouched)."},{"name":"cain-42-ksr80-forensic-reconstruction","pages":true,"desc":"KSR-80 Portfolio & Stalled Open-Track Evidence + KSR-81R Phase 1 Forensic Diagnosis (META_FROZEN > FULL, 8.125% Overfit Adoption, 99.96% find_match Bottleneck)."},{"name":"cain-42-ksr-lineage-71-to-81r","pages":true,"desc":"Longitudinal CAIN-42 KSR-71 -> KSR-76 -> KSR-78 -> KSR-80 -> KSR-81 -> KSR-81R Comparative Science Archive & Negative Results Ledger."},{"name":"cain-42-rsi-governed-memory-docket","pages":true,"desc":"CAIN-42 Governed Shared-Memory & Frontier Docket: KSR-28P (OMEGA-000001661), FRD-1 (OMEGA-000001260), RSI-KIT-3 (OMEGA-000001256) & SIA-20M Safety-Gate Audit."}];
+    let dailyFilter = 'ALL';
+    let armChart = null, genChart = null, frontierChart = null, leverChart = null;
+    let chartsInitialized = false;
+
+    mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (id === 'ksr81r' && !chartsInitialized) {
+        chartsInitialized = true;
+        initKsr81rCharts();
+      }
+      if (id === 'diagrams') {
+        mermaid.run({ querySelector: '#tab-diagrams .mermaid' });
+      }
+    }
+
+    function badgeFor(v) {
+      const s = String(v || '');
+      if (s.includes('PENDING')) return `<span class="badge b-pend">${s}</span>`;
+      if (s.includes('FAIL') || s.includes('NOT_SUPPORTED') || s.includes('INVALID')) return `<span class="badge b-fail">${s}</span>`;
+      if (s.includes('PARTIAL') || s.includes('NULL')) return `<span class="badge b-part">${s}</span>`;
+      if (s.includes('PASS') || s.includes('SUPPORTED') || s.includes('CONFIRMED') || s.includes('ESTABLISHED')) return `<span class="badge b-pass">${s}</span>`;
+      return `<span class="badge b-info">${s}</span>`;
+    }
+
+    function initOverview() {
+      const kn = DATA.ksr81r.key_numbers;
+      const kpis = [
+        { cls: 'cyan', label: 'Daily Sealed RSI Records', val: DATA.daily_records.length, sub: 'Live workspace + KSR lineage' },
+        { cls: 'emerald', label: 'KSR-81R Primary Gates', val: DATA.ksr81r.primary_pass_count + ' / ' + DATA.ksr81r.primary_total, sub: 'Holm-Bonferroni (n=40 seeds)' },
+        { cls: 'emerald', label: 'FULL vs FROZEN (All)', val: kn.full_final_all.toFixed(3) + ' vs ' + kn.frozen_meta_final_all.toFixed(3), sub: 'Diff ' + (kn.full_final_all - kn.frozen_meta_final_all >= 0 ? '+' : '') + (kn.full_final_all - kn.frozen_meta_final_all).toFixed(3) },
+        { cls: 'violet', label: 'Empty-Lib Inventor Gain', val: kn.full_inventor_only.toFixed(3) + ' vs ' + kn.frozen_meta_inventor_only.toFixed(3), sub: 'Pure 2nd-order inventor test' },
+        { cls: 'cyan', label: 'Unseen Dynamic Transfer', val: kn.full_transfer_dynamic.toFixed(3) + ' vs ' + kn.frozen_meta_transfer_dynamic.toFixed(3), sub: '4th unseen domain (no ceiling)' },
+        { cls: 'emerald', label: 'Compute Saved / Inv', val: kn.ops_reduction_pct.toFixed(1) + '%', sub: kn.full_ops_per_invention.toFixed(0) + ' vs ' + kn.frozen_meta_ops_per_invention.toFixed(0) + ' eval_ops' },
+        { cls: 'emerald', label: 'False Positives · API $', val: kn.full_false_positives_total + ' · $0.00', sub: 'Zero FPs · $0.00 / $5.00 API' },
+        { cls: 'amber', label: 'External Reproduction', val: '0 (PENDING)', sub: 'Blinded kit ready for judges' },
+      ];
+      document.getElementById('kpi-strip').innerHTML = kpis.map((k, idx) =>
+        `<div class="kpi ${k.cls}"><div class="label">${k.label}</div><div class="val" id="kpi-val-${idx}">${k.val}</div><div class="sub">${k.sub}</div></div>`
+      ).join('');
+      animateKpiNumbers(kpis);
+      initTicker();
+      startHeroAnimations();
+
+      document.getElementById('repo-count-badge').textContent = REPOS.length + ' Live Repositories';
+      document.getElementById('repo-grid').innerHTML = REPOS.map(r => `
+        <div class="repo-card">
+          <div>
+            <h4>${r.name}</h4>
+            <p style="margin-top:6px">${r.desc}</p>
+          </div>
+          <div class="repo-links">
+            <a href="https://github.com/cainstudio/${r.name}" target="_blank">GitHub Repo &rarr;</a>
+            ${r.pages ? `<a href="https://cainstudio.github.io/${r.name}/" target="_blank" style="color:var(--emerald)">Live Interactive Site &rarr;</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      renderDailyTable();
+    }
+
+    function setDailyFilter(f, btn) {
+      dailyFilter = f;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderDailyTable();
+    }
+
+    function renderDailyTable() {
+      const q = (document.getElementById('daily-search').value || '').toLowerCase();
+      const rows = DATA.daily_records.filter(r => {
+        const v = String(r.verdict || '').toUpperCase();
+        if (dailyFilter === 'PASS' && !(v.includes('PASS') || v.includes('SUPPORTED') || v.includes('CONFIRMED')) || (dailyFilter === 'PASS' && v.includes('NOT_SUPPORTED'))) return false;
+        if (dailyFilter === 'PARTIAL' && !v.includes('PARTIAL')) return false;
+        if (dailyFilter === 'NULL' && !(v.includes('NOT_SUPPORTED') || v.includes('FAIL') || v.includes('NULL') || v.includes('INVALID'))) return false;
+        if (dailyFilter === 'PENDING' && !v.includes('PENDING')) return false;
+        if (!q) return true;
+        return (String(r.id) + ' ' + String(r.verdict) + ' ' + String(r.seal) + ' ' + String(r.metric)).toLowerCase().includes(q);
+      });
+      document.getElementById('daily-count-badge').textContent = rows.length + ' / ' + DATA.daily_records.length + ' records';
+      document.getElementById('daily-tbody').innerHTML = rows.map(r => `
+        <tr>
+          <td><code>${r.id}</code></td>
+          <td>${badgeFor(r.verdict)}</td>
+          <td><code>${r.seal || '—'}</code></td>
+          <td>${r.metric || ''}</td>
+          <td>${r.url ? `<a href="${r.url}" target="_blank">Evidence &rarr;</a>` : '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function initKsr81rCharts() {
+      document.getElementById('ksr81r-primary-badge').textContent =
+        DATA.ksr81r.primary_pass_count + '/' + DATA.ksr81r.primary_total + ' Primary Gates PASS';
+      switchArmMetric('final_all_solve_rate', 'Held-Out All Tasks Solve Rate', document.querySelector('#metric-chips .chip'));
+
+      // Gen curve
+      const showArms = [
+        ['FULL_RECURSIVE_META', '#34d399', 3],
+        ['HUMAN_DESIGNED_META', '#38bdf8', 2],
+        ['FROZEN_META', '#fbbf24', 2],
+        ['COMPUTE_MATCHED_NONRECURSIVE', '#fb7185', 2],
+        ['LARGER_BUDGET_NONRECURSIVE', '#f472b6', 2],
+        ['NO_FAILURE_DIAGNOSIS', '#a78bfa', 2],
+        ['RANDOM_META_CHANGE', '#94a3b8', 2],
+        ['FROZEN_V0_BASELINE', '#475569', 1.5],
+      ];
+      const gens = DATA.ksr81r_gens.FULL_RECURSIVE_META.map(x => 'Gen ' + x.gen);
+      genChart = new Chart(document.getElementById('chart-gens'), {
+        type: 'line',
+        data: {
+          labels: gens,
+          datasets: showArms.map(([arm, col, w]) => ({
+            label: arm,
+            data: (DATA.ksr81r_gens[arm] || []).map(x => +x.fresh_solve_rate.toFixed(4)),
+            borderColor: col, backgroundColor: col, borderWidth: w, tension: 0.25, pointRadius: 3
+          }))
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { min: 0, max: 1.0, grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#cbd5e1' } },
+            x: { grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#cbd5e1' } }
+          },
+          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } }
+        }
+      });
+
+      // Frontier scatter
+      const armsObj = DATA.ksr81r_arms;
+      const pts = Object.entries(armsObj).map(([arm, a]) => ({
+        x: Math.round(a.eval_ops_total_mean),
+        y: +a.final_all_solve_rate.toFixed(4),
+        arm
+      }));
+      frontierChart = new Chart(document.getElementById('chart-frontier'), {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: '16 Arms (Total eval_ops vs Held-Out Solve Rate)',
+            data: pts,
+            pointRadius: pts.map(p => p.arm === 'FULL_RECURSIVE_META' ? 9 : (p.arm.includes('NONRECURSIVE') || p.arm === 'FROZEN_META' ? 7 : 5)),
+            pointBackgroundColor: pts.map(p =>
+              p.arm === 'FULL_RECURSIVE_META' ? '#34d399' :
+              p.arm === 'FROZEN_META' ? '#fbbf24' :
+              p.arm.includes('NONRECURSIVE') ? '#fb7185' :
+              p.arm === 'HUMAN_DESIGNED_META' ? '#38bdf8' : '#a78bfa'
+            )
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { title: { display: true, text: 'Mean Total eval_ops (including meta-probes)', color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#cbd5e1' } },
+            y: { min: 0, max: 1.0, title: { display: true, text: 'Held-Out Solve Rate', color: '#94a3b8' }, grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#cbd5e1' } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ctx.raw.arm + ': ops=' + ctx.raw.x + ', solve=' + ctx.raw.y } }
+          }
+        }
+      });
+
+      // Forest plot SVG for rate contrasts P1..P13
+      const prims = Object.values(DATA.ksr81r.primary_contrasts);
+      const ratePrims = prims.filter(r => r.sesoi <= 1.0);
+      const W = 860, H = ratePrims.length * 28 + 50, left = 270, right = 680;
+      const minX = -0.1, maxX = 0.70;
+      const sx = v => left + ((v - minX) / (maxX - minX)) * (right - left);
+      let svg = `<svg width="${W}" height="${H}" style="font-family:JetBrains Mono,monospace;font-size:11px">`;
+      svg += `<line x1="${sx(0)}" y1="15" x2="${sx(0)}" y2="${H-28}" stroke="#64748b" stroke-width="1"/>`;
+      svg += `<line x1="${sx(0.05)}" y1="15" x2="${sx(0.05)}" y2="${H-28}" stroke="#fbbf24" stroke-dasharray="4 4" stroke-width="1.5"/>`;
+      svg += `<text x="${sx(0.05)+4}" y="12" fill="#fbbf24" font-size="10">SESOI +0.05</text>`;
+      ratePrims.forEach((r, i) => {
+        const y = 32 + i * 28;
+        const col = r.pass ? '#34d399' : '#fb7185';
+        const x1 = sx(Math.max(minX, r.ci95[0])), x2 = sx(Math.min(maxX, r.ci95[1])), xm = sx(Math.min(maxX, r.mean_diff));
+        svg += `<text x="6" y="${y+4}" fill="#cbd5e1">${r.id}</text>`;
+        svg += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="2.5"/>`;
+        svg += `<circle cx="${xm}" cy="${y}" r="4.5" fill="${col}"/>`;
+        svg += `<text x="${right+14}" y="${y+4}" fill="${col}">${(r.mean_diff>=0?'+':'')+r.mean_diff.toFixed(3)} (p=${r.p_holm.toExponential(1)})</text>`;
+      });
+      [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6].forEach(t => {
+        svg += `<text x="${sx(t)-10}" y="${H-8}" fill="#94a3b8">${t.toFixed(1)}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('forest-svg-wrap').innerHTML = svg;
+
+      // Primary table
+      document.getElementById('primary-tbody').innerHTML = prims.map(r => `
+        <tr>
+          <td><code>${r.id}</code></td>
+          <td><code>${r.mean_a.toFixed(3)}</code></td>
+          <td><code>${r.mean_b.toFixed(3)}</code></td>
+          <td><code>${(r.mean_diff>=0?'+':'')+r.mean_diff.toFixed(3)}</code></td>
+          <td><code>[${r.ci95[0].toFixed(3)}, ${r.ci95[1].toFixed(3)}]</code></td>
+          <td><code>${r.p.toExponential(2)}</code></td>
+          <td><code>${r.p_holm.toExponential(2)}</code></td>
+          <td><code>${r.mde80.toFixed(3)}</code></td>
+          <td>${badgeFor(r.pass ? 'PASS' : 'NO')}</td>
+        </tr>
+      `).join('');
+
+      // Lever adoptions chart
+      const lvs = DATA.ksr81r.key_numbers.lever_adoption_counts || {};
+      leverChart = new Chart(document.getElementById('chart-levers'), {
+        type: 'bar',
+        data: {
+          labels: Object.keys(lvs),
+          datasets: [{ label: 'Validated Adoptions (40 Seeds)', data: Object.values(lvs), backgroundColor: '#a78bfa' }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#cbd5e1' } },
+            x: { ticks: { color: '#cbd5e1', font: { size: 10 } } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // Verdicts table
+      document.getElementById('verdicts-tbody').innerHTML = Object.entries(DATA.ksr81r.verdicts).map(([k, v]) =>
+        `<tr><td><code>${k}</code></td><td>${badgeFor(v)}</td></tr>`
+      ).join('');
+    }
+
+    function switchArmMetric(field, title, btn) {
+      if (btn) {
+        btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const entries = Object.entries(DATA.ksr81r_arms).map(([arm, a]) => [arm, a[field]]);
+      const labels = entries.map(e => e[0]);
+      const vals = entries.map(e => +e[1].toFixed(4));
+      const colors = labels.map(a =>
+        a === 'FULL_RECURSIVE_META' ? '#34d399' :
+        a === 'FROZEN_META' ? '#fbbf24' :
+        a === 'HUMAN_DESIGNED_META' ? '#38bdf8' :
+        a.includes('NONRECURSIVE') ? '#fb7185' :
+        a === 'FROZEN_V0_BASELINE' ? '#475569' : '#818cf8'
+      );
+      if (armChart) armChart.destroy();
+      armChart = new Chart(document.getElementById('chart-arms'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: title, data: vals, backgroundColor: colors, borderRadius: 5 }] },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: {
+            x: { grid: { color: 'rgba(148,163,184,0.12)' }, ticks: { color: '#cbd5e1' } },
+            y: { ticks: { color: '#e2e8f0', font: { family: 'JetBrains Mono', size: 10 } } }
+          },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } }
+        }
+      });
+    }
+
+    // ---------- LIVE CLIENT-SIDE MICRO-IR AST INTERPRETER ----------
+    function jsEvalAst(node, env) {
+      if (typeof node === 'number') return node;
+      if (typeof node === 'string') return env[node];
+      const op = node.op, a = node.args;
+      if (op === 'add') return jsEvalAst(a[0], env) + jsEvalAst(a[1], env);
+      if (op === 'sub') return jsEvalAst(a[0], env) - jsEvalAst(a[1], env);
+      if (op === 'mul') return jsEvalAst(a[0], env) * jsEvalAst(a[1], env);
+      if (op === 'floordiv') { const d = jsEvalAst(a[1], env); return d === 0 ? 0 : Math.floor(jsEvalAst(a[0], env) / d); }
+      if (op === 'mod') { const d = jsEvalAst(a[1], env); if (d === 0) return 0; const r = jsEvalAst(a[0], env) % d; return r < 0 ? r + Math.abs(d) : r; }
+      if (op === 'xor') return jsEvalAst(a[0], env) ^ jsEvalAst(a[1], env);
+      if (op === 'max') return Math.max(jsEvalAst(a[0], env), jsEvalAst(a[1], env));
+      if (op === 'min') return Math.min(jsEvalAst(a[0], env), jsEvalAst(a[1], env));
+      if (op === 'abs') return Math.abs(jsEvalAst(a[0], env));
+      if (op === 'neg') return -jsEvalAst(a[0], env);
+      if (op === 'if_even_idx') return (env.idx % 2 === 0) ? jsEvalAst(a[0], env) : jsEvalAst(a[1], env);
+      if (op === 'if_pos_idx') return env.idx > 0 ? jsEvalAst(a[0], env) : jsEvalAst(a[1], env);
+      if (op === 'if_ge') return jsEvalAst(a[0], env) >= jsEvalAst(a[1], env) ? jsEvalAst(a[2], env) : jsEvalAst(a[3], env);
+      if (op === 'if_gt') return jsEvalAst(a[0], env) > jsEvalAst(a[1], env) ? jsEvalAst(a[2], env) : jsEvalAst(a[3], env);
+      if (op === 'if_neq') return jsEvalAst(a[0], env) !== jsEvalAst(a[1], env) ? jsEvalAst(a[2], env) : jsEvalAst(a[3], env);
+      if (op === 'if_cross_up') { const pv=jsEvalAst(a[0],env), xv=jsEvalAst(a[1],env), k=jsEvalAst(a[2],env); return (pv < k && k <= xv) ? jsEvalAst(a[3],env) : jsEvalAst(a[4],env); }
+      if (op === 'if_cross_dn') { const pv=jsEvalAst(a[0],env), xv=jsEvalAst(a[1],env), k=jsEvalAst(a[2],env); return (pv > k && k >= xv) ? jsEvalAst(a[3],env) : jsEvalAst(a[4],env); }
+      throw new Error('Unknown op: ' + op);
+    }
+
+    function jsRunMicroProg(prog, inp) {
+      if (prog.kind === 'SEQ_SCAN') {
+        const seq = inp.length === 2 ? inp[0] : inp[1];
+        const p = inp.length === 2 ? inp[1] : inp[2];
+        let acc = prog.init === 'const_0' ? 0 : (prog.init === 'const_1' ? 1 : (prog.init === 'first_x' ? seq[0] : -1e9));
+        const out = []; let prev_x = seq[0];
+        for (let i = 0; i < seq.length; i++) {
+          const env = { acc, x: seq[i], prev_x, idx: i, p };
+          acc = jsEvalAst(prog.step_ast, env);
+          out.push(acc); prev_x = seq[i];
+        }
+        if (prog.emit === 'vec') return out;
+        if (prog.emit === 'last') return out[out.length - 1];
+        if (prog.emit === 'max_vec') return Math.max(...out);
+        if (prog.emit === 'min_vec') return Math.min(...out);
+        return out.reduce((a, b) => a + b, 0);
+      }
+      if (prog.kind === 'FIXPOINT_ITER') {
+        const [adj, vals, src] = inp; const n = adj.length;
+        let s = prog.init === 'src_0_else_99' ? Array.from({length:n}, (_,i) => i===src?0:99)
+              : prog.init === 'src_1_else_0' ? Array.from({length:n}, (_,i) => i===src?1:0)
+              : prog.init === 'node_idx' ? Array.from({length:n}, (_,i) => i)
+              : prog.init === 'node_val' ? vals.slice() : Array(n).fill(0);
+        for (let it = 0; it < n; it++) {
+          let changed = false; const ns = s.slice();
+          for (let u = 0; u < n; u++) {
+            if (!adj[u].length) continue;
+            const nvals = adj[u].map(v => s[v]);
+            const ag = prog.agg === 'nbr_min' ? Math.min(...nvals) : (prog.agg === 'nbr_max' ? Math.max(...nvals) : nvals.reduce((a,b)=>a+b,0));
+            const nv = prog.relax === 'min_self_agg' ? Math.min(s[u], ag)
+                     : prog.relax === 'max_self_agg' ? Math.max(s[u], ag)
+                     : prog.relax === 'min_self_agg_plus1' ? Math.min(s[u], ag + 1) : Math.max(s[u], ag + 1);
+            if (nv !== ns[u]) { ns[u] = nv; changed = true; }
+          }
+          s = ns; if (!changed) break;
+        }
+        if (prog.emit === 'vec') return s;
+        if (prog.emit === 'max_finite') { const f = s.filter(v => v < 99); return f.length ? Math.max(...f) : 0; }
+        if (prog.emit === 'min_vec') return Math.min(...s);
+        if (prog.emit === 'sum_vec') return s.reduce((a,b)=>a+b, 0);
+        return s.filter(v => v > 0).length;
+      }
+      if (prog.kind === 'WINDOW_REDUCE') {
+        const [seq, p] = inp; const n = seq.length;
+        const w = prog.win_mode === 'param_k' ? Math.max(1, Math.min(Math.abs(p), n)) : Math.min(parseInt(prog.win_mode.split('_')[1]), n);
+        const out = [];
+        for (let i = 0; i <= n - w; i++) {
+          const sl = seq.slice(i, i + w);
+          out.push(prog.agg === 'sum' ? sl.reduce((a,b)=>a+b,0) : (prog.agg === 'max' ? Math.max(...sl) : Math.min(...sl)));
+        }
+        if (prog.emit === 'vec') return out;
+        if (prog.emit === 'max_vec') return Math.max(...out);
+        if (prog.emit === 'min_vec') return Math.min(...out);
+        return out[out.length - 1];
+      }
+      if (prog.kind === 'TWO_STAGE_COMP') {
+        const z = jsRunMicroProg(prog.stage1, inp);
+        const c = prog.combiner;
+        const seq = inp.length === 2 ? inp[0] : inp[1], p = inp.length === 2 ? inp[1] : inp[2];
+        if (c === 'emit_abs_x_minus_z') return seq.map((a,i) => Math.abs(a - z[i]));
+        if (c === 'emit_max_z_minus_x') return Math.max(...seq.map((a,i) => z[i] - a));
+        if (c === 'emit_diff_two_prims') { const z2 = jsRunMicroProg(prog.stage1b, inp); return z.map((a,i) => a - z2[i]); }
+        if (c === 'emit_mask_sum_vals') return inp[1].reduce((acc,v,i) => acc + (z[i] === 1 ? v : 0), 0);
+        if (c === 'emit_weighted_vals') return inp[1].reduce((acc,v,i) => acc + (z[i] < 99 ? z[i]*v : 0), 0);
+        if (c === 'emit_ge3_max_vals') { const far = inp[1].filter((_,i) => z[i] >= 3 && z[i] < 99); return far.length ? Math.max(...far) : -999; }
+        const mid = c === 'pipe_direct' ? [z, p]
+                  : (c === 'pipe_x_minus_z' || c === 'pipe_x_minus_z_sub_p') ? [seq.map((a,i)=>a-z[i]), p]
+                  : c === 'pipe_z_minus_x' ? [seq.map((a,i)=>z[i]-a), p]
+                  : c === 'pipe_abs_x_minus_z' ? [seq.map((a,i)=>Math.abs(a-z[i])), p]
+                  : [seq.map((a,i)=>a >= Math.floor(z[i]/2) ? 1 : 0), 0];
+        return jsRunMicroProg(prog.stage2, mid);
+      }
+      throw new Error('Unknown kind: ' + prog.kind);
+    }
+
+    function initSandbox() {
+      const sel = document.getElementById('prim-select');
+      sel.innerHTML = DATA.primitives.map((p, i) =>
+        `<option value="${i}">[${p.domain.toUpperCase()}] ${p.sample_id} (${p.program.kind}, discovered in ${p.seeds_rediscovered}/40 seeds)</option>`
+      ).join('');
+      selectPrimitive();
+    }
+
+    function defaultInputFor(dom) {
+      if (dom === 'graph') return [[[1],[0,2],[1,3],[2,4],[3,5],[4],[7],[6]], [5,12,-3,8,2,19,7,1], 0];
+      if (dom === 'dynamic') return [[10,15,25,35,45,30,-20,-40,-50,-35,20,55,60,40], 25];
+      return [[3,-2,7,1,5,-4,8,2,9,-1,4,6], 3];
+    }
+
+    function selectPrimitive() {
+      const idx = parseInt(document.getElementById('prim-select').value || '0');
+      const p = DATA.primitives[idx];
+      if (!p) return;
+      document.getElementById('prim-ast-box').textContent = JSON.stringify(p.program, null, 2);
+      document.getElementById('prim-meta-info').innerHTML =
+        `Behavioral Sig: <code>${p.behavioral_sig}</code> · AST Nodes: <code>${p.ast_size}</code> · Diagnosed Cause: <code>${p.diagnosed_cause}</code>`;
+      document.getElementById('sandbox-input').value = JSON.stringify(defaultInputFor(p.domain));
+      runSandbox();
+    }
+
+    function randomizeSandboxInput() {
+      const idx = parseInt(document.getElementById('prim-select').value || '0');
+      const p = DATA.primitives[idx];
+      if (p.domain === 'graph') {
+        const n = 10; const adj = Array.from({length:n}, () => []);
+        for (let i=0; i<7; i++) { adj[i].push(i+1); adj[i+1].push(i); }
+        adj[8].push(9); adj[9].push(8);
+        const vals = Array.from({length:n}, () => Math.floor(Math.random()*30)-5);
+        document.getElementById('sandbox-input').value = JSON.stringify([adj, vals, 0]);
+      } else {
+        const seq = Array.from({length:14}, () => Math.floor(Math.random()*30)-10);
+        const param = p.domain === 'dynamic' ? 25 : Math.floor(Math.random()*4)+2;
+        document.getElementById('sandbox-input').value = JSON.stringify([seq, param]);
+      }
+      runSandbox();
+    }
+
+    function runSandbox() {
+      const idx = parseInt(document.getElementById('prim-select').value || '0');
+      const p = DATA.primitives[idx];
+      try {
+        const inp = JSON.parse(document.getElementById('sandbox-input').value);
+        const out = jsRunMicroProg(p.program, inp);
+        let v0Note = '';
+        if (p.domain === 'graph') {
+          const deg = inp[0].map(nb => nb.length);
+          v0Note = 'Frozen V0 1-hop degree: ' + JSON.stringify(deg) + ' (cannot see beyond 1 hop)';
+        } else {
+          const diff1 = [0, ...inp[0].slice(1).map((x,i) => x - inp[0][i])];
+          v0Note = 'Frozen V0 1-step diff1: ' + JSON.stringify(diff1) + ' (stateless local stencil only)';
+        }
+        document.getElementById('sandbox-output').textContent =
+          'INVENTED MICRO-IR OUTPUT:\n' + JSON.stringify(out) + '\n\n' + v0Note + '\n\nVerified behaviorally non-equivalent to all 27 V0 ops and Cl_2(V0).';
+      } catch (e) {
+        document.getElementById('sandbox-output').textContent = 'Error: ' + e.message;
+      }
+    }
+
+    // ---------- RSI SCIENTIST TOOLBOX ----------
+    function erf(x) {
+      const s = x < 0 ? -1 : 1; x = Math.abs(x);
+      const t = 1 / (1 + 0.3275911 * x);
+      const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t * Math.exp(-x*x);
+      return s * y;
+    }
+    function normCdf(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
+    function runStatCalc() {
+      const diff = parseFloat(document.getElementById('calc-diff').value) || 0;
+      const sd = Math.max(1e-9, parseFloat(document.getElementById('calc-sd').value) || 0.1);
+      const n = Math.max(2, parseInt(document.getElementById('calc-n').value) || 40);
+      const sesoi = parseFloat(document.getElementById('calc-sesoi').value) || 0.05;
+      const m = Math.max(1, parseInt(document.getElementById('calc-m').value) || 14);
+      const alpha = parseFloat(document.getElementById('calc-alpha').value) || 0.05;
+      const se = sd / Math.sqrt(n);
+      const t = diff / se;
+      const pTwo = Math.max(1e-16, 2 * (1 - normCdf(Math.abs(t))));
+      const pHolmWorst = Math.min(1, pTwo * m);
+      const tCrit = 1.96 + 2.4 / Math.max(1, n - 1);
+      const mde80 = (tCrit + 0.841621) * se;
+      const reqN = Math.ceil(Math.pow((tCrit + 0.841621) * sd / Math.max(1e-6, sesoi), 2));
+      const powerAtDiff = normCdf(Math.abs(diff) / se - tCrit);
+      const gate = (pHolmWorst < alpha && diff >= sesoi) ? 'PASS' : 'NO';
+      document.getElementById('stat-calc-out').textContent =
+        `SE = ${se.toFixed(5)} | t = ${t.toFixed(3)} (df=${n-1})\n` +
+        `95% CI = [${(diff - tCrit*se).toFixed(4)}, ${(diff + tCrit*se).toFixed(4)}]\n` +
+        `Two-sided p (normal approx) = ${pTwo.toExponential(3)}\n` +
+        `Conservative Holm/Bonf p (m=${m}) = ${pHolmWorst.toExponential(3)}\n` +
+        `MDE (80% power) = ${mde80.toFixed(4)} (target SESOI = ${sesoi.toFixed(4)})\n` +
+        `Estimated Power at observed diff = ${(powerAtDiff*100).toFixed(1)}%\n` +
+        `Required N for MDE80 <= SESOI = ${reqN} seeds\n` +
+        `Mechanical Gate (p_holm < alpha & diff >= SESOI): ${gate}`;
+    }
+
+    async function sha256Hex(buf) {
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    async function checkHashAgainstManifest(hex, label) {
+      const match = Object.entries(DATA.manifest_sample || {}).find(([k, v]) => v === hex);
+      document.getElementById('hash-out').textContent =
+        `Input: ${label}\nSHA-256: ${hex}\n` +
+        (match ? `MATCHES PUBLISHED MANIFEST ENTRY: ${match[0]}` : `No exact match in KSR-81R manifest (or different file/newline encoding).`);
+    }
+    async function hashTextArea() {
+      const txt = document.getElementById('hash-input').value;
+      const hex = await sha256Hex(new TextEncoder().encode(txt));
+      checkHashAgainstManifest(hex, 'text (' + txt.length + ' chars)');
+    }
+    async function hashUploadedFile() {
+      const f = document.getElementById('hash-file').files[0];
+      if (!f) return;
+      const hex = await sha256Hex(await f.arrayBuffer());
+      checkHashAgainstManifest(hex, f.name + ' (' + f.size + ' bytes)');
+    }
+
+    function initNegatives() {
+      document.getElementById('negatives-tbody').innerHTML = DATA.negative_ledger.map(r => `
+        <tr>
+          <td><code>${r.study}</code></td>
+          <td>${badgeFor(r.cls)}</td>
+          <td>${r.finding}</td>
+          <td>${r.disposition}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ---------- IMMEDIATE-ON-LOAD 60FPS RSI EVIDENCE ANIMATIONS ----------
+    function animateKpiNumbers(kpis) {
+      const dur = 1100;
+      const start = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        kpis.forEach((k, idx) => {
+          const el = document.getElementById('kpi-val-' + idx);
+          if (!el) return;
+          const raw = String(k.val);
+          if (/^\d+$/.test(raw)) {
+            el.textContent = Math.round(parseInt(raw, 10) * ease);
+          } else if (/^\d+\.\d+%$/.test(raw)) {
+            el.textContent = (parseFloat(raw) * ease).toFixed(1) + '%';
+          }
+        });
+        if (p < 1) requestAnimationFrame(step);
+        else kpis.forEach((k, idx) => { const el = document.getElementById('kpi-val-' + idx); if (el) el.textContent = k.val; });
+      }
+      requestAnimationFrame(step);
+    }
+
+    function initTicker() {
+      const kn = DATA.ksr81r.key_numbers;
+      const items = [
+        `<strong>KSR-81R CONFIRMATORY (n=40):</strong> ${DATA.ksr81r.primary_pass_count}/${DATA.ksr81r.primary_total} Holm Primary Gates PASS`,
+        `<strong>FULL vs FROZEN_META:</strong> ${kn.full_final_all.toFixed(3)} vs ${kn.frozen_meta_final_all.toFixed(3)} (All) · ${kn.full_inventor_only.toFixed(3)} vs ${kn.frozen_meta_inventor_only.toFixed(3)} (Empty-Lib Inventor)`,
+        `<strong>UNSEEN 4TH DOMAIN (DYNAMIC):</strong> ${kn.full_transfer_dynamic.toFixed(3)} vs ${kn.frozen_meta_transfer_dynamic.toFixed(3)}`,
+        `<strong>COMPUTE EFFICIENCY:</strong> -${kn.ops_reduction_pct.toFixed(1)}% eval_ops/invention · Beats 2x &amp; 3x Brute Force at Lower Total Ops`,
+        `<strong>MICRO-IR INVENTIONS:</strong> ${kn.unique_novel_primitives_discovered} Unique AST Primitives Beyond V0 (V0 = 0.000 · FP = ${kn.full_false_positives_total})`,
+        `<em>DAILY LEDGER:</em> ${DATA.daily_records.length} Sealed &amp; Tracked AGI–RSI Records · API Spend $0.00/$5.00`,
+        `<em>HONESTY GATE:</em> AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED · External Reproduction: PENDING`,
+      ];
+      const html = items.concat(items).map(t => `<span class="ticker-item">${t}</span>`).join('');
+      document.getElementById('evidence-ticker').innerHTML = html;
+    }
+
+    let heroCurveProgress = 0;
+    function replayHeroAnimation() { heroCurveProgress = 0; }
+
+    function startHeroAnimations() {
+      const c1 = document.getElementById('rsi-loop-canvas');
+      const c2 = document.getElementById('rsi-curve-canvas');
+      if (!c1 || !c2) return;
+      const ctx1 = c1.getContext('2d');
+      const ctx2 = c2.getContext('2d');
+
+      const stages = [
+        { label: '1. LIMITATION', sub: 'V0 = 0/40', x: 95, y: 65, col: '#fb7185' },
+        { label: '2. DIAGNOSE', sub: 'I/O Probes', x: 340, y: 42, col: '#fbbf24' },
+        { label: '3. INVENT IR', sub: 'Micro-IR AST', x: 585, y: 65, col: '#38bdf8' },
+        { label: '4. VERIFY', sub: 'Cl2(V0) Gate', x: 585, y: 182, col: '#a78bfa' },
+        { label: '5. TRANSFER', sub: 'Dynamic 4th', x: 340, y: 205, col: '#34d399' },
+        { label: '6. META-EVOLVE', sub: '7 Levers + LCB', x: 95, y: 182, col: '#22d3ee' },
+      ];
+      const particles = Array.from({length: 14}, (_, i) => ({ t: i / 14, speed: 0.0028 + (i % 3) * 0.0005 }));
+      const fullCurve = (DATA.ksr81r_gens.FULL_RECURSIVE_META || []).map(x => x.fresh_solve_rate);
+      const frozCurve = (DATA.ksr81r_gens.FROZEN_META || []).map(x => x.fresh_solve_rate);
+      const cmCurve = (DATA.ksr81r_gens.COMPUTE_MATCHED_NONRECURSIVE || []).map(x => x.fresh_solve_rate);
+      const stageBadge = document.getElementById('anim-live-stage');
+      let frame = 0;
+
+      function drawLoop() {
+        const W = c1.width, H = c1.height;
+        ctx1.clearRect(0, 0, W, H);
+
+        // Subtle background grid
+        ctx1.strokeStyle = 'rgba(56,189,248,0.06)'; ctx1.lineWidth = 1;
+        for (let x = 0; x < W; x += 34) { ctx1.beginPath(); ctx1.moveTo(x, 0); ctx1.lineTo(x, H); ctx1.stroke(); }
+        for (let y = 0; y < H; y += 34) { ctx1.beginPath(); ctx1.moveTo(0, y); ctx1.lineTo(W, y); ctx1.stroke(); }
+
+        // Center hub
+        const pulse = 0.5 + 0.5 * Math.sin(frame * 0.05);
+        ctx1.beginPath(); ctx1.arc(340, 123, 36 + pulse * 5, 0, Math.PI * 2);
+        ctx1.fillStyle = 'rgba(56,189,248,0.08)'; ctx1.fill();
+        ctx1.strokeStyle = 'rgba(52,211,153,0.45)'; ctx1.lineWidth = 1.5; ctx1.stroke();
+        ctx1.fillStyle = '#f8fafc'; ctx1.font = 'bold 11px JetBrains Mono, monospace'; ctx1.textAlign = 'center';
+        ctx1.fillText('CAIN-42', 340, 120);
+        ctx1.fillStyle = '#34d399'; ctx1.font = '10px JetBrains Mono, monospace';
+        ctx1.fillText('RSI LOOP', 340, 135);
+
+        // Edges between stages
+        for (let i = 0; i < stages.length; i++) {
+          const a = stages[i], b = stages[(i + 1) % stages.length];
+          ctx1.beginPath(); ctx1.moveTo(a.x, a.y); ctx1.lineTo(b.x, b.y);
+          ctx1.strokeStyle = 'rgba(148,163,184,0.28)'; ctx1.lineWidth = 2; ctx1.stroke();
+        }
+
+        // Animated data packets flowing around the 6-stage loop
+        const activeIdx = Math.floor((frame / 55) % stages.length);
+        if (frame % 20 === 0 && stageBadge) {
+          stageBadge.textContent = 'LIVE CYCLE · ' + stages[activeIdx].label;
+        }
+        particles.forEach(p => {
+          p.t = (p.t + p.speed) % 1;
+          const pos = p.t * stages.length;
+          const idx = Math.floor(pos) % stages.length;
+          const frac = pos - Math.floor(pos);
+          const a = stages[idx], b = stages[(idx + 1) % stages.length];
+          const px = a.x + (b.x - a.x) * frac;
+          const py = a.y + (b.y - a.y) * frac;
+          ctx1.beginPath(); ctx1.arc(px, py, 3.6, 0, Math.PI * 2);
+          ctx1.fillStyle = a.col;
+          ctx1.shadowBlur = 10; ctx1.shadowColor = a.col;
+          ctx1.fill(); ctx1.shadowBlur = 0;
+        });
+
+        // Stage boxes
+        stages.forEach((s, i) => {
+          const isAct = i === activeIdx;
+          const bw = 136, bh = 42;
+          ctx1.fillStyle = isAct ? 'rgba(15,23,42,0.98)' : 'rgba(11,17,32,0.88)';
+          ctx1.strokeStyle = isAct ? s.col : 'rgba(148,163,184,0.32)';
+          ctx1.lineWidth = isAct ? 2.4 : 1.2;
+          ctx1.beginPath(); ctx1.roundRect(s.x - bw/2, s.y - bh/2, bw, bh, 8); ctx1.fill(); ctx1.stroke();
+          ctx1.fillStyle = isAct ? '#ffffff' : '#e2e8f0';
+          ctx1.font = 'bold 10.5px JetBrains Mono, monospace'; ctx1.textAlign = 'center';
+          ctx1.fillText(s.label, s.x, s.y - 3);
+          ctx1.fillStyle = s.col; ctx1.font = '9.5px JetBrains Mono, monospace';
+          ctx1.fillText(s.sub, s.x, s.y + 12);
+        });
+      }
+
+      function drawCurve() {
+        const W = c2.width, H = c2.height;
+        ctx2.clearRect(0, 0, W, H);
+        const padL = 44, padR = 16, padT = 28, padB = 34;
+        const pw = W - padL - padR, ph = H - padT - padB;
+
+        // Title
+        ctx2.fillStyle = '#e2e8f0'; ctx2.font = 'bold 11px JetBrains Mono, monospace'; ctx2.textAlign = 'left';
+        ctx2.fillText('LIVE GENERATIONAL COMPOUNDING PLAYBACK (GEN 1 -> 10)', padL, 16);
+
+        // Axes & grid
+        ctx2.strokeStyle = 'rgba(148,163,184,0.14)'; ctx2.lineWidth = 1;
+        for (let g = 0; g <= 4; g++) {
+          const y = padT + ph * (1 - g / 4);
+          ctx2.beginPath(); ctx2.moveTo(padL, y); ctx2.lineTo(W - padR, y); ctx2.stroke();
+          ctx2.fillStyle = '#94a3b8'; ctx2.font = '9.5px JetBrains Mono, monospace'; ctx2.textAlign = 'right';
+          ctx2.fillText((g * 0.25).toFixed(2), padL - 6, y + 3);
+        }
+
+        heroCurveProgress = Math.min(1, heroCurveProgress + 0.0085);
+        const n = fullCurve.length || 10;
+        const maxSeg = heroCurveProgress * (n - 1);
+
+        function plotSeries(arr, color, label, width) {
+          if (!arr.length) return;
+          ctx2.beginPath(); ctx2.strokeStyle = color; ctx2.lineWidth = width;
+          let lastX = padL, lastY = padT + ph;
+          for (let i = 0; i < arr.length; i++) {
+            if (i > maxSeg) {
+              if (i > 0) {
+                const f = maxSeg - (i - 1);
+                const x = padL + ((i - 1 + f) / (n - 1)) * pw;
+                const v = arr[i - 1] + (arr[i] - arr[i - 1]) * f;
+                const y = padT + (1 - v) * ph;
+                ctx2.lineTo(x, y); lastX = x; lastY = y;
+              }
+              break;
+            }
+            const x = padL + (i / (n - 1)) * pw;
+            const y = padT + (1 - arr[i]) * ph;
+            if (i === 0) ctx2.moveTo(x, y); else ctx2.lineTo(x, y);
+            lastX = x; lastY = y;
+          }
+          ctx2.stroke();
+          // Glowing head dot
+          ctx2.beginPath(); ctx2.arc(lastX, lastY, 4.5, 0, Math.PI * 2);
+          ctx2.fillStyle = color; ctx2.shadowBlur = 10; ctx2.shadowColor = color;
+          ctx2.fill(); ctx2.shadowBlur = 0;
+        }
+
+        plotSeries(cmCurve, '#fb7185', '2x Non-Rec', 2);
+        plotSeries(frozCurve, '#fbbf24', 'FROZEN_META', 2.2);
+        plotSeries(fullCurve, '#34d399', 'FULL_RECURSIVE', 3);
+
+        // X labels + legend
+        ctx2.fillStyle = '#94a3b8'; ctx2.font = '9.5px JetBrains Mono, monospace'; ctx2.textAlign = 'center';
+        for (let i = 0; i < n; i++) {
+          const x = padL + (i / (n - 1)) * pw;
+          ctx2.fillText('G' + (i + 1), x, H - 16);
+        }
+        ctx2.textAlign = 'left'; ctx2.font = '9.5px JetBrains Mono, monospace';
+        ctx2.fillStyle = '#34d399'; ctx2.fillText('● FULL_RECURSIVE_META', padL, H - 3);
+        ctx2.fillStyle = '#fbbf24'; ctx2.fillText('● FROZEN_META', padL + 150, H - 3);
+        ctx2.fillStyle = '#fb7185'; ctx2.fillText('● 2x NON-RECURSIVE', padL + 260, H - 3);
+      }
+
+      function tick() {
+        frame++;
+        drawLoop();
+        drawCurve();
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    initOverview();
+    initSandbox();
+    runStatCalc();
+    initNegatives();
+  </script>
 </body>
 </html>
