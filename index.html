@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAIN-42 RSI Evidence Dashboard</title>
+<meta name="description" content="Every CAIN-42 recursive-self-improvement study, its sealed verdict and its OMEGA seal. Negatives included. Verify files in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>CAIN-42 RSI Evidence Dashboard</h1>
+    <p class="status" id="status"></p>
+    <p class="lede">Every recursive-self-improvement study CAIN-42 has published, with the verdict exactly as sealed, its
+      OMEGA seal, and its evidence bundle on GitHub. Positive, partial and negative results are shown the same way.
+      Filter, sort and open any study, or check a bundle's file hashes yourself in this browser.</p>
+    <nav>
+      <a href="#latest">Latest</a><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#series">Lines of work</a>
+      <a href="#studies">All studies</a><a href="#verify">Verify a bundle</a><a href="#toolbox">Toolbox</a>
+      <a href="#rules">How to read this</a>
+      <a href="https://github.com/cainstudio/cain-42-rsi-evidence">Evidence repo</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="latest">
+    <h2>Latest sealed evidence</h2>
+    <p class="note">Newest OMEGA seals first. The page is rebuilt from the seal index every day and after every new seal.</p>
+    <div id="latest-list" class="feed"></div>
+  </section>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="grid2">
+      <figure><figcaption>Studies by sealed verdict class</figcaption><div id="donut"></div><div class="legend" id="donut-legend"></div></figure>
+      <figure><figcaption>What each class means</figcaption>
+        <dl class="defs">
+          <dt><span class="sw c-VERIFIED_BOUNDED"></span>VERIFIED_BOUNDED</dt><dd>Preregistered SUPPORTED-class verdict, bounded substrate.</dd>
+          <dt><span class="sw c-PARTIAL"></span>PARTIAL</dt><dd>Some preregistered hypotheses held, others failed.</dd>
+          <dt><span class="sw c-NEGATIVE"></span>NEGATIVE</dt><dd>NOT_SUPPORTED. Published and kept.</dd>
+          <dt><span class="sw c-MEASURED"></span>MEASURED</dt><dd>A map or measurement, not a capability claim.</dd>
+          <dt><span class="sw c-REPORTED"></span>REPORTED</dt><dd>Sealed result with a study-specific verdict string.</dd>
+          <dt><span class="sw c-UNCLASSIFIED"></span>UNCLASSIFIED</dt><dd>No verdict string found in the sealed snapshot.</dd>
+          <dt><span class="sw c-BUNDLE_ONLY"></span>BUNDLE_ONLY</dt><dd>Sealed bundle on GitHub not linked to a study row.</dd>
+        </dl>
+      </figure>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <h2>Seals over time</h2>
+    <p class="note">Cumulative OMEGA seals of studies in this dashboard, by seal date. Hover for counts.</p>
+    <div id="timeline-chart" class="chart"></div>
+  </section>
+
+  <section id="series">
+    <h2>Lines of work</h2>
+    <p class="note">Studies per line, split by verdict class. Click a bar to filter the table.</p>
+    <div id="series-chart" class="chart"></div>
+  </section>
+
+  <section id="studies">
+    <h2>All studies</h2>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search id, verdict or bundle…" aria-label="Search">
+      <select id="fclass" aria-label="Class"><option value="">All classes</option></select>
+      <select id="fseries" aria-label="Line"><option value="">All lines</option></select>
+      <label><input type="checkbox" id="fgh"> on GitHub only</label>
+      <button id="reset">Reset</button>
+      <button id="csv">Download CSV</button>
+      <span id="count" class="note"></span>
+    </div>
+    <div class="tablewrap">
+      <table id="t">
+        <thead><tr>
+          <th data-k="id">Study</th><th data-k="class">Class</th><th data-k="verdict">Sealed verdict</th>
+          <th data-k="seal_number">Seal</th><th data-k="sealed_at">Sealed</th><th data-k="files">Files</th>
+          <th>Evidence</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="more"></div>
+  </section>
+
+  <section id="verify">
+    <h2>Verify a bundle in your browser</h2>
+    <p class="note">Fetches the bundle's own <code>SHA256SUMS</code> (or manifest) from GitHub, hashes every listed
+      file with WebCrypto SHA-256, and compares the bundle's <code>MERKLE_ROOT.txt</code> with the root recorded in its
+      OMEGA seal. Nothing is sent anywhere. This checks file integrity, not whether the claim is true. For the full
+      check, run the bundle's own verifier (command below).</p>
+    <div class="controls">
+      <input id="vb" list="bundles" placeholder="bundle name, e.g. ksr81-autonomous-invention-meta-improvement-2026-12-06" aria-label="Bundle">
+      <datalist id="bundles"></datalist>
+      <button id="vgo">Verify</button>
+    </div>
+    <pre id="vout" class="out" aria-live="polite"></pre>
+  </section>
+
+  <section id="toolbox">
+    <h2>Toolbox for RSI scientists</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Paired-design power and MDE</h3>
+        <p class="note">Two-sided paired t-test, normal approximation (the decidability rule CAIN-42 uses: no MDE, no seal).</p>
+        <label>SD of paired differences <input id="psd" type="number" step="0.01" value="0.15"></label>
+        <label>Paired units n <input id="pn" type="number" value="40"></label>
+        <label>SESOI <input id="pses" type="number" step="0.01" value="0.05"></label>
+        <label>α <input id="palpha" type="number" step="0.005" value="0.05"></label>
+        <label>Power <input id="ppow" type="number" step="0.05" value="0.8"></label>
+        <pre id="pout" class="out"></pre>
+      </div>
+      <div class="card">
+        <h3>Reproduce any bundle</h3>
+<pre class="out">git clone --depth 1 https://github.com/cainstudio/cain-42-rsi-evidence
+cd cain-42-rsi-evidence
+pip install cryptography
+python3 verify_all.py                     # every bundle: hashes, Merkle vs seal, verifiers
+B=bundles/&lt;bundle-name&gt;
+python3 -I $B/verify_offline.py $B        # one bundle's own verifier</pre>
+        <h3>Machine-readable data</h3>
+        <p><a href="data.json">data.json</a>: every row on this page (study, sealed verdict, class, seal, Merkle root,
+          bundle). The study index and the seal index it is built from live in the evidence repo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>How to read this</h2>
+    <ul id="rules-list"></ul>
+    <h3>Standing bottlenecks</h3>
+    <ul id="bottlenecks"></ul>
+  </section>
+</main>
+<footer class="wrap"><p id="foot"></p></footer>
+<script src="app.js"></script>
+</body>
+</html>
