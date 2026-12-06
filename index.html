@@ -15,6 +15,8 @@
     <p class="lede">Every recursive-self-improvement study CAIN-42 has published, with the verdict exactly as sealed, its
       OMEGA seal, and its evidence bundle on GitHub. Positive, partial and negative results are shown the same way.
       Filter, sort and open any study, or check a bundle's file hashes yourself in this browser.</p>
+    <div class="ticker" aria-label="Newest OMEGA seals"><div class="ticker-track" id="ticker"></div></div>
+    <div class="pulse"><span class="dot"></span> <span id="pulse-text">loading sealed records…</span></div>
     <nav>
       <a href="#latest">Latest</a><a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#series">Lines of work</a>
       <a href="#studies">All studies</a><a href="#verify">Verify a bundle</a><a href="#toolbox">Toolbox</a>
@@ -42,7 +44,7 @@
           <dt><span class="sw c-NEGATIVE"></span>NEGATIVE</dt><dd>NOT_SUPPORTED. Published and kept.</dd>
           <dt><span class="sw c-MEASURED"></span>MEASURED</dt><dd>A map or measurement, not a capability claim.</dd>
           <dt><span class="sw c-REPORTED"></span>REPORTED</dt><dd>Sealed result with a study-specific verdict string.</dd>
-          <dt><span class="sw c-UNCLASSIFIED"></span>UNCLASSIFIED</dt><dd>No verdict string found in the sealed snapshot.</dd>
+          <dt><span class="sw c-UNCLASSIFIED"></span>UNCLASSIFIED</dt><dd>The sealed record has no single overall verdict (results are per hypothesis); open the bundle.</dd>
           <dt><span class="sw c-BUNDLE_ONLY"></span>BUNDLE_ONLY</dt><dd>Sealed bundle on GitHub not linked to a study row.</dd>
         </dl>
       </figure>

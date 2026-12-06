@@ -15,7 +15,7 @@ fetch("data.json").then((r) => r.json()).then((d) => {
   D = d; rows = d.rows;
   $("#status").textContent = d.status_line;
   $("#foot").textContent = `Generated ${d.generated_at} from sealed records. ${d.status_line}. External review: ${d.external_review}.`;
-  latest(); tiles(); donut(); timeline(); seriesChart(); filters(); render(); rules(); toolbox(); verifyUI();
+  ticker(); latest(); tiles(); donut(); timeline(); seriesChart(); filters(); render(); rules(); toolbox(); verifyUI();
 });
 
 function tiles() {
@@ -23,7 +23,12 @@ function tiles() {
   const t = [["Studies and bundles", rows.length], ["Bundles on GitHub", rows.filter((r) => r.on_github).length],
     ["With an OMEGA seal", rows.filter((r) => r.seal).length], ["VERIFIED_BOUNDED", c("VERIFIED_BOUNDED")],
     ["PARTIAL", c("PARTIAL")], ["NEGATIVE (kept)", c("NEGATIVE")], ["Independent reproductions", 0]];
-  $("#tiles").innerHTML = t.map(([k, v]) => `<div class="tile"><b>${v}</b><span>${k}</span></div>`).join("");
+  $("#tiles").innerHTML = t.map(([k, v], i) => `<div class="tile" style="animation-delay:${i * 90}ms"><b data-to="${v}">0</b><span>${k}</span></div>`).join("");
+  const t0 = performance.now(), dur = 1400, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = [...document.querySelectorAll("#tiles b")];
+  const step = (now) => { const p = reduce ? 1 : Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    els.forEach((b) => b.textContent = Math.round(+b.dataset.to * e)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
 
 function donut() {
@@ -33,7 +38,7 @@ function donut() {
   for (const [k, n] of counts) {
     const a1 = a0 + (2 * Math.PI * n) / tot, lg = a1 - a0 > Math.PI ? 1 : 0;
     const p = (a, r) => `${cx + r * Math.cos(a)},${cy + r * Math.sin(a)}`;
-    out += `<path data-k="${k}" data-n="${n}" fill="${css(k)}" d="M${p(a0, R)} A${R},${R} 0 ${lg} 1 ${p(a1, R)} L${p(a1, r0)} A${r0},${r0} 0 ${lg} 0 ${p(a0, r0)}Z" style="cursor:pointer"/>`;
+    out += `<path style="animation-delay:${counts.findIndex((c) => c[0] === k) * 120}ms;cursor:pointer" data-k="${k}" data-n="${n}" fill="${css(k)}" d="M${p(a0, R)} A${R},${R} 0 ${lg} 1 ${p(a1, R)} L${p(a1, r0)} A${r0},${r0} 0 ${lg} 0 ${p(a0, r0)}Z"/>`;
     a0 = a1;
   }
   out += `<text x="${cx}" y="${cy}" text-anchor="middle" style="font-size:22px;fill:#e6e9f2">${tot}</text><text x="${cx}" y="${cy + 18}" text-anchor="middle">rows</text>`;
@@ -52,12 +57,13 @@ function timeline() {
   for (const d of days) { c += pts.filter((x) => x === d).length; cum.push([d, c]); }
   const W = 1100, H = 260, L = 44, B = 30, maxY = c;
   const x = (i) => L + (i * (W - L - 10)) / Math.max(1, days.length - 1), y = (v) => H - B - (v * (H - B - 10)) / maxY;
-  let s = `<path fill="none" stroke="${css("gold")}" stroke-width="2" d="${cum.map(([, v], i) => (i ? "L" : "M") + x(i) + "," + y(v)).join("")}"/>`;
+  let s = `<path class="draw" fill="none" stroke="${css("gold")}" stroke-width="2" d="${cum.map(([, v], i) => (i ? "L" : "M") + x(i) + "," + y(v)).join("")}"/>`;
   for (let k = 0; k <= 4; k++) { const v = Math.round((maxY * k) / 4); s += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#24305a"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; }
   const step = Math.ceil(days.length / 10);
   days.forEach((d, i) => { if (i % step === 0) s += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${d.slice(5)}</text>`; });
   cum.forEach(([d, v], i) => { s += `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="transparent" data-t="${d}: ${v} cumulative, ${pts.filter((p) => p === d).length} that day"/>`; });
   $("#timeline-chart").innerHTML = SVG(W, H, s);
+  const pth = $("#timeline-chart path.draw"); if (pth) pth.style.setProperty("--len", Math.ceil(pth.getTotalLength()));
   $("#timeline-chart").querySelectorAll("circle").forEach((c) => { c.onmousemove = (e) => showTip(e, c.dataset.t); c.onmouseleave = hideTip; });
 }
 
@@ -74,7 +80,7 @@ function seriesChart() {
     for (const c of CLASSES) {
       const n = by[k][c] || 0; if (!n) continue;
       const w = (n * (W - L - 50)) / max;
-      s += `<rect x="${x0}" y="${yy}" width="${w}" height="${rowH - 5}" fill="${css(c)}" data-s="${esc(k)}" data-t="${esc(k)} · ${c}: ${n}" style="cursor:pointer"/>`;
+      s += `<rect style="animation-delay:${i * 45}ms;cursor:pointer" x="${x0}" y="${yy}" width="${w}" height="${rowH - 5}" fill="${css(c)}" data-s="${esc(k)}" data-t="${esc(k)} · ${c}: ${n}"/>`;
       x0 += w;
     }
     s += `<text x="${x0 + 5}" y="${yy + 13}">${sum(by[k])}</text>`;
@@ -208,11 +214,20 @@ function latest() {
   let last = "", html = "";
   for (const r of s) {
     if (day(r.sealed_at) !== last) { last = day(r.sealed_at); html += `<h3>${last}</h3>`; }
-    html += `<div class="item"><span class="pill c-${r.class}">${r.class}</span> <b>${esc(r.id)}</b>
+    html += `<div class="item" style="animation-delay:${(html.match(/class="item"/g) || []).length * 70}ms"><span class="pill c-${r.class}">${r.class}</span> <b>${esc(r.id)}</b>
       <span class="note">${esc(r.seal)} · ${esc(r.sealed_at.slice(11, 16))}Z</span>
       <div class="v">${esc(r.verdict) || "—"}</div>
       ${r.on_github ? `<a href="${TREE}${esc(r.bundle)}" target="_blank" rel="noopener">evidence</a> · <a href="#verify" data-b="${esc(r.bundle)}">verify in browser</a>` : `<span class="note">not yet mirrored to GitHub</span>`}</div>`;
   }
   $("#latest-list").innerHTML = html;
   $("#latest-list").querySelectorAll("a[data-b]").forEach((a) => a.onclick = () => { $("#vb").value = a.dataset.b; setTimeout(verify, 0); });
+}
+
+function ticker() {
+  const s = rows.filter((r) => r.sealed_at && r.seal).sort((a, b) => (a.sealed_at < b.sealed_at ? 1 : -1)).slice(0, 30);
+  const one = s.map((r) => `<span><b>${esc(r.seal)}</b> ${esc(r.id)} · ${esc(r.class)} · ${esc(r.sealed_at.slice(0, 16).replace("T", " "))}Z</span>`).join("");
+  $("#ticker").innerHTML = one + one;
+  const newest = s[0];
+  const h = newest ? Math.round((Date.now() - Date.parse(newest.sealed_at)) / 36e5) : null;
+  $("#pulse-text").textContent = newest ? `newest seal ${newest.seal} · ${newest.id} · ${h < 1 ? "under an hour" : h + " h"} ago · data built ${D.generated_at.slice(0, 16).replace("T", " ")}Z` : "no seals";
 }
