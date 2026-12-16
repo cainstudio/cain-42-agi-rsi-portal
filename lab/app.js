@@ -22,7 +22,7 @@ function tiles() {
   const c = (k) => rows.filter((r) => r.class === k).length;
   const t = [["Studies and bundles", rows.length], ["Bundles on GitHub", rows.filter((r) => r.on_github).length],
     ["With an OMEGA seal", rows.filter((r) => r.seal).length], ["VERIFIED_BOUNDED", c("VERIFIED_BOUNDED")],
-    ["PARTIAL", c("PARTIAL")], ["NEGATIVE (kept)", c("NEGATIVE")], ["External reviews (signed)", 1], ["External reproductions (signed)", 1]];
+    ["PARTIAL", c("PARTIAL")], ["NEGATIVE (kept)", c("NEGATIVE")], ["Independent reproductions", 0]];
   $("#tiles").innerHTML = t.map(([k, v], i) => `<div class="tile" style="animation-delay:${i * 90}ms"><b data-to="${v}">0</b><span>${k}</span></div>`).join("");
   const t0 = performance.now(), dur = 1400, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const els = [...document.querySelectorAll("#tiles b")];
