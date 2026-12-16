@@ -10,7 +10,7 @@
 
 In SEQREC-1 and V12, improving repeatedly beat improving once, but the gains levelled off after about three rounds. In both, the learning method itself was fixed, so this is not an improver improving itself. Lasting compounding self-improvement has not been established. Apart from the external review and reproduction, these are internal studies.
 
-New here? The [research overview](https://github.com/cainstudio) (Omega Prime) links to [every main claim with the evidence against it](https://github.com/cainstudio/cainstudio/blob/main/CLAIMS.md), the [research index](https://github.com/cainstudio/cainstudio/blob/main/RESEARCH_INDEX.md) and [how to check or challenge a result](https://github.com/cainstudio/cainstudio/blob/main/RESEARCHERS.md). It is a guide to the evidence, not a new result.
+New here? The [research overview](https://github.com/cainstudio) (Omega Prime) links to [every main claim with the evidence against it](https://github.com/cainstudio/cainstudio/blob/main/CLAIMS.md), the [research index](https://github.com/cainstudio/cainstudio/blob/main/RESEARCH_INDEX.md) and [how to check or challenge a result](https://github.com/cainstudio/cainstudio/blob/main/RESEARCHERS.md). It is a guide to the evidence, not a new result. The [evolution ledger and daily scorecard](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14/blob/main/evolution/README.md) shows which study came from which, and whether learning repaid its compute.
 
 **Does learning from its own discoveries pay for itself? Sometimes.** This counts the cost of practice, not just the gain.
 
