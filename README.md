@@ -8,10 +8,11 @@
 <!-- LATEST-RESEARCH-2026-12-16:BEGIN -->
 ## Latest research, 16 December 2026
 
-Compounding self-improvement has not been established. V12 and SEQREC-1 are the current tests of it. Apart from the external reproduction, these are internal studies.
+Compounding self-improvement has not been established. V12 and SEQREC-1 are the current tests of it. Apart from the external review and reproduction, these are internal studies.
 
 | Study | Status | What it shows |
 |---|---|---|
+| [External offline review by Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) | **Signed and published** | A paid outside reviewer reports that 165 offline checks passed across 100 public repositories (8 December 2026): file integrity, seals, tamper rejection and published statistics. It did not rerun the engines |
 | [External reproduction by Darla Brown](https://github.com/cainstudio/cain-43-independent-reproduction/tree/main/external_reproductions/2026-12-15-darla-brown) | **Signed and published** | An outside person ran the frozen KSR-81R engine on their own device and reports the same result: 14 of 14 main checks. The signature is valid; the run output is not public yet. [Zenodo record](https://zenodo.org/records/25246277) |
 | [SEQREC-1: does repeated self-training compound?](https://github.com/cainstudio/cain42-seqrec-1-self-training) | **Running** | No results yet. 106,000 sealed number sequences; the plan was published first. |
 | [V12: do self-improvements compound?](https://github.com/cainstudio/cain42-superorganism-v12-compounding-study) | **Running** | No results yet. 15,000 sealed tasks; the plan was published first. |
