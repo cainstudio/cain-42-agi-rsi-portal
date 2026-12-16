@@ -8,13 +8,13 @@
 <!-- LATEST-RESEARCH-2026-12-16:BEGIN -->
 ## Latest research, 16 December 2026
 
-Compounding self-improvement has not been established. V12 and SEQREC-1 are the current tests of it. Apart from the external review and reproduction, these are internal studies.
+In SEQREC-1, repeated self-training beat a single update in one setup. That is not an improver improving itself, and compounding self-improvement in general has not been established. V12 is still testing it. Apart from the external review and reproduction, these are internal studies.
 
 | Study | Status | What it shows |
 |---|---|---|
 | [External offline review by Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) | **Signed and published** | A paid outside reviewer reports that 165 offline checks passed across 100 public repositories (8 December 2026): file integrity, seals, tamper rejection and published statistics. It did not rerun the engines |
 | [External reproduction by Darla Brown](https://github.com/cainstudio/cain-43-independent-reproduction/tree/main/external_reproductions/2026-12-15-darla-brown) | **Signed and published** | An outside person ran the frozen KSR-81R engine on their own device and reports the same result: 14 of 14 main checks. The signature is valid; the run output is not public yet. [Zenodo record](https://zenodo.org/records/25246277) |
-| [SEQREC-1: does repeated self-training compound?](https://github.com/cainstudio/cain42-seqrec-1-self-training) | **Running** | No results yet. 106,000 sealed number sequences; the plan was published first. |
+| [SEQREC-1: does repeated self-training compound?](https://github.com/cainstudio/cain42-seqrec-1-self-training) | **Supported, with limits** | Seven self-training updates beat one by 43% at equal steps, and by 28% when the one-update version got 40% more compute. Seven beat three by only 6.8%, which was not supported. A better-timed single update has not been tested. |
 | [V12: do self-improvements compound?](https://github.com/cainstudio/cain42-superorganism-v12-compounding-study) | **Running** | No results yet. 15,000 sealed tasks; the plan was published first. |
 | [MERT-2: working backwards through two-input operations](https://github.com/cainstudio/cain42-mert2-targetpool-meta-rsi) | **Not yet audited** | Its authors report 7 of 10 planned tests supported. Some gains are against a baseline with duplicate removal switched off. |
 | [HIERCOMP-1: layered composition](https://github.com/cainstudio/cain42-hiercomp-1-rsi-study) | **Not yet audited** | Its authors report 2 of 10 supported. Extra improvement rounds added nothing, and transfer to two other domains got worse. |
