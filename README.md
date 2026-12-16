@@ -8,10 +8,11 @@
 <!-- LATEST-RESEARCH-2026-12-16:BEGIN -->
 ## Latest research, 16 December 2026
 
-Compounding self-improvement has not been established. V12 and SEQREC-1 are the current tests of it. All of these are internal studies.
+Compounding self-improvement has not been established. V12 and SEQREC-1 are the current tests of it. Apart from the external reproduction, these are internal studies.
 
 | Study | Status | What it shows |
 |---|---|---|
+| [External reproduction by Darla Brown](https://github.com/cainstudio/cain-43-independent-reproduction/tree/main/external_reproductions/2026-12-15-darla-brown) | **Signed and published** | An outside person ran the frozen KSR-81R engine on their own device and reports the same result: 14 of 14 main checks. The signature is valid; the run output is not public yet. [Zenodo record](https://zenodo.org/records/25246277) |
 | [SEQREC-1: does repeated self-training compound?](https://github.com/cainstudio/cain42-seqrec-1-self-training) | **Running** | No results yet. 106,000 sealed number sequences; the plan was published first. |
 | [V12: do self-improvements compound?](https://github.com/cainstudio/cain42-superorganism-v12-compounding-study) | **Running** | No results yet. 15,000 sealed tasks; the plan was published first. |
 | [MERT-2: working backwards through two-input operations](https://github.com/cainstudio/cain42-mert2-targetpool-meta-rsi) | **Not yet audited** | Its authors report 7 of 10 planned tests supported. Some gains are against a baseline with duplicate removal switched off. |
@@ -89,4 +90,4 @@ python3 -I verify_all_public_repos.py
 
 👉 **LIVE INTERACTIVE PORTAL (with 60fps on-load RSI animations):** https://cainstudio.github.io/cain-42-agi-rsi-portal/
 
-Latest Flagship: **KSR-81R (, 14/14 Holm primary contrasts PASS, 15/15 clean-room verified, 10/10 tamper rejected, External Reproduction PENDING)**.
+Latest Flagship: **KSR-81R (, 14/14 Holm primary contrasts PASS, 15/15 clean-room verified, 10/10 tamper rejected, 1 signed external reproduction, by Darla Brown)**.
