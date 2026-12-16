@@ -25,7 +25,7 @@ The page is rebuilt from the sealed seal index and study index every day and aft
   **not** certify that the scientific claim is true.
 - `VERIFIED_BOUNDED` means a preregistered SUPPORTED-class verdict on a constructed or bounded substrate.
 - Every substrate is constructed or bounded. No result here is a general capability claim.
-- **External reproductions: 1 signed and published.** Darla Brown ran the frozen KSR-81R engine on 15 December 2026 ([Zenodo 25246277](https://zenodo.org/records/25246277)); the run output is not public yet. **Independent scientific replications: 0.**
+- **External reproductions: 1 signed and published.** Darla Brown ran the frozen KSR-81R engine on 15 December 2026 ([Zenodo 25246277](https://zenodo.org/records/25246277)); the run output is not public yet. **External offline reviews: 1 signed**, by [Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) (paid; 165 checks across 100 repositories).
 - Engine source is not published. Bundles whose source was withdrawn carry `SOURCE_WITHDRAWN.json`, which commits
   to the exact SHA-256 of every withdrawn file, and a withdrawal-aware verifier.
 
