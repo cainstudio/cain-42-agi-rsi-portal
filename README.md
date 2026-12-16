@@ -5,6 +5,25 @@
 <!-- KSR81R-CORRECTION-2026-12-15:END -->
 
 
+<!-- LATEST-RESEARCH-2026-12-16:BEGIN -->
+## Latest research, 16 December 2026
+
+Compounding self-improvement has not been established. V12 and SEQREC-1 are the current tests of it. All of these are internal studies.
+
+| Study | Status | What it shows |
+|---|---|---|
+| [SEQREC-1: does repeated self-training compound?](https://github.com/cainstudio/cain42-seqrec-1-self-training) | **Running** | No results yet. 106,000 sealed number sequences; the plan was published first. |
+| [V12: do self-improvements compound?](https://github.com/cainstudio/cain42-superorganism-v12-compounding-study) | **Running** | No results yet. 15,000 sealed tasks; the plan was published first. |
+| [MERT-2: working backwards through two-input operations](https://github.com/cainstudio/cain42-mert2-targetpool-meta-rsi) | **Not yet audited** | Its authors report 7 of 10 planned tests supported. Some gains are against a baseline with duplicate removal switched off. |
+| [HIERCOMP-1: layered composition](https://github.com/cainstudio/cain42-hiercomp-1-rsi-study) | **Not yet audited** | Its authors report 2 of 10 supported. Extra improvement rounds added nothing, and transfer to two other domains got worse. |
+| [V13: discovery and transfer](https://github.com/cainstudio/cain42-superorganism-v13-meta-eval-transfer) | **Mixed** | 6 of 10 planned tests supported. Read it with the audit below. |
+| [V13 audit: fair baselines](https://github.com/cainstudio/cain42-v13-fair-baseline-audit) | **Corrects V13** | Text gains not supported against a baseline that also removes duplicates. |
+| [V14: can it judge its own answers?](https://github.com/cainstudio/cain42-superorganism-v14-answer-judgment) | **No improvement** | Early development result. |
+| [V11: unseen tasks](https://github.com/cainstudio/cain42-superorganism-v11-unseen-test) | **Not supported** | 195 of 217 solved against 188 for the previous engine: too small and uncertain to count. |
+| [V10: equal time](https://github.com/cainstudio/cain42-superorganism-v10-equal-time-study) | **Negative** | At similar time, search clues made the engine worse. |
+| [ASCENT-1: does discovery compound?](https://github.com/cainstudio/cain42-ascent-1-frozen-study) | **No compounding** | More rounds of learning from its own discoveries did not help. |
+<!-- LATEST-RESEARCH-2026-12-16:END -->
+
 <!-- EXTERNAL-AUDIT-2026-12-08:BEGIN -->
 ## Signed Scoped External Audit Attestation (2026-12-08)
 
