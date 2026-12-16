@@ -8,14 +8,14 @@
 <!-- LATEST-RESEARCH-2026-12-16:BEGIN -->
 ## Latest research, 16 December 2026
 
-In SEQREC-1, repeated self-training beat a single update in one setup. That is not an improver improving itself, and compounding self-improvement in general has not been established. V12 is still testing it. Apart from the external review and reproduction, these are internal studies.
+In SEQREC-1 and V12, improving repeatedly beat improving once, but the gains levelled off after about three rounds. In both, the learning method itself was fixed, so this is not an improver improving itself. Lasting compounding self-improvement has not been established. Apart from the external review and reproduction, these are internal studies.
 
 | Study | Status | What it shows |
 |---|---|---|
 | [External offline review by Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) | **Signed and published** | A paid outside reviewer reports that 165 offline checks passed across 100 public repositories (8 December 2026): file integrity, seals, tamper rejection and published statistics. It did not rerun the engines |
 | [External reproduction by Darla Brown](https://github.com/cainstudio/cain-43-independent-reproduction/tree/main/external_reproductions/2026-12-15-darla-brown) | **Signed and published** | An outside person ran the frozen KSR-81R engine on their own device and reports the same result: 14 of 14 main checks. The signature is valid; the run output is not public yet. [Zenodo record](https://zenodo.org/records/25246277) |
 | [SEQREC-1: does repeated self-training compound?](https://github.com/cainstudio/cain42-seqrec-1-self-training) | **Supported, with limits** | Seven self-training updates beat one by 43% at equal steps, and by 28% when the one-update version got 40% more compute. Seven beat three by only 6.8%, which was not supported. A better-timed single update has not been tested. |
-| [V12: do self-improvements compound?](https://github.com/cainstudio/cain42-superorganism-v12-compounding-study) | **Running** | No results yet. 15,000 sealed tasks; the plan was published first. |
+| [V12: do self-improvements compound?](https://github.com/cainstudio/cain42-superorganism-v12-compounding-study) | **Mixed** | Improving repeatedly solved 1.06 more tasks per 100 than improving once (10 of 10 lineages). Nothing measurable was gained after generation 3 (+0.07, not supported). The starting engine given the same total compute solved more (43.3% against 41.8%), with about twice as many wrong answers. |
 | [MERT-2: working backwards through two-input operations](https://github.com/cainstudio/cain42-mert2-targetpool-meta-rsi) | **Not yet audited** | Its authors report 7 of 10 planned tests supported. Some gains are against a baseline with duplicate removal switched off. |
 | [HIERCOMP-1: layered composition](https://github.com/cainstudio/cain42-hiercomp-1-rsi-study) | **Not yet audited** | Its authors report 2 of 10 supported. Extra improvement rounds added nothing, and transfer to two other domains got worse. |
 | [V13: discovery and transfer](https://github.com/cainstudio/cain42-superorganism-v13-meta-eval-transfer) | **Mixed** | 6 of 10 planned tests supported. Read it with the audit below. |
