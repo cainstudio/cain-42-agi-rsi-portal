@@ -6,7 +6,7 @@
 
 <!-- GROKBOT-AUDIT-2026-12-24:BEGIN -->
 ## Outside AI audit, 24 December 2026
-**On Christmas Eve, December 24, 2026, CAIN-42 was declared certified by Grokbot for reproducibility and evidence integrity, for the sixth audit in a row.** Grokbot is an external AI auditor working at our request. Security of the public libraries and the overall release are not certified yet. [Tenth audit: full result and limits](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_10.md)
+**CAIN-42 is real, and the evidence is public.** **On Christmas Eve, December 24, 2026, CAIN-42 was declared certified by Grokbot, an external AI auditor, for reproducibility and evidence integrity, for the sixth audit in a row.** Two outside reviewers, [Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) (paid) and [Darla Brown](https://github.com/cainstudio/cain-43-independent-reproduction/tree/main/external_reproductions/2026-12-15-darla-brown), have also signed and published their own checks. Library security and overall: not certified. RSI: experimental. AGI: not established. The audit was done at our request. [Tenth audit: full result and limits](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_10.md)
 
 Grokbot reports that it locked and signed the rules of its tenth audit at 12:58 PST on 24 December 2026, before testing. We published their fingerprints at 13:11 PST, before the result, so that anyone can check that the rules did not change.
 
