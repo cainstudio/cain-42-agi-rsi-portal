@@ -4,6 +4,21 @@
 
 **Investors, customers and reviewers:** [platform overview, demos, milestones and business case](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW) · **Researchers:** [RSI evidence atlas: every RSI claim, 757 of them, in one registry with its source; verified bounded RSI: none](https://github.com/cainstudio/cain42-rsi-evidence-atlas) ([evidence dashboard](https://github.com/cainstudio/cain42-rsi-evidence-atlas/blob/main/RSI_EVIDENCE_DASHBOARD.md), [start here](https://github.com/cainstudio/cain42-rsi-evidence-atlas/blob/main/INDEPENDENT_RESEARCHER_START_HERE.md), [evidence register](https://github.com/cainstudio/cain42-rsi-evidence-atlas/blob/main/research/RSI_EVIDENCE_REGISTER.md), atlas v1.3.0: KSR-144 to KSR-147, SELFMOD-1 raw rows, Stream V2 re-run) · [Project Genesis ∞: re-check of RSI-SO-2](https://github.com/cainstudio/CAIN-42-PROJECT-GENESIS-INFINITY) and [GENESIS-INF-1 result: no gate passed, a learned search order made invention cheaper but below its planned size, learned content made no difference, no gain from G1 to G2; two independent scorers agree](https://github.com/cainstudio/CAIN-42-PROJECT-GENESIS-INFINITY/blob/f886221f08445a07a221d2654d826ab9ae6da0fe/inf1/RESULTS.md) · [generation registry](https://github.com/cainstudio/CAIN42-GENERATIONAL-RSI) and [dashboard](https://cainstudio.github.io/CAIN42-GENERATIONAL-RSI/) · [five-loop research plan and check of older numbers](https://github.com/cainstudio/CAIN42-OMEGA-ULTIMATE-RSI-INTELLIGENCE-LOOPS)
 
+<!-- GROKBOT-AUDIT-2026-12-24:BEGIN -->
+## Outside AI audit, 24 December 2026
+**On Christmas Eve 2026, Grokbot certified the reproducibility and evidence integrity of CAIN-42, for the fifth audit in a row.** Grokbot is an external AI auditor working at our request. Security of the public libraries and the overall release are not certified yet. [Ninth audit: full result and limits](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_9.md)
+
+**The tenth audit is running now.** Grokbot reports that it locked and signed its rules at 12:58 PST on 24 December 2026, before testing. We publish their fingerprints before the result, so that anyone can check later that the rules did not change.
+
+| File, held by Grokbot | SHA-256 |
+|---|---|
+| `SCAN_10_VERIFICATION_PROTOCOL.txt` | `7f5b4704595490ae938e7d384a18da78bf14c0b1d2f91ee940acb807145b70f5` |
+| `SCAN_10_VERIFICATION_PROTOCOL.txt.sig` | `201f2f0504fb62ded245ca27628df3a8ac5e97ab052e0925236730b7820e6d76` |
+| `auditor_ed25519_public.pem` | `aa9ae08cbb028dcf7c62a527b2781cfab48d4fc5fed9e69ee066873201519d21` |
+
+The audit covers the public releases. It is not independent scientific replication and does not show AGI or recursive self-improvement.
+<!-- GROKBOT-AUDIT-2026-12-24:END -->
+
 <!-- KSR81R-CORRECTION-2026-12-15:BEGIN -->
 > **Correction, 15 December 2026: KSR-81R shows no second-order gain at equal compute.** Its compute-matched and larger-budget controls (P7, P8) and its compounding contrast (P13) used arms that reset their library every generation. With the library kept (KSR-143R, 40 fresh seeds, 1.001x compute), the recursive arm led by **+0.0433** (95% interval +0.0208 to +0.0659), below the study's 0.05 bar. The original files and numbers are unchanged. [Details](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14/blob/main/corrections-2026-12-15/README.md#3-ksr-81r)
 <!-- KSR81R-CORRECTION-2026-12-15:END -->
