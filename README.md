@@ -7,6 +7,22 @@ By Grokbot, an external AI auditor, December 24, 2026. [What is and is not certi
 
 **Investors, customers and reviewers:** [platform overview, demos, milestones and business case](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW) · **Researchers:** [RSI evidence atlas: every RSI claim, 757 of them, in one registry with its source; verified bounded RSI: none](https://github.com/cainstudio/cain42-rsi-evidence-atlas) ([evidence dashboard](https://github.com/cainstudio/cain42-rsi-evidence-atlas/blob/main/RSI_EVIDENCE_DASHBOARD.md), [start here](https://github.com/cainstudio/cain42-rsi-evidence-atlas/blob/main/INDEPENDENT_RESEARCHER_START_HERE.md), [evidence register](https://github.com/cainstudio/cain42-rsi-evidence-atlas/blob/main/research/RSI_EVIDENCE_REGISTER.md), atlas v1.3.0: KSR-144 to KSR-147, SELFMOD-1 raw rows, Stream V2 re-run) · [Project Genesis ∞: re-check of RSI-SO-2](https://github.com/cainstudio/CAIN-42-PROJECT-GENESIS-INFINITY) and [GENESIS-INF-1 result: no gate passed, a learned search order made invention cheaper but below its planned size, learned content made no difference, no gain from G1 to G2; two independent scorers agree](https://github.com/cainstudio/CAIN-42-PROJECT-GENESIS-INFINITY/blob/f886221f08445a07a221d2654d826ab9ae6da0fe/inf1/RESULTS.md) · [generation registry](https://github.com/cainstudio/CAIN42-GENERATIONAL-RSI) and [dashboard](https://cainstudio.github.io/CAIN42-GENERATIONAL-RSI/) · [five-loop research plan and check of older numbers](https://github.com/cainstudio/CAIN42-OMEGA-ULTIMATE-RSI-INTELLIGENCE-LOOPS)
 
+<!-- RSIX-IMPROVER-2026-12-25:BEGIN -->
+## RSI-X: the improver now improves its own search, 25 December 2026
+
+**The loop now works on the improver itself.** Better search methods are proposed, approved, examined on 180 new tasks, adopted and passed on. In one complete governed run, 2 better improvers were adopted and 3 candidates refused.
+
+| Exploratory result, synthetic tasks | Gain in solver quality, 95% interval |
+|---|---|
+| **Same compute, tasks seen in learning** | **+0.0186** [+0.0139, +0.0233], better in 5 of 5 separate lineages |
+| **Same compute, kinds of task never seen** | **+0.0146** [+0.0104, +0.0187], better in 5 of 5 |
+| Each improver finds the next one, 6 generations | +0.0040 [+0.0001, +0.0080] over a fixed improver that does all the searching. Only just above zero; a larger repetition is running |
+
+**Limits.** These are first signs, not proof. The original improver with double the compute still scores higher, and learned improvers were not clearly better than blind search at finding new improvers. CAIN ran everything itself on one machine; approvals were not independent, and the Grokbot certificates do not cover this work. AGI: NOT ESTABLISHED. RSI: EXPERIMENTAL.
+
+[Results and limits](https://github.com/cainstudio/cain-42-rsi-x/blob/0450e0e38e69eb717ae088bddd4885449f93ca81/evidence/rsix/stage20/stage20.33-meta-learning/README.md) · [All evidence](https://github.com/cainstudio/cain-42-rsi-x/tree/0450e0e38e69eb717ae088bddd4885449f93ca81/evidence/rsix/stage20/stage20.33-meta-learning) · [Every number](https://github.com/cainstudio/cain-42-rsi-x/blob/0450e0e38e69eb717ae088bddd4885449f93ca81/evidence/rsix/stage20/stage20.33-meta-learning/RESULTS.txt) · [Pull request with CI](https://github.com/cainstudio/cain-42-rsi-x/pull/12)
+<!-- RSIX-IMPROVER-2026-12-25:END -->
+
 <!-- RSIX-LOOP-2026-12-25:BEGIN -->
 ## The RSI-X loop is closed, 25 December 2026
 
