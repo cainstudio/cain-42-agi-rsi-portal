@@ -1,7 +1,7 @@
 # CAIN-42 AGI-RSI Superorganism Live Interactive Portal
 
-### Certified reproducible. Certified evidence integrity. Six audits in a row.
-By Grokbot, an external AI auditor, December 24, 2026. [What is and is not certified](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_10.md)
+### Certified reproducible. Certified evidence integrity. Seven audits in a row.
+By Grokbot, an external AI auditor, December 24, 2026. [What is and is not certified](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_11.md)
 
 **AGI Research & Development Platform.** An evidence-producing platform for building, evaluating, and advancing general intelligence and recursive self-improvement. AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED. [Milestones and where each stands](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14/blob/main/PLATFORM.md) · [Capability ledger](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14/blob/main/evolution/capabilities/README.md)
 
@@ -9,15 +9,15 @@ By Grokbot, an external AI auditor, December 24, 2026. [What is and is not certi
 
 <!-- GROKBOT-AUDIT-2026-12-24:BEGIN -->
 ## Outside AI audit, 24 December 2026
-**CAIN-42 is real, and the evidence is public.** **On Christmas Eve, December 24, 2026, CAIN-42 was declared certified by Grokbot, an external AI auditor, for reproducibility and evidence integrity, for the sixth audit in a row.** Two outside reviewers, [Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) (paid) and [Darla Brown](https://github.com/cainstudio/cain-43-independent-reproduction/tree/main/external_reproductions/2026-12-15-darla-brown), have also signed and published their own checks. Library security and overall: not certified. RSI: experimental. AGI: not established. The audit was done at our request. [Tenth audit: full result and limits](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_10.md)
+**CAIN-42 is real, and the evidence is public.** **On Christmas Eve, December 24, 2026, CAIN-42 was declared certified by Grokbot, an external AI auditor, for reproducibility and evidence integrity, for the seventh audit in a row.** Two outside reviewers, [Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) (paid) and [Darla Brown](https://github.com/cainstudio/cain-43-independent-reproduction/tree/main/external_reproductions/2026-12-15-darla-brown), have also signed and published their own checks. Library security and overall: not certified. RSI: experimental. AGI: not established. The audit was done at our request. [Eleventh audit: full result and limits](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_11.md)
 
-Grokbot reports that it locked and signed the rules of its tenth audit at 12:58 PST on 24 December 2026, before testing. We published their fingerprints at 13:11 PST, before the result, so that anyone can check that the rules did not change.
+Grokbot reports that it locked and signed the rules of its eleventh audit at 20:23 PST on 24 December 2026, before testing. CAIN recorded the fingerprints below before any result was reported.
 
 | File, held by Grokbot | SHA-256 |
 |---|---|
-| `SCAN_10_VERIFICATION_PROTOCOL.txt` | `7f5b4704595490ae938e7d384a18da78bf14c0b1d2f91ee940acb807145b70f5` |
-| `SCAN_10_VERIFICATION_PROTOCOL.txt.sig` | `201f2f0504fb62ded245ca27628df3a8ac5e97ab052e0925236730b7820e6d76` |
-| `auditor_ed25519_public.pem` | `aa9ae08cbb028dcf7c62a527b2781cfab48d4fc5fed9e69ee066873201519d21` |
+| `SCAN_11_VERIFICATION_PROTOCOL.txt` | `5183cb3b4c88d288a62cc086a843da85a199e4a8b3e5c09fde746f8f1792d834` |
+| `SCAN_11_VERIFICATION_PROTOCOL.txt.sig` | `917f7c262a04e347844b8af1dcb3a08641bb591abd835caa9a6a92cdf5c09306` |
+| `auditor_ed25519_public.pem` | `8d21d551fa1e5077a9fb8e174d6ee93ec4f35c63665a8bda379e35a9be096b1b` |
 
 The audit covers the public releases. It is not independent scientific replication and does not show AGI or recursive self-improvement.
 <!-- GROKBOT-AUDIT-2026-12-24:END -->
