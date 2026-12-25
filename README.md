@@ -7,6 +7,23 @@ By Grokbot, an external AI auditor, December 24, 2026. [What is and is not certi
 
 **Investors, customers and reviewers:** [platform overview, demos, milestones and business case](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW) · **Researchers:** [RSI evidence atlas: every RSI claim, 757 of them, in one registry with its source; verified bounded RSI: none](https://github.com/cainstudio/cain42-rsi-evidence-atlas) ([evidence dashboard](https://github.com/cainstudio/cain42-rsi-evidence-atlas/blob/main/RSI_EVIDENCE_DASHBOARD.md), [start here](https://github.com/cainstudio/cain42-rsi-evidence-atlas/blob/main/INDEPENDENT_RESEARCHER_START_HERE.md), [evidence register](https://github.com/cainstudio/cain42-rsi-evidence-atlas/blob/main/research/RSI_EVIDENCE_REGISTER.md), atlas v1.3.0: KSR-144 to KSR-147, SELFMOD-1 raw rows, Stream V2 re-run) · [Project Genesis ∞: re-check of RSI-SO-2](https://github.com/cainstudio/CAIN-42-PROJECT-GENESIS-INFINITY) and [GENESIS-INF-1 result: no gate passed, a learned search order made invention cheaper but below its planned size, learned content made no difference, no gain from G1 to G2; two independent scorers agree](https://github.com/cainstudio/CAIN-42-PROJECT-GENESIS-INFINITY/blob/f886221f08445a07a221d2654d826ab9ae6da0fe/inf1/RESULTS.md) · [generation registry](https://github.com/cainstudio/CAIN42-GENERATIONAL-RSI) and [dashboard](https://cainstudio.github.io/CAIN42-GENERATIONAL-RSI/) · [five-loop research plan and check of older numbers](https://github.com/cainstudio/CAIN42-OMEGA-ULTIMATE-RSI-INTELLIGENCE-LOOPS)
 
+<!-- RSIX-LOOP-2026-12-25:BEGIN -->
+## The RSI-X loop is closed, 25 December 2026
+
+**One complete governed run is public: five generations, from proposal to signed approval, exam, receipts, adoption and inheritance.** The next generation started from what the one before had adopted.
+
+| | |
+|---|---|
+| **Approvals** | 16 signed; nothing was adopted without one |
+| **Decisions** | 3 better solvers adopted, 2 candidates refused because their gain was not clear |
+| **Score on synthetic tasks** | 0.692 at the start, 0.915 at the end |
+| **Hardening** | 32 kinds of attack and crash tested, 47 of 47 tests pass; a separate witness process keeps the history |
+
+**Limits.** Approver and witness ran on the same machine, and nobody outside CAIN has checked this version. The improver itself was **not shown to get better**: scrambled knowledge helped as much as learned knowledge. This does not establish recursive self-improvement or AGI, and the Grokbot certificates do not cover it.
+
+[Report](https://github.com/cainstudio/cain-42-rsi-x/blob/e09e37a9b740ae3b022be6a1ceb12c51021e6aed/evidence/rsix/stage20/stage20.33-adaptive-improver/STAGE20_33_FINAL_REPORT.md) · [All evidence, with the run ledger](https://github.com/cainstudio/cain-42-rsi-x/tree/e09e37a9b740ae3b022be6a1ceb12c51021e6aed/evidence/rsix/stage20/stage20.33-adaptive-improver) · [Check it yourself](https://github.com/cainstudio/cain-42-rsi-x/blob/e09e37a9b740ae3b022be6a1ceb12c51021e6aed/evidence/rsix/stage20/stage20.33-adaptive-improver/REPRODUCIBILITY.md) · [Pull request with CI](https://github.com/cainstudio/cain-42-rsi-x/pull/11)
+<!-- RSIX-LOOP-2026-12-25:END -->
+
 <!-- GROKBOT-AUDIT-2026-12-24:BEGIN -->
 ## Outside AI audit, 24 December 2026
 **CAIN-42 is real, and the evidence is public.** **On Christmas Eve, December 24, 2026, CAIN-42 was declared certified by Grokbot, an external AI auditor, for reproducibility and evidence integrity, for the seventh audit in a row.** Two outside reviewers, [Amanda](https://github.com/cainstudio/cain-42-external-review-ledger) (paid) and [Darla Brown](https://github.com/cainstudio/cain-43-independent-reproduction/tree/main/external_reproductions/2026-12-15-darla-brown), have also signed and published their own checks. Library security and overall: not certified. RSI: experimental. AGI: not established. The audit was done at our request. [Eleventh audit: full result and limits](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_11.md)
