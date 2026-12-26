@@ -2,8 +2,9 @@
 
 CAIN-42 is an experimental research platform for governed recursive self-improvement, by FIRME AI Corporation.
 
-### Reproducibility and evidence integrity certified (scoped) — sixth audit in a row (Scan 10, Dec 24, 2026)
-Scan 12 (Dec 25, 2026): C1 reproducibility CERTIFIED; C2 evidence/release integrity, C3 library security, Overall NOT CERTIFIED. [What is and is not certified](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_12.md)
+### Reproducibility certified by Grokbot, an external AI auditor (Scan 12, Dec 25, 2026)
+Evidence and release integrity, library security and Overall: NOT CERTIFIED in Scan 12. The earlier Scan 10 (Dec 24, 2026) had certified evidence integrity too, for its commits. [What is and is not certified](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_12.md)
+Scan 13 (Dec 25, 2026) re-ran the RSI-X experiments: all five parts QUALIFIED, recursive improvement not shown. [Scan 13](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_13.md)
 
 **AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · LEVEL E: NOT ESTABLISHED.** [Milestones and where each stands](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14/blob/main/PLATFORM.md) · [Capability ledger](https://github.com/cainstudio/cain42-agi-rsi-superorganism-evidence-2026-12-14/blob/main/evolution/capabilities/README.md)
 
@@ -177,4 +178,4 @@ python3 -I verify_all_public_repos.py
 
 👉 **LIVE INTERACTIVE PORTAL (with 60fps on-load RSI animations):** https://cainstudio.github.io/cain-42-agi-rsi-portal/
 
-Latest Flagship: **KSR-81R (, 14/14 Holm primary contrasts PASS, 15/15 clean-room verified, 10/10 tamper rejected, 1 signed external reproduction, by Darla Brown)**.
+Earlier work, December 2026: **KSR-81R (14/14 Holm primary contrasts PASS, 15/15 clean-room verified, 10/10 tamper rejected, 1 signed external reproduction, by Darla Brown)**.
