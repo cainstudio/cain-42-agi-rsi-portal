@@ -1,6 +1,6 @@
 # CAIN-42 AGI-RSI Superorganism Live Interactive Portal
 
-CAIN-42 is an AGI research and development platform by FIRME AI CORPORATION.
+CAIN-42 is an experimental research platform for governed recursive self-improvement, by FIRME AI Corporation.
 
 ### Reproducibility and evidence integrity certified (scoped) — sixth audit in a row (Scan 10, Dec 24, 2026)
 Scan 12 (Dec 25, 2026): C1 reproducibility CERTIFIED; C2 evidence/release integrity, C3 library security, Overall NOT CERTIFIED. [What is and is not certified](https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/main/AUDIT_SCAN_12.md)
