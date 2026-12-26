@@ -1,0 +1,114 @@
+[
+[
+"all good",
+"ACCEPT"
+],
+[
+"alarm open",
+"REQUIRES_REVIEW"
+],
+[
+"missing start_approval",
+"BLOCKED_AUTHORIZATION"
+],
+[
+"start_approval is the text 'True'",
+"BLOCKED_AUTHORIZATION"
+],
+[
+"missing receipt_verified",
+"BLOCKED_AUTHORIZATION"
+],
+[
+"receipt_verified is the text 'True'",
+"BLOCKED_AUTHORIZATION"
+],
+[
+"missing witness_head_checked",
+"BLOCKED_AUTHORIZATION"
+],
+[
+"witness_head_checked is the text 'True'",
+"BLOCKED_AUTHORIZATION"
+],
+[
+"missing adoption_approver_is_other_person",
+"BLOCKED_AUTHORIZATION"
+],
+[
+"adoption_approver_is_other_person is the text 'True'",
+"BLOCKED_AUTHORIZATION"
+],
+[
+"failed protocol_frozen_before_data",
+"INVALID_EXPERIMENT"
+],
+[
+"failed equal_compute",
+"INVALID_EXPERIMENT"
+],
+[
+"failed all_lineages_present",
+"INVALID_EXPERIMENT"
+],
+[
+"failed fresh_exam_tasks_drawn_after_candidate",
+"INVALID_EXPERIMENT"
+],
+[
+"failed independent_recomputation_agrees",
+"INVALID_EXPERIMENT"
+],
+[
+"control left out: original",
+"INVALID_EXPERIMENT"
+],
+[
+"one lineage of original dropped",
+"INVALID_EXPERIMENT"
+],
+[
+"not a number in original",
+"INVALID_EXPERIMENT"
+],
+[
+"no gain over original",
+"REJECT"
+],
+[
+"control left out: blind",
+"INVALID_EXPERIMENT"
+],
+[
+"one lineage of blind dropped",
+"INVALID_EXPERIMENT"
+],
+[
+"not a number in blind",
+"INVALID_EXPERIMENT"
+],
+[
+"no gain over blind",
+"REJECT"
+],
+[
+"seen gets much worse",
+"REJECT"
+],
+[
+"held-out gets much worse",
+"REJECT"
+],
+[
+"harder gets much worse",
+"REJECT"
+],
+[
+"noisy",
+"INCONCLUSIVE"
+],
+[
+"unauthorised and better",
+"BLOCKED_AUTHORIZATION"
+]
+]
