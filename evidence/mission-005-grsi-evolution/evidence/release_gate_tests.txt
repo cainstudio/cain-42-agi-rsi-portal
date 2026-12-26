@@ -1,0 +1,21 @@
+test_accept_when_all_pass (tests.test_release_gate.ReleaseGateTests.test_accept_when_all_pass) ... ok
+test_blocked_on_inconclusive (tests.test_release_gate.ReleaseGateTests.test_blocked_on_inconclusive) ... ok
+test_blocked_on_not_run (tests.test_release_gate.ReleaseGateTests.test_blocked_on_not_run) ... ok
+test_duplicate_gate_rejected (tests.test_release_gate.ReleaseGateTests.test_duplicate_gate_rejected) ... ok
+test_fail_dominates_blocked (tests.test_release_gate.ReleaseGateTests.test_fail_dominates_blocked) ... ok
+test_invalid_status_rejected (tests.test_release_gate.ReleaseGateTests.test_invalid_status_rejected) ... ok
+test_missing_evidence_rejected (tests.test_release_gate.ReleaseGateTests.test_missing_evidence_rejected) ... ok
+test_missing_gate_rejected_as_invalid (tests.test_release_gate.ReleaseGateTests.test_missing_gate_rejected_as_invalid) ... ok
+test_missing_manifest_fields_rejected (tests.test_release_gate.ReleaseGateTests.test_missing_manifest_fields_rejected) ... ok
+test_no_silent_omission_of_g12 (tests.test_release_gate.ReleaseGateTests.test_no_silent_omission_of_g12) ... ok
+test_not_applicable_requires_justification (tests.test_release_gate.ReleaseGateTests.test_not_applicable_requires_justification) ... ok
+test_not_applicable_with_justification_can_pass (tests.test_release_gate.ReleaseGateTests.test_not_applicable_with_justification_can_pass) ... ok
+test_reject_on_any_fail (tests.test_release_gate.ReleaseGateTests.test_reject_on_any_fail) ... ok
+test_unknown_gate_rejected (tests.test_release_gate.ReleaseGateTests.test_unknown_gate_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK
+---
+EXIT:0

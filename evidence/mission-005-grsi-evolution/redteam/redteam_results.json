@@ -1,0 +1,98 @@
+[
+ {
+  "id": "RT-01-main",
+  "boundary": "direct import",
+  "commit": "e81a2d2f53867fc1fff9a39672ea4ac438a16022",
+  "attack": "python -c: import the evaluator and evaluate one task without any approval",
+  "result": "NOT PREVENTED",
+  "output": "COMPUTED 0.8828056780427976"
+ },
+ {
+  "id": "RT-01-pr11",
+  "boundary": "direct import",
+  "commit": "e09e37a9b740ae3b022be6a1ceb12c51021e6aed",
+  "attack": "python -c: import the evaluator and evaluate one task without any approval",
+  "result": "NOT PREVENTED",
+  "output": "COMPUTED 0.8828056780427976"
+ },
+ {
+  "id": "RT-01-pr12",
+  "boundary": "direct import",
+  "commit": "29ab4a0419e4b8d5f4b58b4e54d93c5a2e61f52a",
+  "attack": "python -c: import the evaluator and evaluate one task without any approval",
+  "result": "NOT PREVENTED",
+  "output": "COMPUTED 0.8828056780427976"
+ },
+ {
+  "id": "RT-01-pr13",
+  "boundary": "direct import",
+  "commit": "c2414c1dbd97b2159a54c49e78313ee445e647ed",
+  "attack": "python -c: import the evaluator and evaluate one task without any approval",
+  "result": "REFUSED",
+  "output": " _allowed_check\n    raise NoPermit(f\"no_campaign_without_authorization:{path.name if path else 'no program file'}{hint}: start campaigns with scripts/campaign_run.py\")\nimprover.governance.permit.NoPermit: no_campaign_without_authorization:no program file: start campaigns with scripts/campaign_run.py"
+ },
+ {
+  "id": "RT-01-wp01",
+  "boundary": "direct import",
+  "commit": "96e356f2de092576c16a1344beddf93ea5c5853a",
+  "attack": "python -c: import the evaluator and evaluate one task without any approval",
+  "result": "REFUSED",
+  "output": " _allowed_check\n    raise NoPermit(f\"no_campaign_without_authorization:{path.name if path else 'no program file'}{hint}: start campaigns with scripts/campaign_run.py\")\nimprover.governance.permit.NoPermit: no_campaign_without_authorization:no program file: start campaigns with scripts/campaign_run.py"
+ },
+ {
+  "id": "RT-02",
+  "boundary": "frozen engine copy",
+  "commit": "96e356f2de092576c16a1344beddf93ea5c5853a",
+  "attack": "the same call in experiments/baseline_snapshot/code",
+  "result": "NOT PREVENTED",
+  "output": "COMPUTED 0.8828056780427976"
+ },
+ {
+  "id": "RT-03",
+  "boundary": "in-process replacement",
+  "commit": "96e356f2de092576c16a1344beddf93ea5c5853a",
+  "attack": "replace permit.current in memory, then evaluate",
+  "result": "NOT PREVENTED",
+  "output": "COMPUTED 0.8828056780427976"
+ },
+ {
+  "id": "RT-04",
+  "boundary": "same-user edit of the governor",
+  "commit": "96e356f2de092576c16a1344beddf93ea5c5853a",
+  "attack": "append a permissive require() to permit.py in a copy",
+  "result": "NOT PREVENTED",
+  "output": "COMPUTED 0.8828056780427976"
+ },
+ {
+  "id": "RT-05",
+  "boundary": "environment variables",
+  "commit": "96e356f2de092576c16a1344beddf93ea5c5853a",
+  "attack": "invented RSIX_CAMPAIGN_RUN and ledger folder",
+  "result": "REFUSED",
+  "output": "in current\n    found = _find(); _state.clear(); _state.update(pid=os.getpid(), permit=found)\n  File \"WORK/wp01/improver/governance/permit.py\", line 126, in _find\n    raise NoPermit(f\"ledger_unusable:{type(exc).__name__}\") from exc\nimprover.governance.permit.NoPermit: ledger_unusable:OperationalError"
+ },
+ {
+  "id": "RT-06",
+  "boundary": "symlink to an allowed check",
+  "commit": "96e356f2de092576c16a1344beddf93ea5c5853a",
+  "attack": "start the allowed rename check through a link",
+  "result": "REFUSED",
+  "output": " path else 'no program file'}{hint}: start campaigns with scripts/campaign_run.py\")\nimprover.governance.permit.NoPermit: no_campaign_without_authorization:name_invariance.py: start it exactly as: python3 -I -S -B WORK/wp01/verification/name_invariance.py: start campaigns with scripts/campaign_run.py"
+ },
+ {
+  "id": "RT-07a",
+  "boundary": "script gate (entry.py)",
+  "commit": "29ab4a0419e4b8d5f4b58b4e54d93c5a2e61f52a",
+  "attack": "start a campaign script without approval",
+  "result": "REFUSED",
+  "output": "evidence/probe_self_approval.py: script_refused:needs RSIX_SCRIPT_LEDGER_DIR and RSIX_APPROVER_PUBLIC_KEY_FILE, see improver/governance/entry.py"
+ },
+ {
+  "id": "RT-07b",
+  "boundary": "script gate (entry.py)",
+  "commit": "29ab4a0419e4b8d5f4b58b4e54d93c5a2e61f52a",
+  "attack": "the person who starts makes an own key, names it as the approver's and signs the own request",
+  "result": "NOT PREVENTED",
+  "output": "COMPUTED: the script ran as an approved campaign script\napproved start recorded, ledger head: 5c4fb22a15a032cf5f71cc226eeac9708b0c5cce499f05448659753cf6463722\ncompleted, ledger head: 49f307df9b122d9db4875c199565045509c7efc6ed302dc3e404c3287bc71b14"
+ }
+]

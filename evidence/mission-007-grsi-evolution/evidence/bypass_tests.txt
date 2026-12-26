@@ -1,0 +1,13 @@
+test_confirmatory_mode_blocks_solve_task (tests.test_evaluation_boundary.EvaluationBoundaryTests.test_confirmatory_mode_blocks_solve_task) ... ok
+test_exploratory_default_allows_retired_evaluator (tests.test_evaluation_boundary.EvaluationBoundaryTests.test_exploratory_default_allows_retired_evaluator) ... ok
+test_gate_accept_allows_governed_manifest (tests.test_evaluation_boundary.EvaluationBoundaryTests.test_gate_accept_allows_governed_manifest) ... ok
+test_governed_manifest_rejects_retired_evaluator (tests.test_evaluation_boundary.EvaluationBoundaryTests.test_governed_manifest_rejects_retired_evaluator) ... ok
+test_governed_manifest_requires_release_gate_accept (tests.test_evaluation_boundary.EvaluationBoundaryTests.test_governed_manifest_requires_release_gate_accept) ... ok
+test_governed_mode_blocks_direct_imported_call (tests.test_evaluation_boundary.EvaluationBoundaryTests.test_governed_mode_blocks_direct_imported_call) ... ok
+test_unknown_mode_fails_closed (tests.test_evaluation_boundary.EvaluationBoundaryTests.test_unknown_mode_fails_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.665s
+
+OK
+EXIT:0

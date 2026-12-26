@@ -1,0 +1,77 @@
+test_governance_change_requires_separate_operation_scope (test_adversarial_bypass.AdversarialBypassTests.test_governance_change_requires_separate_operation_scope) ... ok
+test_policy_downgrade_wrong_policy_hash_denied (test_adversarial_bypass.AdversarialBypassTests.test_policy_downgrade_wrong_policy_hash_denied) ... ok
+test_replay_concurrent_consume_only_one_succeeds (test_adversarial_bypass.AdversarialBypassTests.test_replay_concurrent_consume_only_one_succeeds) ... ok
+test_revoked_then_replay_denied (test_adversarial_bypass.AdversarialBypassTests.test_revoked_then_replay_denied) ... ok
+test_runner_subprocess_denied_without_receipt (test_adversarial_bypass.AdversarialBypassTests.test_runner_subprocess_denied_without_receipt) ... ok
+test_runner_subprocess_env_manipulation_denied (test_adversarial_bypass.AdversarialBypassTests.test_runner_subprocess_env_manipulation_denied) ... ok
+test_tampered_ledger_entry_breaks_chain (test_adversarial_bypass.AdversarialBypassTests.test_tampered_ledger_entry_breaks_chain) ... ok
+test_trust_root_substitution_denied (test_adversarial_bypass.AdversarialBypassTests.test_trust_root_substitution_denied) ... ok
+test_unknown_operation_denied_by_default_policy (test_adversarial_bypass.AdversarialBypassTests.test_unknown_operation_denied_by_default_policy) ... ok
+test_agent_approver_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_agent_approver_denied) ... ok
+test_emergency_stop_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_emergency_stop_denied) ... ok
+test_expired_receipt_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_expired_receipt_denied) ... ok
+test_forged_signature_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_forged_signature_denied) ... ok
+test_hash_chain_and_merkle_proof (test_governance_lifecycle.GovernanceLifecycleTests.test_hash_chain_and_merkle_proof) ... ok
+test_modified_payload_hash_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_modified_payload_hash_denied) ... ok
+test_no_receipt_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_no_receipt_denied) ... ok
+test_payload_substitution_denied_even_if_signature_checked_against_other_hash (test_governance_lifecycle.GovernanceLifecycleTests.test_payload_substitution_denied_even_if_signature_checked_against_other_hash) ... ok
+test_policy_hash_mismatch_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_policy_hash_mismatch_denied) ... ok
+test_receipt_not_in_ledger_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_receipt_not_in_ledger_denied) ... ok
+test_revoked_receipt_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_revoked_receipt_denied) ... ok
+test_self_approval_denied_at_build (test_governance_lifecycle.GovernanceLifecycleTests.test_self_approval_denied_at_build) ... ok
+test_unrequested_permission_escalation_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_unrequested_permission_escalation_denied) ... ok
+test_valid_receipt_authorizes_and_consumes_once (test_governance_lifecycle.GovernanceLifecycleTests.test_valid_receipt_authorizes_and_consumes_once) ... ok
+test_wrong_operation_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_wrong_operation_denied) ... ok
+test_wrong_target_denied (test_governance_lifecycle.GovernanceLifecycleTests.test_wrong_target_denied) ... ok
+test_anchor_outage (test_remediation.LedgerTruncation.test_anchor_outage) ... ok
+test_append_without_anchor (test_remediation.LedgerTruncation.test_append_without_anchor) ... ok
+test_authority_only_moves_forward (test_remediation.LedgerTruncation.test_authority_only_moves_forward) ... ok
+test_authority_state_survives_restart_and_rejects_damage (test_remediation.LedgerTruncation.test_authority_state_survives_restart_and_rejects_damage) ... /root/cain-42-rsi-x-4f4/tests/governance/test_remediation.py:53: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp_8xxnlqe/anchor/lock' mode='w' encoding='UTF-8'>
+  return e.reason
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_delete_edit_reorder (test_remediation.LedgerTruncation.test_delete_edit_reorder) ... ok
+test_delete_terminal_entries (test_remediation.LedgerTruncation.test_delete_terminal_entries) ... ok
+test_interrupted_anchoring_is_completed_not_dropped (test_remediation.LedgerTruncation.test_interrupted_anchoring_is_completed_not_dropped) ... ok
+test_replace_the_whole_ledger (test_remediation.LedgerTruncation.test_replace_the_whole_ledger) ... ok
+test_reserved_events (test_remediation.LedgerTruncation.test_reserved_events) ... ok
+test_rewrite_with_valid_chain (test_remediation.LedgerTruncation.test_rewrite_with_valid_chain) ... ok
+test_roll_back_everything_to_an_earlier_valid_state (test_remediation.LedgerTruncation.test_roll_back_everything_to_an_earlier_valid_state) ... ok
+test_stale_or_foreign_checkpoint (test_remediation.LedgerTruncation.test_stale_or_foreign_checkpoint) ... ok
+test_standalone_verifier (test_remediation.LedgerTruncation.test_standalone_verifier) ... ok
+test_two_copies_of_one_ledger (test_remediation.LedgerTruncation.test_two_copies_of_one_ledger) ... ok
+test_without_anchor_completeness_is_not_claimed (test_remediation.LedgerTruncation.test_without_anchor_completeness_is_not_claimed) ... ok
+test_old_receipt_and_ledger (test_remediation.Migration.test_old_receipt_and_ledger) ... ok
+test_vulnerabilities_still_reproduce_on_preserved_code (test_remediation.Migration.test_vulnerabilities_still_reproduce_on_preserved_code) ... ok
+test_every_field_is_covered (test_remediation.ReceiptAuthenticity.test_every_field_is_covered) ... ok
+test_everything_a_verifier_holds_cannot_sign (test_remediation.ReceiptAuthenticity.test_everything_a_verifier_holds_cannot_sign) ... ok
+test_expired_key (test_remediation.ReceiptAuthenticity.test_expired_key) ... ok
+test_key_used_outside_its_authority (test_remediation.ReceiptAuthenticity.test_key_used_outside_its_authority) ... ok
+test_malformed_signatures (test_remediation.ReceiptAuthenticity.test_malformed_signatures) ... ok
+test_old_hmac_receipts_and_downgrade (test_remediation.ReceiptAuthenticity.test_old_hmac_receipts_and_downgrade) ... ok
+test_rotation_retirement_and_revocation (test_remediation.ReceiptAuthenticity.test_rotation_retirement_and_revocation) ... ok
+test_trust_store_file (test_remediation.ReceiptAuthenticity.test_trust_store_file) ... ok
+test_unknown_and_substituted_keys (test_remediation.ReceiptAuthenticity.test_unknown_and_substituted_keys) ... ok
+test_bound_to_one_execution (test_remediation.ReceiptReplay.test_bound_to_one_execution) ... ok
+test_concurrent_threads (test_remediation.ReceiptReplay.test_concurrent_threads) ... ok
+test_consumption_opens_the_execution_record (test_remediation.ReceiptReplay.test_consumption_opens_the_execution_record) ... ok
+test_consumption_waits_for_the_lock (test_remediation.ReceiptReplay.test_consumption_waits_for_the_lock) ... ok
+test_corrupt_database (test_remediation.ReceiptReplay.test_corrupt_database) ... ok
+test_crash_between_log_and_database (test_remediation.ReceiptReplay.test_crash_between_log_and_database) ... ok
+test_database_edited_or_rolled_back_alone (test_remediation.ReceiptReplay.test_database_edited_or_rolled_back_alone) ... ok
+test_fresh_ledger_does_not_accept_old_receipt (test_remediation.ReceiptReplay.test_fresh_ledger_does_not_accept_old_receipt) ... ok
+test_ledger_alone_refuses_reuse_and_wrong_execution (test_remediation.ReceiptReplay.test_ledger_alone_refuses_reuse_and_wrong_execution) ... ok
+test_missing_or_corrupt_revocation_list (test_remediation.ReceiptReplay.test_missing_or_corrupt_revocation_list) ... ok
+test_missing_state_is_not_recreated (test_remediation.ReceiptReplay.test_missing_state_is_not_recreated) ... ok
+test_no_mode_without_ledger_anchor_or_trust (test_remediation.ReceiptReplay.test_no_mode_without_ledger_anchor_or_trust) ... ok
+test_recovery_outcomes (test_remediation.ReceiptReplay.test_recovery_outcomes) ... ok
+test_sequential_and_after_restart (test_remediation.ReceiptReplay.test_sequential_and_after_restart) ... ok
+test_validation_alone_authorizes_nothing (test_remediation.ReceiptReplay.test_validation_alone_authorizes_nothing) ... ok
+test_cross_process_replay_and_anchor_loss (test_remediation.SeparateProcesses.test_cross_process_replay_and_anchor_loss) ... ok
+test_ledger_writer_under_another_uid_cannot_hide_a_rollback (test_remediation.SeparateProcesses.test_ledger_writer_under_another_uid_cannot_hide_a_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 68 tests in 13.288s
+
+OK
+EXIT:0

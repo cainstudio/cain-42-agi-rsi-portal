@@ -1,0 +1,459 @@
+{
+ "data": "explore-arms (16 lineages, 6 generations, 6 arms), exploratory",
+ "1_recursive_minus_control": {
+  "fixed": {
+   "n": 16,
+   "mean": 0.00181,
+   "low": -0.00076,
+   "high": 0.00437,
+   "sd": 0.00481,
+   "p_two_sided": 0.15357,
+   "p_holm": 0.30714
+  },
+  "no inheritance": {
+   "n": 16,
+   "mean": 0.00495,
+   "low": 0.0013,
+   "high": 0.0086,
+   "sd": 0.00685,
+   "p_two_sided": 0.01118,
+   "p_holm": 0.04472
+  },
+  "frozen parent": {
+   "n": 16,
+   "mean": 0.00452,
+   "low": 0.00045,
+   "high": 0.00858,
+   "sd": 0.00763,
+   "p_two_sided": 0.03169,
+   "p_holm": 0.09507
+  },
+  "scrambled": {
+   "n": 16,
+   "mean": 0.00208,
+   "low": -0.00157,
+   "high": 0.00574,
+   "sd": 0.00686,
+   "p_two_sided": 0.24361,
+   "p_holm": 0.30714
+  },
+  "random": {
+   "n": 16,
+   "mean": 0.00558,
+   "low": 0.00249,
+   "high": 0.00866,
+   "sd": 0.00579,
+   "p_two_sided": 0.00156,
+   "p_holm": 0.00936
+  },
+  "recursion stopped after generation 1 (derived, not compute-matched)": {
+   "n": 16,
+   "mean": 0.0109,
+   "low": 0.00677,
+   "high": 0.01504,
+   "sd": 0.00776,
+   "p_two_sided": 5e-05,
+   "p_holm": 0.00035
+  },
+  "original": {
+   "n": 16,
+   "mean": 0.01822,
+   "low": 0.01574,
+   "high": 0.02071,
+   "sd": 0.00466,
+   "p_two_sided": 0.0,
+   "p_holm": 0
+  },
+  "original x2 compute per solve": {
+   "n": 16,
+   "mean": -0.00291,
+   "low": -0.00471,
+   "high": -0.00111,
+   "sd": 0.00338,
+   "p_two_sided": 0.00366,
+   "p_holm": 0.0183
+  },
+  "original x4 compute per solve": {
+   "n": 16,
+   "mean": -0.01512,
+   "low": -0.01721,
+   "high": -0.01304,
+   "sd": 0.00391,
+   "p_two_sided": 0.0,
+   "p_holm": 0
+  }
+ },
+ "2_worth_in_compute": {
+  "equals_original_with_compute_times": 1.818,
+  "ci95": [
+   1.72,
+   1.915
+  ],
+  "searches_spent_per_lineage_mean": 13622,
+  "solves_needed_to_repay_learning": 16651,
+  "ci95_solves": [
+   14919,
+   18896
+  ],
+  "note": "one search = 324 task runs; interpolation on a log2 compute scale is an assumption"
+ },
+ "3_by_generation": {
+  "1": {
+   "generations": 16,
+   "adopted": 10,
+   "no_candidate": 0,
+   "exams": 16,
+   "exam_gain_mean": 0.0081,
+   "exam_noise_se": 0.00294,
+   "true_spread_sd": 0.00663,
+   "mean_z_required": 1.96,
+   "chance_to_pass_if_true_gain_0.005": 0.431,
+   "refused_mean_exam_gain": 9e-05,
+   "refused_estimated_true_gain": 0.00125
+  },
+  "2": {
+   "generations": 35,
+   "adopted": 14,
+   "no_candidate": 0,
+   "exams": 35,
+   "exam_gain_mean": 0.00453,
+   "exam_noise_se": 0.00253,
+   "true_spread_sd": 0.00413,
+   "mean_z_required": 2.03,
+   "chance_to_pass_if_true_gain_0.005": 0.507,
+   "refused_mean_exam_gain": 0.00128,
+   "refused_estimated_true_gain": 0.00209
+  },
+  "3": {
+   "generations": 46,
+   "adopted": 19,
+   "no_candidate": 4,
+   "exams": 42,
+   "exam_gain_mean": 0.00433,
+   "exam_noise_se": 0.0023,
+   "true_spread_sd": 0.00429,
+   "mean_z_required": 2.16,
+   "chance_to_pass_if_true_gain_0.005": 0.55,
+   "refused_mean_exam_gain": 0.00081,
+   "refused_estimated_true_gain": 0.00145
+  },
+  "4": {
+   "generations": 48,
+   "adopted": 7,
+   "no_candidate": 2,
+   "exams": 46,
+   "exam_gain_mean": 0.00191,
+   "exam_noise_se": 0.00233,
+   "true_spread_sd": 0.0037,
+   "mean_z_required": 2.27,
+   "chance_to_pass_if_true_gain_0.005": 0.501,
+   "refused_mean_exam_gain": 0.00048,
+   "refused_estimated_true_gain": 0.00083
+  },
+  "5": {
+   "generations": 48,
+   "adopted": 6,
+   "no_candidate": 3,
+   "exams": 45,
+   "exam_gain_mean": 0.00096,
+   "exam_noise_se": 0.00225,
+   "true_spread_sd": 0.00274,
+   "mean_z_required": 2.47,
+   "chance_to_pass_if_true_gain_0.005": 0.428,
+   "refused_mean_exam_gain": -1e-05,
+   "refused_estimated_true_gain": 0.00035
+  },
+  "6": {
+   "generations": 48,
+   "adopted": 4,
+   "no_candidate": 2,
+   "exams": 46,
+   "exam_gain_mean": 0.0018,
+   "exam_noise_se": 0.00216,
+   "true_spread_sd": 0.00273,
+   "mean_z_required": 2.61,
+   "chance_to_pass_if_true_gain_0.005": 0.452,
+   "refused_mean_exam_gain": 0.00101,
+   "refused_estimated_true_gain": 0.0012
+  }
+ },
+ "3_by_adoptions_so_far": {
+  "0": {
+   "generations": 23,
+   "adopted": 16,
+   "no_candidate": 0,
+   "exams": 23,
+   "exam_gain_mean": 0.00873,
+   "exam_noise_se": 0.00297,
+   "true_spread_sd": 0.00561,
+   "mean_z_required": 2.1,
+   "chance_to_pass_if_true_gain_0.005": 0.373,
+   "refused_mean_exam_gain": 0.00086,
+   "refused_estimated_true_gain": 0.00234
+  },
+  "1": {
+   "generations": 119,
+   "adopted": 35,
+   "no_candidate": 6,
+   "exams": 113,
+   "exam_gain_mean": 0.0034,
+   "exam_noise_se": 0.00238,
+   "true_spread_sd": 0.00407,
+   "mean_z_required": 2.36,
+   "chance_to_pass_if_true_gain_0.005": 0.451,
+   "refused_mean_exam_gain": 0.00087,
+   "refused_estimated_true_gain": 0.00142
+  },
+  "2": {
+   "generations": 88,
+   "adopted": 9,
+   "no_candidate": 5,
+   "exams": 83,
+   "exam_gain_mean": 0.00116,
+   "exam_noise_se": 0.00216,
+   "true_spread_sd": 0.00221,
+   "mean_z_required": 2.3,
+   "chance_to_pass_if_true_gain_0.005": 0.538,
+   "refused_mean_exam_gain": 0.00041,
+   "refused_estimated_true_gain": 0.00073
+  },
+  "3": {
+   "generations": 11,
+   "adopted": 0,
+   "no_candidate": 0,
+   "exams": 11,
+   "exam_gain_mean": 0.00026,
+   "exam_noise_se": 0.00209,
+   "true_spread_sd": 0.00227,
+   "mean_z_required": 2.16,
+   "chance_to_pass_if_true_gain_0.005": 0.595,
+   "refused_mean_exam_gain": 0.00026,
+   "refused_estimated_true_gain": 0.00026
+  }
+ },
+ "3_by_arm": {
+  "recursive": {
+   "generations": 96,
+   "adopted": 33,
+   "no_candidate": 1,
+   "exams": 95,
+   "exam_gain_mean": 0.00406,
+   "exam_noise_se": 0.00249,
+   "true_spread_sd": 0.00493,
+   "mean_z_required": 2.26,
+   "chance_to_pass_if_true_gain_0.005": 0.449,
+   "refused_mean_exam_gain": 0.0008,
+   "refused_estimated_true_gain": 0.00137
+  },
+  "fixed": {
+   "generations": 96,
+   "adopted": 31,
+   "no_candidate": 3,
+   "exams": 93,
+   "exam_gain_mean": 0.00387,
+   "exam_noise_se": 0.00242,
+   "true_spread_sd": 0.00508,
+   "mean_z_required": 2.26,
+   "chance_to_pass_if_true_gain_0.005": 0.482,
+   "refused_mean_exam_gain": 0.00049,
+   "refused_estimated_true_gain": 0.00101
+  },
+  "no inheritance": {
+   "generations": 96,
+   "adopted": 21,
+   "no_candidate": 0,
+   "exams": 96,
+   "exam_gain_mean": -0.00075,
+   "exam_noise_se": 0.00286,
+   "true_spread_sd": 0.00887,
+   "mean_z_required": 2.39,
+   "chance_to_pass_if_true_gain_0.005": 0.295,
+   "refused_mean_exam_gain": -0.00423,
+   "refused_estimated_true_gain": -0.00386
+  },
+  "frozen parent": {
+   "generations": 96,
+   "adopted": 22,
+   "no_candidate": 0,
+   "exams": 96,
+   "exam_gain_mean": -0.0016,
+   "exam_noise_se": 0.00286,
+   "true_spread_sd": 0.00891,
+   "mean_z_required": 2.35,
+   "chance_to_pass_if_true_gain_0.005": 0.303,
+   "refused_mean_exam_gain": -0.00543,
+   "refused_estimated_true_gain": -0.00506
+  },
+  "scrambled": {
+   "generations": 96,
+   "adopted": 28,
+   "no_candidate": 7,
+   "exams": 89,
+   "exam_gain_mean": 0.00382,
+   "exam_noise_se": 0.00249,
+   "true_spread_sd": 0.00491,
+   "mean_z_required": 2.28,
+   "chance_to_pass_if_true_gain_0.005": 0.461,
+   "refused_mean_exam_gain": 0.00064,
+   "refused_estimated_true_gain": 0.00115
+  },
+  "random": {
+   "generations": 96,
+   "adopted": 23,
+   "no_candidate": 49,
+   "exams": 47,
+   "exam_gain_mean": 0.00701,
+   "exam_noise_se": 0.0029,
+   "true_spread_sd": 0.00514,
+   "mean_z_required": 2.15,
+   "chance_to_pass_if_true_gain_0.005": 0.358,
+   "refused_mean_exam_gain": 0.00292,
+   "refused_estimated_true_gain": 0.00384
+  }
+ },
+ "4_settings": {
+  "share_of_final_settings_at_0_or_1": 0.33,
+  "between_lineage_sd_by_setting": {
+   "op_one": 0.091,
+   "op_few": 0.098,
+   "op_many": 0.184,
+   "op_blend": 0.194,
+   "op_mirror": 0.168,
+   "op_repeat": 0.062,
+   "op_fresh": 0.113,
+   "op_average": 0.198,
+   "op_drop": 0.197,
+   "step": 0.166,
+   "decay": 0.119,
+   "batch": 0.182,
+   "first_look": 0.179,
+   "finalists": 0.188,
+   "second_look": 0.131,
+   "caution": 0.171,
+   "credit": 0.136,
+   "elites": 0.181
+  },
+  "mean_by_setting": {
+   "op_one": 0.958,
+   "op_few": 0.959,
+   "op_many": 0.887,
+   "op_blend": 0.898,
+   "op_mirror": 0.133,
+   "op_repeat": 0.029,
+   "op_fresh": 0.072,
+   "op_average": 0.109,
+   "op_drop": 0.129,
+   "step": 0.584,
+   "decay": 0.827,
+   "batch": 0.591,
+   "first_look": 0.277,
+   "finalists": 0.476,
+   "second_look": 0.432,
+   "caution": 0.188,
+   "credit": 0.785,
+   "elites": 0.128
+  }
+ },
+ "5_recursive_minus_fixed_three_runs": {
+  "runs": [
+   [
+    "explore-recursion",
+    10,
+    0.004,
+    0.0001,
+    0.008
+   ],
+   [
+    "explore-arms",
+    16,
+    0.00181,
+    -0.00076,
+    0.00437
+   ],
+   [
+    "Scan 13 fresh run",
+    16,
+    -0.0023,
+    -0.0057,
+    0.0012
+   ]
+  ],
+  "fixed_effect": [
+   0.0012,
+   -0.00045,
+   0.00286
+  ],
+  "random_effects": [
+   0.00116,
+   -0.00216,
+   0.00447
+  ],
+  "Q": 7.5,
+  "Q_p_df2": 0.023,
+  "largest_gain_not_excluded": 0.00447
+ },
+ "6_second_order": {
+  "minus blind": {
+   "n": 16,
+   "mean": 0.00116,
+   "low": -0.0019,
+   "high": 0.00421,
+   "sd": 0.00572,
+   "p_two_sided": 0.43218
+  },
+  "minus original": {
+   "n": 16,
+   "mean": 0.00473,
+   "low": 0.00211,
+   "high": 0.00734,
+   "sd": 0.00491,
+   "p_two_sided": 0.00158
+  },
+  "minus fixed": {
+   "n": 16,
+   "mean": 0.00273,
+   "low": -0.00044,
+   "high": 0.0059,
+   "sd": 0.00594,
+   "p_two_sided": 0.08624
+  }
+ },
+ "6_lineages_needed_80pct_two_controls": {
+  "minus blind": {
+   "0.0025": 52,
+   "0.005": 15
+  },
+  "minus fixed": {
+   "0.0025": 56,
+   "0.005": 16
+  }
+ },
+ "6_lineages_needed_if_sd_is_at_its_upper_95pct_limit": {
+  "minus blind": {
+   "0.0025": 122,
+   "0.005": 32
+  },
+  "minus fixed": {
+   "0.0025": 131,
+   "0.005": 35
+  }
+ },
+ "7_false_adoptions_when_nothing_is_better": {
+  "1": {
+   "at_least_one": 0.0246,
+   "mean_number": 0.0246
+  },
+  "6": {
+   "at_least_one": 0.0436,
+   "mean_number": 0.0455
+  },
+  "20": {
+   "at_least_one": 0.0459,
+   "mean_number": 0.048
+  },
+  "50": {
+   "at_least_one": 0.0491,
+   "mean_number": 0.0515
+  }
+ }
+}
