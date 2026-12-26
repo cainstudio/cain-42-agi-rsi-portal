@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRSI research at CAIN-42</title>
+<meta name="description" content="Governed recursive self-improvement at CAIN-42: how RSI-X works, what has been shown, what has not, and the evidence.">
+<style>
+:root{--bg:#070b14;--panel:#0e1626;--line:#22304a;--text:#e6ebf4;--soft:#a3b0c6;--link:#6cc7f5;--good:#4fd1a1;--warn:#f3c04b;--bad:#f58a9b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header,footer{max-width:900px;margin:0 auto;padding:0 20px}header{padding-top:36px}h1{font-size:2rem;line-height:1.2;margin:.3em 0}h2{font-size:1.35rem;margin:2.4em 0 .5em}
+p,li{max-width:70ch}a{color:var(--link)}.soft{color:var(--soft)}.state{border:1px solid var(--warn);border-radius:8px;padding:10px 14px;color:var(--warn);font-size:.92rem}
+ol.loop{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;counter-reset:s}ol.loop li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}ol.loop b{display:block}ol.loop b::before{content:counter(s) ". ";color:var(--soft)}ol.loop span{font-size:.9rem;color:var(--soft)}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--soft);font-weight:600}
+.y{color:var(--good)}.m{color:var(--warn)}.n{color:var(--bad)}td.y,td.m,td.n{font-weight:600;white-space:nowrap}footer{padding:40px 20px;color:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<p class="soft"><a href="../">Portal</a></p>
+<h1>Can a system get better at improving itself?</h1>
+<p>CAIN-42 is an AGI research and development platform by FIRME AI CORPORATION. Its research system RSI-X tests <strong>governed recursive self-improvement, GRSI</strong>: improvement in repeated rounds, where no round counts without permission, a fair test and a record.</p>
+<p class="state">AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · SECOND-ORDER AND COMPOUNDING RSI: NOT ESTABLISHED · INDEPENDENT SCIENTIFIC REPLICATIONS: 0</p>
+</header>
+<main>
+<h2>One round</h2>
+<ol class="loop">
+<li><b>Propose</b><span>The improver changes a solver, or its own search method.</span></li>
+<li><b>Approve</b><span>A signature for exactly this action, used once.</span></li>
+<li><b>Test</b><span>180 new tasks, drawn after the candidate is fixed.</span></li>
+<li><b>Decide</b><span>Adopt only a clear gain. Refusals are kept.</span></li>
+<li><b>Pass on</b><span>The next generation starts from what was adopted.</span></li>
+</ol>
+<p>This loop has run from end to end, on a branch that is not merged, with one person holding every key on one machine.</p>
+
+<h2>What has been shown</h2>
+<div class="wide"><table>
+<tr><th>Question</th><th>Answer</th><th>Result</th></tr>
+<tr><td>Do learned improvers find better solvers than the original, with equal compute per task?</td><td class="y">Yes, exploratory</td><td>+0.0182, 95% interval +0.0157 to +0.0207, 16 lineages</td></tr>
+<tr><td>Does passing on improvements help?</td><td class="y">Yes, exploratory</td><td>+0.0050, +0.0013 to +0.0086</td></tr>
+<tr><td>Does an improver that improves itself beat a fixed one?</td><td class="n">Not shown</td><td>+0.0012, −0.0022 to +0.0045, three runs together</td></tr>
+<tr><td>Does it find better improvers than blind search?</td><td class="n">Not shown</td><td>+0.0012, −0.0019 to +0.0042</td></tr>
+<tr><td>Is learning better than simply doubling the compute?</td><td class="n">No</td><td>−0.0029, −0.0047 to −0.0011</td></tr>
+<tr><td>Do gains keep growing?</td><td class="n">No, they shrink</td><td>Mean exam gain 0.0081 in generation 1, 0.0018 in generation 6</td></tr>
+</table></div>
+<p class="soft">All on synthetic tasks, by the project itself.</p>
+
+<h2>How the tests are made fair</h2>
+<ul>
+<li>Every rival gets the same number of task runs. Compute spent on learning is reported beside the gain.</li>
+<li>Results are averaged within each lineage first, then compared between lineages.</li>
+<li>Rivals include blind search, a fixed improver, no inheritance, scrambled knowledge, and two or four times the compute.</li>
+<li>Runs that fail or disagree stay in the record.</li>
+</ul>
+
+<h2>Security limits</h2>
+<div class="wide"><table>
+<tr><th>Attack</th><th>State</th></tr>
+<tr><td>Start without approval, reuse an approval, change commit or target</td><td class="y">Refused on the gate's branch</td></tr>
+<tr><td>Forged witness logs; approving your own script</td><td class="m">Repaired, not merged</td></tr>
+<tr><td>Two old engine copies; code inside the process; the user of the machine</td><td class="n">Not stopped</td></tr>
+<tr><td>Engine on the main branch</td><td class="n">No gate yet</td></tr>
+</table></div>
+<p>Outside enforcement by MCPGate and outside evidence storage in ClawX are planned. They are not connected to RSI-X.</p>
+
+<h2>How mature is it?</h2>
+<p>We track 42 stages. <strong>11 are verified by us, 17 partly done, 4 blocked and 10 not started. None is independently verified.</strong> <a href="https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/mission-006/grsi-evidence-package/evidence/mission-006-grsi-evolution/manifests/CAIN42_42_STAGE_GRSI_ROADMAP.md">See every stage</a></p>
+
+<h2>Evidence</h2>
+<ul>
+<li><a href="https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/tree/mission-006/grsi-evidence-package/evidence/mission-006-grsi-evolution">Full evidence package</a>, with raw output and commands</li>
+<li><a href="https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW/blob/mission-006/grsi-evidence-package/evidence/mission-006-grsi-evolution/limitations/NEGATIVE_RESULTS_AND_FAILURES.md">Negative results and failures</a></li>
+<li><a href="https://github.com/cainstudio/cain-42-rsi-x">RSI-X source code</a>, <a href="https://github.com/cainstudio/cain-42-rsi-x/pull/12">engine</a>, <a href="https://github.com/cainstudio/cain-42-rsi-x/pull/13">start gate</a></li>
+<li><a href="https://github.com/cainstudio/CAIN-42-INVESTOR-AND-TECHNOLOGY-OVERVIEW">Overview for investors</a></li>
+</ul>
+</main>
+<footer>26 December 2026. No certificate covers this work.</footer>
+</body>
+</html>
