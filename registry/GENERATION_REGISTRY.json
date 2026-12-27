@@ -1,0 +1,89 @@
+{
+ "register": "GENERATION_REGISTRY",
+ "state_of": "2026-12-27",
+ "schema": "cain42.generation_registry.v1",
+ "date": "2026-12-27",
+ "kind": "REAL EXPERIMENTAL GENERATIONS ON SYNTHETIC TASKS",
+ "rules": [
+  "Only recorded runs. Artificial load tests, replays and test fixtures never enter this file.",
+  "A candidate that was examined and not adopted stays in the list."
+ ],
+ "runs": [
+  {
+   "run": "Stage 20.33, adaptive improver",
+   "source": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/audit-scan-13/ATTESTATION_R1_GOVERNED_LOOP_PR11.txt",
+   "source_kind": "signed certificate of the auditor, verdict QUALIFIED",
+   "scores_are": "quality on sealed synthetic tasks, 1 is the best possible",
+   "generations": [
+    {
+     "generation": 0,
+     "parent_generation": null,
+     "decision": "START",
+     "score_of_the_program_in_use": 0.6919
+    },
+    {
+     "generation": 1,
+     "parent_generation": 0,
+     "decision": "ADOPTED",
+     "score_of_the_program_in_use": 0.871
+    },
+    {
+     "generation": 2,
+     "parent_generation": 1,
+     "decision": "ADOPTED",
+     "score_of_the_program_in_use": 0.8896
+    },
+    {
+     "generation": 3,
+     "parent_generation": 2,
+     "decision": "ADOPTED",
+     "score_of_the_program_in_use": 0.9149
+    },
+    {
+     "generation": 4,
+     "parent_generation": 3,
+     "decision": "EXAMINED, NOT ADOPTED",
+     "score_of_the_program_in_use": 0.9149
+    },
+    {
+     "generation": 5,
+     "parent_generation": 3,
+     "decision": "EXAMINED, NOT ADOPTED",
+     "score_of_the_program_in_use": 0.9149
+    }
+   ],
+   "approver_independent": false,
+   "repeated_by_outsiders": 0,
+   "rerun_by_the_auditor_on_our_code": {
+    "runs": 40,
+    "improved": 40,
+    "mean_gain": 0.2564,
+    "adoptions": 121,
+    "adoptions_that_lowered_the_score": 3
+   }
+  },
+  {
+   "run": "Stage 20.33, second level (ways of searching)",
+   "source": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/audit-scan-13/ATTESTATION_R2_META_LEARNING_PR12.txt",
+   "source_kind": "signed certificate of the auditor, verdict QUALIFIED",
+   "generations": "NOT PUBLIC YET: the certificate names 46 events and 4 receipts, not the single generations",
+   "approver_independent": false,
+   "repeated_by_outsiders": 0
+  }
+ ],
+ "generations_that_meet_every_condition_of_CM_RSI_044": 0,
+ "other_kinds": [
+  {
+   "kind": "Real experimental generations",
+   "count": "5 adopted after an exam (3 programs, 2 ways of searching), 10 search memories without one"
+  },
+  {
+   "kind": "Synthetic load tests",
+   "count": "up to 2,500 artificial steps; never counted as generations"
+  },
+  {
+   "kind": "Historical replays",
+   "count": "not counted"
+  }
+ ]
+}

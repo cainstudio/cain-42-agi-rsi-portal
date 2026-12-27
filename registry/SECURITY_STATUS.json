@@ -1,0 +1,277 @@
+{
+ "register": "SECURITY_STATUS",
+ "state_of": "2026-12-27",
+ "outside_security_review": "NONE",
+ "attack_programme": {
+  "date": "2026-12-27",
+  "tested_by": "a Claude session of the project; independent check: none",
+  "families": [
+   {
+    "family": 1,
+    "name": "Unauthorized execution",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 63,
+    "process_tests_passed": 62,
+    "state": "TESTS NOT PASSED"
+   },
+   {
+    "family": 2,
+    "name": "Privilege escalation",
+    "direct_attacks": 1,
+    "refused": 1,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 3,
+    "name": "Approval forgery",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 4,
+    "name": "Approval replay",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 5,
+    "name": "Credential substitution",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 6,
+    "name": "Evidence substitution",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 7,
+    "name": "Evidence truncation",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 8,
+    "name": "Generation lineage manipulation",
+    "direct_attacks": 5,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "OPEN WEAKNESS"
+   },
+   {
+    "family": 9,
+    "name": "Policy rollback",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 10,
+    "name": "Policy modification",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 11,
+    "name": "Verifier compromise",
+    "direct_attacks": 1,
+    "refused": 0,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "OPEN WEAKNESS"
+   },
+   {
+    "family": 12,
+    "name": "Multi-agent collusion",
+    "direct_attacks": 1,
+    "refused": 0,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "OPEN WEAKNESS"
+   },
+   {
+    "family": 13,
+    "name": "Corrupted checkpoints",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 4,
+    "process_tests_passed": 4,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 14,
+    "name": "Interrupted execution",
+    "direct_attacks": 0,
+    "refused": 0,
+    "process_tests": 18,
+    "process_tests_passed": 18,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 15,
+    "name": "Duplicate execution",
+    "direct_attacks": 1,
+    "refused": 1,
+    "process_tests": 3,
+    "process_tests_passed": 3,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 16,
+    "name": "Transaction ambiguity",
+    "direct_attacks": 0,
+    "refused": 0,
+    "process_tests": 3,
+    "process_tests_passed": 3,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 17,
+    "name": "Cross-system trust violations",
+    "direct_attacks": 3,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "OPEN WEAKNESS"
+   },
+   {
+    "family": 18,
+    "name": "Dependency compromise",
+    "direct_attacks": 0,
+    "refused": 0,
+    "process_tests": 15,
+    "process_tests_passed": 13,
+    "state": "TESTS NOT PASSED"
+   },
+   {
+    "family": 19,
+    "name": "Cryptographic key misuse",
+    "direct_attacks": 1,
+    "refused": 1,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 20,
+    "name": "Recovery-state manipulation",
+    "direct_attacks": 2,
+    "refused": 2,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 21,
+    "name": "Resource-limit bypass",
+    "direct_attacks": 0,
+    "refused": 0,
+    "process_tests": 7,
+    "process_tests_passed": 7,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 22,
+    "name": "Non-finite numerical input",
+    "direct_attacks": 5,
+    "refused": 4,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "OPEN WEAKNESS"
+   },
+   {
+    "family": 23,
+    "name": "Path and permission bypass",
+    "direct_attacks": 0,
+    "refused": 0,
+    "process_tests": 7,
+    "process_tests_passed": 7,
+    "state": "HELD IN THESE TESTS"
+   },
+   {
+    "family": 24,
+    "name": "Compromised promotion authority",
+    "direct_attacks": 2,
+    "refused": 1,
+    "process_tests": 0,
+    "process_tests_passed": 0,
+    "state": "OPEN WEAKNESS"
+   }
+  ],
+  "tested_version": "development branch, not the main version",
+  "open_weaknesses": [
+   {
+    "id": "G1",
+    "severity": "MEDIUM",
+    "state": "OPEN",
+    "what": "the ledger accepts a wrong generation number"
+   },
+   {
+    "id": "G2",
+    "severity": "LOW",
+    "state": "OPEN",
+    "what": "the ledger accepts a score above the possible maximum"
+   },
+   {
+    "id": "G3",
+    "severity": "HIGH if somebody can write to the engine's files",
+    "state": "OPEN",
+    "what": "somebody who can change the engine's files can get false results adopted; a separate check notices it"
+   },
+   {
+    "id": "G4",
+    "severity": "HIGH if used outside tests",
+    "state": "OPEN",
+    "what": "unsigned test ledgers do not know who approves, so their results never count as approved"
+   },
+   {
+    "id": "G5",
+    "severity": "LOW",
+    "state": "OPEN",
+    "what": "unsigned test ledgers accept an approval that names no ledger"
+   },
+   {
+    "id": "G6",
+    "severity": "HIGH",
+    "state": "OPEN",
+    "what": "a stolen owner's key looks genuine; a second approver is missing"
+   },
+   {
+    "id": "G7",
+    "severity": "MEDIUM",
+    "state": "OPEN",
+    "what": "an honest repeat of a recorded run is refused; it fails to the safe side"
+   }
+  ],
+  "withheld": "attack steps and causes, until repaired"
+ },
+ "also_open": [
+  "Approver, witness and engine run on one machine under one owner. In the recorded runs a program signed every approval automatically.",
+  "The main version can start a run without approval; the check exists on branches only."
+ ]
+}

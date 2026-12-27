@@ -1,0 +1,30 @@
+{
+ "register": "BENCHMARK_STATUS",
+ "state_of": "2026-12-27",
+ "benchmark": "F-GRGB",
+ "state": "PROPOSED",
+ "results": [],
+ "own_tests": [
+  {
+   "test": "Learned search against the original, equal computing",
+   "result": "**Better:** +0.0186 on known kinds of tasks (+0.0139 to +0.0233), +0.0146 on new kinds (+0.0104 to +0.0187)."
+  },
+  {
+   "test": "Learned search against the original with twice the computing",
+   "result": "**Worse:** -0.0084 on known kinds, -0.0051 on new kinds. More computing still helps more than learning."
+  },
+  {
+   "test": "Recursive against a fixed improver, 16 lineages",
+   "result": "**Not shown:** +0.0018 (-0.0008 to +0.0044)."
+  },
+  {
+   "test": "First engine on a third kind of tasks",
+   "result": "**Probably worse:** -0.0141 (-0.0257 to -0.0025). Corrected for the number of comparisons, the range reaches +0.0002."
+  },
+  {
+   "test": "Five generations, one search",
+   "result": "**Mixed:** 0.497 at the start, 0.660 in generation 4, 0.616 in generation 5."
+  }
+ ],
+ "limits": "All tasks are synthetic and made by CAIN. The campaigns were exploratory, and the ranges are not corrected for the number of comparisons."
+}

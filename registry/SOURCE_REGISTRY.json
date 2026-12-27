@@ -1,0 +1,139 @@
+{
+ "register": "SOURCE_REGISTRY",
+ "state_of": "2026-12-27",
+ "groups": [
+  {
+   "group": "Flagship research",
+   "parts": [
+    "RSI-X"
+   ]
+  },
+  {
+   "group": "Governance",
+   "parts": [
+    "Governance core",
+    "F-GRGS",
+    "MCPGate",
+    "Quorum Audit",
+    "Governed Memory",
+    "AETHER-33"
+   ]
+  },
+  {
+   "group": "Assurance and attacks",
+   "parts": [
+    "F-GRGB",
+    "Governance attack suite",
+    "FALSEWORK",
+    "PROOFLOOP"
+   ]
+  },
+  {
+   "group": "Research intelligence",
+   "parts": [
+    "Research intelligence"
+   ]
+  },
+  {
+   "group": "Public evidence",
+   "parts": [
+    "ClawX",
+    "Flight Recorder"
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "part": "RSI-X",
+   "state": "EXPERIMENTAL",
+   "what": "The closed research loop. Results are public, the engine is private.",
+   "url": "https://github.com/cainstudio/cain-42-public-evidence"
+  },
+  {
+   "part": "Governance core",
+   "state": "IN DEVELOPMENT",
+   "what": "Signed approvals and a ledger. Works inside RSI-X on development branches, not in the main version.",
+   "url": null
+  },
+  {
+   "part": "F-GRGS",
+   "state": "IN DEVELOPMENT",
+   "what": "Draft rules and a checking program for governed loops, with certificates that can be withdrawn. No outside review; our own run reaches no level yet.",
+   "url": null
+  },
+  {
+   "part": "F-GRGB",
+   "state": "PROPOSED",
+   "what": "A benchmark that others can run too.",
+   "url": null
+  },
+  {
+   "part": "Governance attack suite",
+   "state": "IMPLEMENTED",
+   "what": "Tests that try to get around a small default-deny runner. Not the product MCPGate; no outside review.",
+   "url": "https://github.com/cainstudio/cain42-governance-attack-suite"
+  },
+  {
+   "part": "Research intelligence",
+   "state": "IN DEVELOPMENT",
+   "what": "Looks for new papers and repositories. Reports only, starts nothing.",
+   "url": null
+  },
+  {
+   "part": "FALSEWORK",
+   "state": "IMPLEMENTED",
+   "what": "Finds tests that always pass and prove nothing.",
+   "url": "https://github.com/cainstudio/cain42-falsework"
+  },
+  {
+   "part": "PROOFLOOP",
+   "state": "IMPLEMENTED",
+   "what": "Shows that a fix works: test fails before, passes after.",
+   "url": "https://github.com/cainstudio/cain42-proofloop"
+  },
+  {
+   "part": "Flight Recorder",
+   "state": "IMPLEMENTED",
+   "what": "Records and compares runs of AI agents.",
+   "url": "https://github.com/cainstudio/cain42-flight-recorder"
+  },
+  {
+   "part": "Governed Memory",
+   "state": "IMPLEMENTED",
+   "what": "Memory for agents with a checkable history.",
+   "url": "https://github.com/cainstudio/cain42-governed-memory"
+  },
+  {
+   "part": "Quorum Audit",
+   "state": "IMPLEMENTED",
+   "what": "Approval decisions by several parties.",
+   "url": "https://github.com/cainstudio/cain42-quorum-audit"
+  },
+  {
+   "part": "MCPGate",
+   "state": "EXPERIMENTAL",
+   "what": "Execution control for AI agents. Public beta by its own words, prices are listed. Code private; not connected to RSI-X.",
+   "url": "https://mcpgate.online/"
+  },
+  {
+   "part": "ClawX",
+   "state": "EXPERIMENTAL",
+   "what": "Public register of evidence files. Beta by its own words. Not connected to RSI-X.",
+   "url": "https://clawx.click/"
+  },
+  {
+   "part": "AETHER-33",
+   "state": "EXPERIMENTAL",
+   "what": "Memory service for agents. Code private; not connected to RSI-X.",
+   "url": "https://github.com/cainstudio/cain-42-aether33-memory"
+  }
+ ],
+ "part_states": {
+  "IMPLEMENTED": "public code whose tests pass, run by us on 27 December 2026",
+  "COMMERCIALLY AVAILABLE": "offered with a price on its website; no sales documented",
+  "EXPERIMENTAL": "runs in our own tests, not a product",
+  "IN DEVELOPMENT": "unfinished",
+  "UNRELEASED": "exists, code not public",
+  "PROPOSED": "an idea, nothing usable yet"
+ }
+}

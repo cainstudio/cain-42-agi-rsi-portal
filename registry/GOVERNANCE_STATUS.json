@@ -1,0 +1,85 @@
+{
+ "register": "GOVERNANCE_STATUS",
+ "state_of": "2026-12-27",
+ "steps": [
+  {
+   "step": "Find a question",
+   "state": "PARTLY",
+   "remark": "people and AI sessions choose it"
+  },
+  {
+   "step": "Propose a change",
+   "state": "BUILT",
+   "remark": "the engine writes it"
+  },
+  {
+   "step": "Approve it",
+   "state": "PARTLY",
+   "remark": "signed; on the same machine as the engine, and not in the main version"
+  },
+  {
+   "step": "Run it within limits",
+   "state": "BUILT",
+   "remark": "fixed budget"
+  },
+  {
+   "step": "Examine it on new tasks",
+   "state": "PARTLY",
+   "remark": "5 improvements had an exam, 10 stored search memories had none"
+  },
+  {
+   "step": "Check it independently",
+   "state": "PLANNED",
+   "remark": "only inside the project so far"
+  },
+  {
+   "step": "Adopt or refuse",
+   "state": "PARTLY",
+   "remark": "5 examined candidates were not adopted; the ledger holds no decision for them"
+  },
+  {
+   "step": "Record the generation",
+   "state": "BUILT",
+   "remark": "chained ledger with a witness"
+  },
+  {
+   "step": "Start the next round from it",
+   "state": "BUILT",
+   "remark": "longest line of programs that passed an exam: 3"
+  }
+ ],
+ "chain": [
+  {
+   "part": "Agent proposes",
+   "does": "RSI-X engine writes a change",
+   "state": "EXPERIMENTAL"
+  },
+  {
+   "part": "CAIN decides",
+   "does": "ledger asks for a signed approval",
+   "state": "EXPERIMENTAL"
+  },
+  {
+   "part": "MCPGate enforces",
+   "does": "product exists, not connected",
+   "state": "PROPOSED"
+  },
+  {
+   "part": "Worker executes",
+   "does": "fixed budget, separate process",
+   "state": "EXPERIMENTAL"
+  },
+  {
+   "part": "Verifier evaluates",
+   "does": "inside the project only",
+   "state": "EXPERIMENTAL"
+  },
+  {
+   "part": "ClawX keeps the evidence",
+   "does": "product exists, not connected",
+   "state": "PROPOSED"
+  }
+ ],
+ "chain_note": "A dashed frame means: not connected yet. Today the engine uses its own limits and its own ledger instead of MCPGate and ClawX.",
+ "outside_systems_governed": 0
+}

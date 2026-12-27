@@ -1,0 +1,41 @@
+{
+ "register": "EVOLUTION_INDEX",
+ "state_of": "2026-12-27",
+ "milestones": [
+  {
+   "milestone": "Closed loop with signed approvals",
+   "state": "PARTLY",
+   "remark": "two runs recorded; outsiders cannot repeat them yet"
+  },
+  {
+   "milestone": "Approval required in the main version",
+   "state": "PLANNED",
+   "remark": "not in the main version; built on a branch, review not passed"
+  },
+  {
+   "milestone": "Improver that gets better at improving",
+   "state": "PLANNED",
+   "remark": "test frozen, waits for the owner's signature"
+  },
+  {
+   "milestone": "Level checker (F-GRGS)",
+   "state": "PARTLY",
+   "remark": "draft with tests, no outside review"
+  },
+  {
+   "milestone": "Comparable benchmark (F-GRGB)",
+   "state": "PLANNED",
+   "remark": "not started"
+  },
+  {
+   "milestone": "First outside system governed",
+   "state": "PLANNED",
+   "remark": "not started"
+  },
+  {
+   "milestone": "First repetition by outsiders",
+   "state": "PLANNED",
+   "remark": "0 so far"
+  }
+ ]
+}

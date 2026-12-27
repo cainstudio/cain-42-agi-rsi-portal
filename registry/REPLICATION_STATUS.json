@@ -1,0 +1,6 @@
+{
+ "register": "REPLICATION_STATUS",
+ "state_of": "2026-12-27",
+ "independent_external_replications": 0,
+ "note": "An auditor paid by us ran our code on our tasks again. That is a check, not an independent replication."
+}

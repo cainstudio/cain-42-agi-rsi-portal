@@ -1,0 +1,192 @@
+{
+ "register": "CLAIM_REGISTRY",
+ "state_of": "2026-12-27",
+ "levels": [
+  "implemented",
+  "tested",
+  "numerically_verified",
+  "adversarially_tested",
+  "independently_reproduced",
+  "longitudinally_validated"
+ ],
+ "audit_levels": [
+  "0 none",
+  "1 census: what exists",
+  "2 static: read in the code",
+  "3 execution: ran and passed",
+  "4 numerical: numbers calculated again",
+  "5 independent replication"
+ ],
+ "four_claims": [
+  {
+   "claim": "A. Closed loop",
+   "means": "The system carries out a complete governed round.",
+   "state": "SHOWN ON OWN TASKS",
+   "what_we_have": "Several rounds ran and are recorded; approvals were signed automatically, and there was no outside checker in the loop."
+  },
+  {
+   "claim": "B. Improvement",
+   "means": "A change is better by a measure fixed beforehand.",
+   "state": "SHOWN ON OWN TASKS",
+   "what_we_have": "+0.0186 and +0.0146 at equal computing, synthetic tasks, exploratory."
+  },
+  {
+   "claim": "C. Second order",
+   "means": "The way of improving gets better itself.",
+   "state": "NOT SHOWN",
+   "what_we_have": "+0.0018, range -0.0008 to +0.0044. A frozen test is ready."
+  },
+  {
+   "claim": "D. Lasting improvement",
+   "means": "It repeats over many generations and outsiders confirm it.",
+   "state": "NOT SHOWN",
+   "what_we_have": "No growth over generations shown, 0 outside replications."
+  }
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "A governed loop ran for five generations; three changes were adopted, two were not.",
+   "state": "SHOWN ON OWN TASKS",
+   "evidence": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/audit-scan-13/ATTESTATION_R1_GOVERNED_LOOP_PR11.txt",
+   "limit": "approvals signed automatically; auditor paid by us, ran our code",
+   "levels": {
+    "implemented": "YES",
+    "tested": "YES",
+    "numerically_verified": "YES",
+    "adversarially_tested": "PARTLY",
+    "independently_reproduced": "NO",
+    "longitudinally_validated": "NO"
+   },
+   "audit_level": 4
+  },
+  {
+   "id": "C02",
+   "claim": "At equal computing, the learned search beats the original search.",
+   "state": "SHOWN ON OWN TASKS",
+   "evidence": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/audit-scan-13/ATTESTATION_R2_META_LEARNING_PR12.txt",
+   "limit": "5 lineages, exploratory; twice the computing still wins",
+   "levels": {
+    "implemented": "YES",
+    "tested": "YES",
+    "numerically_verified": "YES",
+    "adversarially_tested": "NO",
+    "independently_reproduced": "NO",
+    "longitudinally_validated": "NO"
+   },
+   "audit_level": 4
+  },
+  {
+   "id": "C03",
+   "claim": "The improver gets better at improving.",
+   "state": "NOT SHOWN",
+   "evidence": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/audit-scan-13/ATTESTATION_R2_META_LEARNING_PR12.txt",
+   "limit": "+0.0018, range -0.0008 to +0.0044",
+   "levels": {
+    "implemented": "YES",
+    "tested": "YES",
+    "numerically_verified": "YES",
+    "adversarially_tested": "NO",
+    "independently_reproduced": "NO",
+    "longitudinally_validated": "NO"
+   },
+   "audit_level": 4
+  },
+  {
+   "id": "C04",
+   "claim": "No change is adopted without a signed approval.",
+   "state": "PARTLY",
+   "evidence": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/audit-scan-13/ATTESTATION_R1_GOVERNED_LOOP_PR11.txt",
+   "limit": "true for the recorded runs; the main version does not enforce it",
+   "levels": {
+    "implemented": "YES",
+    "tested": "YES",
+    "numerically_verified": "NO",
+    "adversarially_tested": "PARTLY",
+    "independently_reproduced": "NO",
+    "longitudinally_validated": "NO"
+   },
+   "audit_level": 3
+  },
+  {
+   "id": "C05",
+   "claim": "Outsiders have repeated a run.",
+   "state": "NOT SHOWN",
+   "evidence": "https://github.com/cainstudio/cain-42-public-evidence",
+   "limit": "0; the engine is private",
+   "levels": {
+    "implemented": "NO",
+    "tested": "NO",
+    "numerically_verified": "NO",
+    "adversarially_tested": "NO",
+    "independently_reproduced": "NO",
+    "longitudinally_validated": "NO"
+   },
+   "audit_level": 0
+  },
+  {
+   "id": "C06",
+   "claim": "CAIN-42 governs systems of others.",
+   "state": "NOT SHOWN",
+   "evidence": "https://github.com/cainstudio/cain-42-public-evidence",
+   "limit": "0; only its own engine",
+   "levels": {
+    "implemented": "NO",
+    "tested": "NO",
+    "numerically_verified": "NO",
+    "adversarially_tested": "NO",
+    "independently_reproduced": "NO",
+    "longitudinally_validated": "NO"
+   },
+   "audit_level": 0
+  },
+  {
+   "id": "C07",
+   "claim": "CAIN-42 is the first or only system of its kind.",
+   "state": "CONTRADICTED",
+   "evidence": "https://arxiv.org/abs/2512.23760",
+   "limit": "earlier public work exists for the general idea",
+   "levels": {
+    "implemented": "NO",
+    "tested": "NO",
+    "numerically_verified": "NO",
+    "adversarially_tested": "NO",
+    "independently_reproduced": "NO",
+    "longitudinally_validated": "NO"
+   },
+   "audit_level": 1
+  },
+  {
+   "id": "C08",
+   "claim": "AGI",
+   "state": "NOT SHOWN",
+   "evidence": "https://github.com/cainstudio/cain-42-public-evidence",
+   "limit": "no evidence",
+   "levels": {
+    "implemented": "NO",
+    "tested": "NO",
+    "numerically_verified": "NO",
+    "adversarially_tested": "NO",
+    "independently_reproduced": "NO",
+    "longitudinally_validated": "NO"
+   },
+   "audit_level": 0
+  },
+  {
+   "id": "C09",
+   "claim": "Sustained recursive compounding",
+   "state": "NOT SHOWN",
+   "evidence": "https://github.com/cainstudio/cain-42-public-evidence",
+   "limit": "no test has shown growth over generations",
+   "levels": {
+    "implemented": "NO",
+    "tested": "NO",
+    "numerically_verified": "NO",
+    "adversarially_tested": "NO",
+    "independently_reproduced": "NO",
+    "longitudinally_validated": "NO"
+   },
+   "audit_level": 0
+  }
+ ]
+}
