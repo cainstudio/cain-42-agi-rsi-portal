@@ -69,7 +69,7 @@ Records over a long time, blind tests of our own checkers and rules that others 
 - Similar public systems exist, some of them earlier. We claim neither first nor only.
 
 ## Audit
-Certified by Grokbot, an external AI auditor, on December 24, 2026, for reproducibility and evidence integrity, for the sixth audit in a row. Library security and the overall release are not certified. A later audit on December 25 certified reproducibility only; evidence integrity was not certified, because the main version changed during the audit.
+**CAIN-42's work is real, and its open studies reproduce.** That is the finding of Scan 14 by Grokbot, an external AI auditor working at our request, on December 28, 2026. Overall verdict: **QUALIFIED**. Recursive self-improvement is not shown, and the engine, approval gate and firewall are private, so they could not be audited. Library security and the overall release are not certified. Earlier certificates apply only to the releases audited at the time. RSI: experimental. AGI: not established. **Signed verifications: 3** (Amanda, paid review; Darla Brown, signed engine run; Grokbot, commissioned AI audit). These checks were paid, commissioned or self-declared as unaffiliated, so they are counted separately from independent scientific replications, which remain 0.
 
 ## Check it yourself
 ```bash
