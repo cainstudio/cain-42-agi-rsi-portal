@@ -4,7 +4,7 @@
 
 **CAIN-42 is our flagship: an experimental research platform for AI that improves itself under control. The goal: no change without approval, and results that anyone can check.**
 
-**[Check our numbers](https://github.com/cainstudio/cain-42-public-evidence)** · [Follow one closed loop](#4-closed-rsi-x-research) · [Tools](#6-technology-ecosystem) · [Portal](https://cainstudio.github.io/cain-42-agi-rsi-portal/) · [Website](https://cainstudio.online/) · [Hugging Face](https://huggingface.co/spaces/vicentenoriega/CAIN-42) · [Challenge us](#9-research-participation)
+**[Check our numbers](https://github.com/cainstudio/cain-42-public-evidence)** · [Follow one closed loop](#4-closed-rsi-x-research) · [Tools](#6-technology-ecosystem) · [Portal](https://cainstudio.github.io/cain-42-agi-rsi-portal/) · [Website](https://cainstudio.online/) · [Challenge us](#9-research-participation)
 
 `NO AUTHORIZATION → NO EXECUTION`
 
