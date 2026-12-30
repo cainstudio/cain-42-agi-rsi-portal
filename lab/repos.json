@@ -28,7 +28,7 @@
   },
   {
     "created_at": "2026-12-28T19:51:02Z",
-    "description": "CAIN-42 audit evidence and defect register. Latest external AI audit (commissioned by us): Scan 20, 30 December 2026, QUALIFIED (5 of 7 items PASS). Prepared by CAIN. RSI: experimental.",
+    "description": "CAIN-42 audit evidence and defect register, prepared by CAIN. Latest audit result: see cain-42-public-evidence. RSI: experimental.",
     "homepage": null,
     "html_url": "https://github.com/cainstudio/cain-42-scan15-public-evidence",
     "name": "cain-42-scan15-public-evidence",
@@ -631,7 +631,7 @@
   },
   {
     "created_at": "2026-12-06T11:58:16Z",
-    "description": "CAIN-42 live interactive research portal. Latest external AI audit: Scan 20, 30 December 2026, QUALIFIED. Evidence feed, charts and sandbox. AGI: not established. RSI: experimental.",
+    "description": "CAIN-42 live interactive research portal: evidence feed, charts and sandbox. Latest audit result: see cain-42-public-evidence. AGI: not established. RSI: experimental.",
     "homepage": "https://cainstudio.github.io/cain-42-agi-rsi-portal/",
     "html_url": "https://github.com/cainstudio/cain-42-agi-rsi-portal",
     "name": "cain-42-agi-rsi-portal",
