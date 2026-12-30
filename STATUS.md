@@ -1,5 +1,7 @@
 # CAIN-42: what is established and what is not
 
+**AUDIT: [PASSED, Scan 23, 7 of 7](https://github.com/cainstudio/cain-42-public-evidence#external-ai-audit-scan-23-30-december-2026)** (30 December 2026, public-evidence scope, commissioned).
+
 CAIN-42 is an experimental research platform for governed recursive self-improvement, by FIRME AI Corporation.
 
 | Question | State | Why |
