@@ -1,6 +1,12 @@
 # FIRME AI CORPORATION
 
 > **CAIN-42 has passed its Scan 23 forensic audit: 7 of 7 items PASS.** On December 30, 2026, the external AI auditor Grokbot tested CAIN-42's public evidence across 15 locked repositories. 386 of 386 open-core tests passed, 73 evidence packages were verified with none refused, and nothing changed during the audit. The audit was commissioned by FIRME AI Corporation and covers the public-evidence scope. It is not a security certification or an independent scientific replication. Private engines were not tested. [Full result](https://github.com/cainstudio/cain-42-public-evidence#external-ai-audit-scan-23-30-december-2026)
+>
+> **Credit to the people who checked CAIN-42 before this audit, and signed their results:**
+> - **Darla Brown** ran the frozen KSR-81R engine on their own device and signed the result on December 15, 2026: REPRODUCED, 14 of 14 primary results. [Record](https://zenodo.org/records/25246277). Independence is self-declared; the raw output is not public yet.
+> - **Amanda** (1amanda-ctrl) signed a PASS on December 8, 2026: 165 offline checks passed across 100 public repositories. [Record](https://github.com/cainstudio/cain-42-external-review-ledger). This was a paid review.
+>
+> These are signed checks, not independent scientific replications (Class E), which remain open.
 
 ### BUILDING THE GOVERNANCE INFRASTRUCTURE FOR RECURSIVE SELF-IMPROVEMENT.
 
