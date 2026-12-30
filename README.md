@@ -46,7 +46,7 @@ flowchart LR
 | Authorize | signed approval for exactly one change, on development branches |
 | Implement | the engine writes the program; it runs within a fixed budget |
 | Evaluate | exam on new tasks against the program before it; stored search memories had no exam |
-| Verify | separate checker by the same project; an AI auditor at our request |
+| Verify | separate checker by the same project; an AI auditor commissioned by us |
 | Preserve | every step in a chained record; changed copies are noticed |
 | Advance or reject | only a clear gain replaces the old program |
 
