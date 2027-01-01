@@ -1,5 +1,18 @@
 # FIRME AI CORPORATION
 
+## Current technical status — January 1, 2027
+
+CAIN-42 is an AGI research and development platform by FIRME AI CORPORATION.
+**AGI: NOT ESTABLISHED · RSI: EXPERIMENTAL · Sustained second-order RSI: NOT ESTABLISHED.**
+
+The portal presents prior evidence. It does not itself run or independently verify RSI-X experiments.
+
+Grokbot's owner-commissioned Scan 23 passed 7/7 on December 30, 2026, on the public-evidence scope only. It is not a security or release certification or scientific replication. Private engines were not tested. Class E independent scientific replication remains open; the signed external KSR-81R frozen-engine rerun is Class D.
+
+Directive 004 reached **Level 3 witness-observed completion** for one harmless MCPGate operation using scoped permits, authenticated witness communication, signed receipts and offline verification. The witness and evaluator shared one administrator. Directive 005 added local checkpoint, trust revision, revocation and replay checks. Neither established independent administration, cross-host trust, Level 4, or a customer production deployment. Compromised-executor and out-of-band execution risks remain unresolved.
+
+[Dated evidence, benchmark conditions, limitations and reproduction commands](https://github.com/cainstudio/cain-42-public-evidence/blob/488458870c2714f6744527b417150028716df292/evidence/2027-01-01-research-and-engineering.md).
+
 > **CAIN-42 has passed its Scan 23 forensic audit: 7 of 7 items PASS.** On December 30, 2026, the external AI auditor Grokbot tested CAIN-42's public evidence across 15 locked repositories. 386 of 386 open-core tests passed, 73 evidence packages were verified with none refused, and nothing changed during the audit. The audit was commissioned by FIRME AI Corporation and covers the public-evidence scope. It is not a security certification or an independent scientific replication. Private engines were not tested. [Full result](https://github.com/cainstudio/cain-42-public-evidence#external-ai-audit-scan-23-30-december-2026)
 >
 > **Credit to the people who checked CAIN-42 before this audit, and signed their results:**
