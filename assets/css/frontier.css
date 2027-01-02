@@ -811,6 +811,9 @@ tr:last-child td { border-bottom: none; }
   .kv-row { grid-template-columns: 1fr; gap: 0.15rem; }
   .section { padding: 3rem 0; }
   .hero { padding: 3rem 0 2.5rem; }
+  .badge { white-space: normal; }
+  .demo-panel { padding: 1.1rem; }
+  .wrap { padding: 0 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
