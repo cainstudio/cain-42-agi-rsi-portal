@@ -1,0 +1,79 @@
+# Automated Link Validation Report
+
+- **Checked at:** `2027-01-02T12:42:00Z`
+- **Unique primary external URLs tested via live HTTP:** `71/71` passed (`0` failed)
+- **Complete catalog repository URLs verified against live GitHub API inventory:** `803/803` (`valid=True`)
+
+| URL | HTTP Status | Outcome |
+| --- | --- | --- |
+| `https://cainstudio.online` | `200` | OK |
+| `https://cainstudio.online/` | `200` | OK |
+| `https://github.com/cainstudio` | `200` | OK |
+| `https://github.com/cainstudio/CAIN-42-Superorganism` | `200` | OK |
+| `https://github.com/cainstudio/CAIN42-GENERATIONAL-RSI` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-aether33-memory` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-agi-rsi-claim-audit` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-agi-rsi-portal` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-e150-174-evidence` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-e150-174-evidence/tree/HEAD/bundles/e172-self-improved-process-2026-11-24` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-evol-architecture-evidence` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-evol-architecture-evidence.git` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-evol-architecture-evidence/blob/d8pre-r1/autonomous-evolution-hardening/r1/FINAL_REPORT.md` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-evolution-evidence` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-external-review-ledger` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-falsework` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-falsework-live-eval` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-frontier-research-lines` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-level-e-program` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-packing-replication` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-packing-replication.git` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-proofloop` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence.git` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/blob/main/COMPOUNDING.md` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/blob/main/IDENTITY.md` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/blob/main/SECOND_ORDER.md` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/blob/main/SUPERORGANISM_STATUS.md` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/blob/main/THIRD_ORDER.md` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/blob/main/evidence/2027-01-01-research-and-engineering.md` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/blob/main/generation-history-2026-12-28/README.md` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/issues` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/tree/main/evidence/2027-01-01-directive-004` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/tree/main/five-tests-no-compounding-2026-12-29` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/tree/main/generation-history-2026-12-28` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/tree/main/human-design-beaten-2026-12-11` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/tree/main/improver-of-improvers-planned-2026-12-31` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/tree/main/rule-search-2026-12-18` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/tree/main/second-order-audit-2026-12-29` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-public-evidence/tree/main/transfer-and-causes-2026-12-31` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-rsi-governed-memory-docket` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-study-e181-compounding-chains` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-study-e185-audit-of-e184` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-study-ksr2-keystone-supreme-rsi-evolution` | `200` | OK |
+| `https://github.com/cainstudio/cain-42-verifier-redteam` | `200` | OK |
+| `https://github.com/cainstudio/cain42-class-e-replication-release` | `200` | OK |
+| `https://github.com/cainstudio/cain42-class-e-replication-release.git` | `200` | OK |
+| `https://github.com/cainstudio/cain42-falsework` | `200` | OK |
+| `https://github.com/cainstudio/cain42-flight-recorder` | `200` | OK |
+| `https://github.com/cainstudio/cain42-governance-attack-suite` | `200` | OK |
+| `https://github.com/cainstudio/cain42-governed-memory` | `200` | OK |
+| `https://github.com/cainstudio/cain42-open-core-roadmap` | `200` | OK |
+| `https://github.com/cainstudio/cain42-proofloop` | `200` | OK |
+| `https://github.com/cainstudio/cain42-quorum-audit` | `200` | OK |
+| `https://github.com/cainstudio/cain42-rsi` | `200` | OK |
+| `https://github.com/cainstudio/cain42-rsi-claims` | `200` | OK |
+| `https://github.com/cainstudio/cain42-rsi-lineage` | `200` | OK |
+| `https://github.com/cainstudio/cain42-rsi-reproduction` | `200` | OK |
+| `https://github.com/cainstudio/cain42-synth-playground` | `200` | OK |
+| `https://github.com/cainstudio/cainstudio` | `200` | OK |
+| `https://github.com/cainstudio/clawx` | `200` | OK |
+| `https://github.com/cainstudio/clawx.git` | `200` | OK |
+| `https://github.com/cainstudio/clawx/blob/main/SECURITY.md` | `200` | OK |
+| `https://github.com/cainstudio/firme-gvo` | `200` | OK |
+| `https://github.com/cainstudio/firme-gvo/blob/gvo/002-platform-publication/SECURITY.md` | `200` | OK |
+| `https://github.com/cainstudio/firme-gvo/blob/gvo/002-platform-publication/reports/GVO-002_FINAL.md` | `200` | OK |
+| `https://github.com/cainstudio/firme-gvo/blob/gvo/002-platform-publication/reports/GVO-002_RESULTS.md` | `200` | OK |
+| `https://github.com/cainstudio/firme-gvo/blob/gvo/002-platform-publication/verification/README.md` | `200` | OK |
+| `https://github.com/cainstudio/firme-gvo/tree/gvo/002-platform-publication` | `200` | OK |
+| `https://mcpgate.online/` | `200` | OK |
+| `https://zenodo.org/records/25246277` | `200` | OK |

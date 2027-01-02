@@ -1,0 +1,62 @@
+{
+  "directive": "CAIN42-WEB-2027-001",
+  "checked_at": "2027-01-02T12:40:00Z",
+  "overall_status": "PASS",
+  "disclaimer": "Passing website synchronization checks confirms metadata and structural consistency ONLY; it does not imply scientific evidence verification or independent replication.",
+  "passed_checks": 10,
+  "total_checks": 10,
+  "checks": [
+    {
+      "check": "json_schema_validation",
+      "status": "PASS",
+      "detail": "Both research-ecosystem.json and repositories.json conform to JSON Schema 2020-12."
+    },
+    {
+      "check": "privacy_and_uniqueness",
+      "status": "PASS",
+      "detail": "Public repos=803, private_leaks=0, duplicate_names=0, duplicate_ids=0"
+    },
+    {
+      "check": "catalog_completeness",
+      "status": "PASS",
+      "detail": "repos=803, total=803, mapped=803, category_sum=803, unmapped=0"
+    },
+    {
+      "check": "internal_anchor_integrity",
+      "status": "PASS",
+      "detail": "Checked all website anchors; broken=0"
+    },
+    {
+      "check": "local_asset_and_page_links",
+      "status": "PASS",
+      "detail": "Missing local files=0"
+    },
+    {
+      "check": "bidirectional_readme_website_sync",
+      "status": "PASS",
+      "detail": "readme->site=True, site->readme=True, core_program_links=True"
+    },
+    {
+      "check": "canonical_identity_and_status_sync",
+      "status": "PASS",
+      "detail": "Exact identity preserved=True, canonical status synchronized=True"
+    },
+    {
+      "check": "overclaim_guard",
+      "status": "PASS",
+      "detail": "Forbidden un-negated overclaim hits=0"
+    },
+    {
+      "check": "negative_results_visibility",
+      "status": "PASS",
+      "detail": "Missing in portal/data=[], missing in README=[]"
+    },
+    {
+      "check": "freshness_and_url_hygiene",
+      "status": "PASS",
+      "detail": "Date synced (2027-01-02)=True, malformed URLs=0"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

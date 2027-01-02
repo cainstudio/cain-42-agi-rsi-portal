@@ -1,0 +1,366 @@
+{
+  "checked_at": "2027-01-02T12:42:00Z",
+  "unique_external_urls_tested_live": 71,
+  "live_passed": 71,
+  "live_failed": 0,
+  "catalog_repo_urls_verified_against_github_api_inventory": 803,
+  "catalog_urls_syntax_valid": true,
+  "failures": [],
+  "results": [
+    {
+      "url": "https://cainstudio.online",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://cainstudio.online/",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/CAIN-42-Superorganism",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/CAIN42-GENERATIONAL-RSI",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-aether33-memory",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-agi-rsi-claim-audit",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-agi-rsi-portal",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-e150-174-evidence",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-e150-174-evidence/tree/HEAD/bundles/e172-self-improved-process-2026-11-24",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-evol-architecture-evidence",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-evol-architecture-evidence.git",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-evol-architecture-evidence/blob/d8pre-r1/autonomous-evolution-hardening/r1/FINAL_REPORT.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-evolution-evidence",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-external-review-ledger",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-falsework",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-falsework-live-eval",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-frontier-research-lines",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-level-e-program",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-packing-replication",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-packing-replication.git",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-proofloop",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence.git",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/COMPOUNDING.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/IDENTITY.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/SECOND_ORDER.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/SUPERORGANISM_STATUS.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/THIRD_ORDER.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/evidence/2027-01-01-research-and-engineering.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/blob/main/generation-history-2026-12-28/README.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/issues",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/tree/main/evidence/2027-01-01-directive-004",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/tree/main/five-tests-no-compounding-2026-12-29",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/tree/main/generation-history-2026-12-28",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/tree/main/human-design-beaten-2026-12-11",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/tree/main/improver-of-improvers-planned-2026-12-31",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/tree/main/rule-search-2026-12-18",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/tree/main/second-order-audit-2026-12-29",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-public-evidence/tree/main/transfer-and-causes-2026-12-31",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-rsi-governed-memory-docket",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-study-e181-compounding-chains",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-study-e185-audit-of-e184",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-study-ksr2-keystone-supreme-rsi-evolution",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain-42-verifier-redteam",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-class-e-replication-release",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-class-e-replication-release.git",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-falsework",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-flight-recorder",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-governance-attack-suite",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-governed-memory",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-open-core-roadmap",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-proofloop",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-quorum-audit",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-rsi",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-rsi-claims",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-rsi-lineage",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-rsi-reproduction",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cain42-synth-playground",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/cainstudio",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/clawx",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/clawx.git",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/clawx/blob/main/SECURITY.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/firme-gvo",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/firme-gvo/blob/gvo/002-platform-publication/SECURITY.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/firme-gvo/blob/gvo/002-platform-publication/reports/GVO-002_FINAL.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/firme-gvo/blob/gvo/002-platform-publication/reports/GVO-002_RESULTS.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/firme-gvo/blob/gvo/002-platform-publication/verification/README.md",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://github.com/cainstudio/firme-gvo/tree/gvo/002-platform-publication",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://mcpgate.online/",
+      "code": 200,
+      "detail": "OK"
+    },
+    {
+      "url": "https://zenodo.org/records/25246277",
+      "code": 200,
+      "detail": "OK"
+    }
+  ]
+}
