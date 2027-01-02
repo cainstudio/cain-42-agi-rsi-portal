@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cainstudio.online/schemas/repositories.schema.json",
+  "title": "CAIN-42 Complete Public GitHub Repository Catalog",
+  "description": "Exhaustive inventory of public repositories under https://github.com/cainstudio. Private repositories are strictly excluded.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "organization", "total_public_repositories", "repositories"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "organization": { "type": "string", "const": "cainstudio" },
+    "total_public_repositories": { "type": "integer", "minimum": 1 },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "name", "canonical_url", "readme_url", "description",
+          "default_branch", "pushed_at", "visibility", "archived", "fork",
+          "license_spdx", "license_note", "language", "category", "program_slug",
+          "status", "evidence_maturity", "website_destination", "evidence_url",
+          "limitations", "homepage_eligible"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "canonical_url": { "type": "string" },
+          "readme_url": { "type": "string" },
+          "description": { "type": "string" },
+          "default_branch": { "type": "string" },
+          "pushed_at": { "type": "string" },
+          "visibility": { "type": "string", "const": "public" },
+          "archived": { "type": "boolean" },
+          "fork": { "type": "boolean" },
+          "license_spdx": { "type": "string" },
+          "license_note": { "type": "string" },
+          "language": { "type": ["string", "null"] },
+          "category": { "type": "string" },
+          "program_slug": { "type": "string" },
+          "status": { "type": "string" },
+          "evidence_maturity": { "type": "string" },
+          "website_destination": { "type": "string" },
+          "evidence_url": { "type": "string" },
+          "limitations": { "type": "string" },
+          "homepage_eligible": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

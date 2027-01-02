@@ -1,0 +1,4 @@
+# Accessibility / Performance / Security review (static review only)
+**Not performed:** no browser, Node or screenshot tooling exists on this host, so screenshots, Lighthouse, axe, screen-reader, mobile/tablet rendering and console-error checks were NOT run, and JavaScript was never executed. Treat the UI as untested in a browser.
+**Done (static):** semantic landmarks, skip link, aria tabs/labels, focus styles, reduced-motion CSS, 1×h1 (pytest); all target=_blank links carry rel=noopener noreferrer (pytest); no third-party scripts, trackers or credentials; FALSEWORK demo is client-side only; dashboard uses unauthenticated GitHub API with 15-min localStorage cache and labeled stale fallback.
+**Known gaps:** no CSP/security headers (host-level: traefik/nginx config not modified); ~1.3MB JSON loaded at start (repositories.json) — lazy split recommended; contrast not measured; Inter font not bundled (system fallback).
