@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cainstudio.online/schemas/research-ecosystem.schema.json",
+  "title": "CAIN-42 Frontier Research Ecosystem Registry",
+  "description": "Shared source-of-truth metadata registry for cainstudio.online, cain-42-agi-rsi-portal, and cainstudio/cainstudio README.md.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "directive",
+    "generated_at",
+    "latest_verified_research_date",
+    "identity",
+    "canonical_status",
+    "evidence_maturity_taxonomy",
+    "scoreboard",
+    "ecosystem_nodes",
+    "ecosystem_edges",
+    "programs",
+    "governance_pipeline",
+    "timeline",
+    "open_questions",
+    "blockers",
+    "company_entities",
+    "repository_catalog_summary",
+    "demo_fixtures"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "directive": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "latest_verified_research_date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "identity": {
+      "type": "object",
+      "required": ["name", "organization", "canonical_statement", "mission_summary", "primary_domain", "github_org", "github_profile_repo", "public_evidence_repo", "portal_repo"],
+      "properties": {
+        "name": { "type": "string" },
+        "organization": { "type": "string" },
+        "canonical_statement": { "type": "string", "const": "CAIN-42 is an AGI research and development platform by FIRME AI CORPORATION." },
+        "mission_summary": { "type": "string" },
+        "primary_domain": { "type": "string", "format": "uri" },
+        "github_org": { "type": "string", "format": "uri" },
+        "github_profile_repo": { "type": "string", "format": "uri" },
+        "public_evidence_repo": { "type": "string", "format": "uri" },
+        "portal_repo": { "type": "string", "format": "uri" }
+      }
+    },
+    "canonical_status": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "status", "tone", "note"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "status": { "type": "string" },
+          "tone": { "type": "string", "enum": ["not_established", "experimental", "open", "not_claimed", "partial"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "evidence_maturity_taxonomy": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["level", "definition"],
+        "properties": {
+          "level": { "type": "string" },
+          "definition": { "type": "string" }
+        }
+      }
+    },
+    "scoreboard": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "slot", "title", "research_id", "date", "repository_url",
+          "conditions", "sample_size", "result", "statistical_result",
+          "evidence_maturity", "outcome_tags", "limitations", "reproduction_url"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "slot": { "type": "string" },
+          "title": { "type": "string" },
+          "research_id": { "type": "string" },
+          "date": { "type": "string" },
+          "repository_url": { "type": "string" },
+          "conditions": { "type": "string" },
+          "sample_size": { "type": "string" },
+          "result": { "type": "string" },
+          "statistical_result": { "type": "string" },
+          "evidence_maturity": { "type": "string" },
+          "outcome_tags": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["positive", "negative", "inconclusive", "reproduced", "internal", "external", "experimental"] }
+          },
+          "limitations": { "type": "string" },
+          "reproduction_url": { "type": "string" }
+        }
+      }
+    },
+    "ecosystem_nodes": {
+      "type": "array",
+      "minItems": 13,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role", "status", "summary", "website_anchor", "x", "y"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "role": { "type": "string", "enum": ["research_engine", "optimization_system", "governance_infrastructure", "evidence_infrastructure", "developer_tool", "commercial_preview", "experimental_component"] },
+          "status": { "type": "string" },
+          "summary": { "type": "string" },
+          "website_anchor": { "type": "string" },
+          "github_url": { "type": ["string", "null"] },
+          "x": { "type": "number" },
+          "y": { "type": "number" }
+        }
+      }
+    },
+    "ecosystem_edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "label", "integration_state"],
+        "properties": {
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "label": { "type": "string" },
+          "integration_state": { "type": "string", "enum": ["implemented_local", "documented_fixture", "proposed_unconnected"] }
+        }
+      }
+    },
+    "programs": {
+      "type": "array",
+      "minItems": 17,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "slug", "name", "category", "status", "evidence_maturity",
+          "summary", "architecture_steps", "latest_experiment", "positive_findings",
+          "negative_findings", "known_limitations", "repositories", "docs_url", "reproduction"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "status": { "type": "string" },
+          "evidence_maturity": { "type": "string" },
+          "summary": { "type": "string" },
+          "architecture_steps": { "type": "array", "items": { "type": "string" } },
+          "latest_experiment": { "type": "string" },
+          "positive_findings": { "type": "array", "items": { "type": "string" } },
+          "negative_findings": { "type": "array", "items": { "type": "string" } },
+          "known_limitations": { "type": "array", "items": { "type": "string" } },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "url", "note"],
+              "properties": {
+                "name": { "type": "string" },
+                "url": { "type": ["string", "null"] },
+                "note": { "type": "string" }
+              }
+            }
+          },
+          "docs_url": { "type": "string" },
+          "reproduction": { "type": "string" }
+        }
+      }
+    },
+    "governance_pipeline": { "type": "array" },
+    "timeline": { "type": "array" },
+    "open_questions": { "type": "array" },
+    "blockers": { "type": "array" },
+    "company_entities": { "type": "array" },
+    "repository_catalog_summary": {
+      "type": "object",
+      "required": ["total_public_repositories", "mapped_repositories", "unresolved_repositories", "snapshot_date", "categories"],
+      "properties": {
+        "total_public_repositories": { "type": "integer", "minimum": 1 },
+        "mapped_repositories": { "type": "integer", "minimum": 1 },
+        "unresolved_repositories": { "type": "integer", "minimum": 0 },
+        "snapshot_date": { "type": "string" },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "count"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "demo_fixtures": { "type": "object" },
+    "now": { "type": "array" },
+    "directive_results": { "type": "object" }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "checked_at_utc": "2027-01-02T16:01:24Z",
+  "desktop": {
+    "http_status": 200,
+    "a11y": {
+      "imgs": [],
+      "noAlt": 0,
+      "links": 393,
+      "linksNoName": 36,
+      "btns": 70,
+      "btnsNoName": 0,
+      "inputs": 8,
+      "inputsNoLabel": 7,
+      "h1": 1,
+      "headingOrderOk": true,
+      "lang": "en",
+      "viewport": true,
+      "title": "CAIN-42 Frontier Research Portal \u2014 FIRME AI CORPORATION",
+      "resources": 7,
+      "totalBytes": 1105394,
+      "domContentLoaded": 240,
+      "load": 246,
+      "httpStatus": "complete"
+    },
+    "console_errors": [],
+    "page_errors": []
+  },
+  "mobile": {
+    "overflow": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "overflowX": false
+    },
+    "console_errors": []
+  },
+  "lab": {
+    "http_status": 200,
+    "console_errors": []
+  }
+}
