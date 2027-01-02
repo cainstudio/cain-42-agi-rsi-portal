@@ -1477,6 +1477,182 @@
       "detail": "Darla Brown's Class D frozen-engine rerun confirmed KSR-81R (which shows no second-order gain at equal compute). Zero unaffiliated Class E scientific replications exist."
     }
   ],
+  "now": [
+    {
+      "id": "now-01",
+      "title": "Real second-order RSI validation",
+      "objective": "Demonstrate, at matched compute and on fresh held-out families, that changing the improver itself produces a reliable, repeatable gain.",
+      "maturity": "EXPERIMENTAL",
+      "label": "ACTIVE RESEARCH",
+      "evidence": "E172 showed a one-step +0.067 gain but on only 1 of 3 wordings (0 on unseen wording); the 60-lineage planned test gave +0.0002 vs fixed reuse; VIVI v2 stalled at I2 and regressed on both unseen families.",
+      "blocker": "No reliable improver-improvement signal has been produced at equal compute; the core RSI-X engine is private, limiting external re-runs.",
+      "next_experiment": "Preregistered matched-compute improver-of-improver test on fresh, independently held-out task families with an independent verifier.",
+      "acceptance_criteria": "Sustained (two or more steps) second-order gain on unseen families at equal compute, independently confirmed."
+    },
+    {
+      "id": "now-02",
+      "title": "Five-generation recursive generalization and transfer",
+      "objective": "Establish whether five governed generations produce compounding, transferable improvement beyond first-order library inheritance.",
+      "maturity": "NOT ESTABLISHED",
+      "label": "EXPERIMENTAL",
+      "evidence": "Directive 007 toy-harness: five generations ran but last-minus-first G was -0.022590; compounding NOT ESTABLISHED. Five-generations-2026-12-30 showed inheritance of parts, not improvement of the improver.",
+      "blocker": "Prior five-generation runs either plateaued after generation 1 or regressed; no chain yet improves the improver across all generations.",
+      "next_experiment": "Five-generation governed run with preregistered gates, equal-compute controls, and a fresh holdout family per generation.",
+      "acceptance_criteria": "Every generation strictly improves on its parent at equal compute on unseen tasks, with signed receipts and an independent recount."
+    },
+    {
+      "id": "now-03",
+      "title": "Improvement-process optimization",
+      "objective": "Measure whether search over the improvement process itself beats fixed improvers without hidden compute advantages.",
+      "maturity": "NOT ESTABLISHED IN GENERAL",
+      "label": "ACTIVE RESEARCH",
+      "evidence": "KSR-81R (corrected) +0.043 [0.021, 0.066], below the 0.05 bar; 60-lineage +0.0002; VIVI v2 negative; E170 and B7 found nothing better.",
+      "blocker": "Positive one-step results (E172) do not persist when matched to equal compute or fresh families.",
+      "next_experiment": "Matched-budget ablation separating process change from library reuse, with a fixed-improver control.",
+      "acceptance_criteria": "Improved process beats fixed improver at equal compute with a 95% CI excluding zero on unseen families."
+    },
+    {
+      "id": "now-04",
+      "title": "Robustness across independent task families",
+      "objective": "Quantify generalization and negative transfer across genuinely different, independently generated task families.",
+      "maturity": "NEGATIVE ON UNLIKE DOMAINS",
+      "label": "EXPERIMENTAL",
+      "evidence": "carried-library-2026-12-30 caused -30/100 harm on unrelated worlds; D230 selective filtering still saw 29.2% negative transfer across 12 domains; VIVI v2 regressed on both unseen families.",
+      "blocker": "Gains are confined to closely related synthetic generators; unlike-domain transfer remains unreliable.",
+      "next_experiment": "Cross-family transfer study with matched controls and a preregistered negative-transfer bound.",
+      "acceptance_criteria": "Positive transfer on unlike families with negative transfer below a preregistered threshold, independently confirmed."
+    },
+    {
+      "id": "now-05",
+      "title": "Matched-compute comparisons",
+      "objective": "Ensure every claimed gain is measured against rivals given equal or greater compute, so improvements are not artifacts of extra budget.",
+      "maturity": "LOCALLY VALIDATED",
+      "label": "ACTIVE RESEARCH",
+      "evidence": "compounding-45-worlds: +3.2/100 advantage dropped to 0.0 [-2.5, +2.5] when the rival received 35% more compute; GVO-002 used matched 32 objective calls/run.",
+      "blocker": "Several historical positive results lose their edge once rivals are given matching or greater compute.",
+      "next_experiment": "Systematic equal-compute and +35% compute-ablation re-runs of the strongest positive results.",
+      "acceptance_criteria": "A claimed gain survives equal-compute and extra-compute rival ablations with a 95% CI excluding zero."
+    },
+    {
+      "id": "now-06",
+      "title": "Knowledge reuse and causal contribution testing",
+      "objective": "Separate the causal contribution of stored knowledge/reuse from the improver itself using controlled ablations.",
+      "maturity": "LOCALLY VALIDATED",
+      "label": "EXPERIMENTAL",
+      "evidence": "Stored knowledge beat zero-knowledge in 60/60 lineages (+0.0435), with generation 1 alone +0.0423; the improver itself added +0.0002. Vertical-slice B4 tied B2 (65.60), so knowledge benefit was NOT demonstrated there.",
+      "blocker": "Most measured gain is first-order library reuse; isolating the improver's own causal contribution remains unresolved.",
+      "next_experiment": "Causal ablation design isolating knowledge reuse from improver change on fresh holdouts.",
+      "acceptance_criteria": "Improver change alone yields a measurable, preregistered gain independent of library reuse."
+    },
+    {
+      "id": "now-07",
+      "title": "Governed autonomous execution",
+      "objective": "Enforce NO AUTHORIZATION → NO EXECUTION across independent hosts with external checkpoint custody and out-of-band control.",
+      "maturity": "LEVEL 3 FIXTURE ONLY",
+      "label": "BLOCKED",
+      "evidence": "Directive 004/005 reached Level 3 witness-observed completion under one shared administrator; Level 4 was refused.",
+      "blocker": "D6 trusted-host isolation, D7-R1 rights audit, independent witness/evaluator, and compromised-executor mitigations remain open.",
+      "next_experiment": "Cross-host governed execution with an independently administered witness and external checkpoint.",
+      "acceptance_criteria": "Independent administrative trust and out-of-band enforcement demonstrated, with a hostile-executor red-team."
+    },
+    {
+      "id": "now-08",
+      "title": "Independent reproducibility",
+      "objective": "Obtain unaffiliated Class E scientific replications on fresh holdouts (beyond the single Class D engine rerun).",
+      "maturity": "0 COMPLETED",
+      "label": "AWAITING REPLICATION",
+      "evidence": "Class E: 0 completed. Class D: 1 (Darla Brown, KSR-81R, self-declared independence, raw output not public); Amanda's 165-check review was paid.",
+      "blocker": "Private core engines and lack of a fully self-contained replication kit limit what outsiders can rerun.",
+      "next_experiment": "Publish a frozen, self-contained replication kit and recruit an unaffiliated re-implementation.",
+      "acceptance_criteria": "An unaffiliated researcher independently re-implements and confirms a result on fresh holdouts."
+    },
+    {
+      "id": "now-09",
+      "title": "Verification and evidence integrity",
+      "objective": "Prove that published numbers follow from published records, and that evidence survives tamper and drift checks.",
+      "maturity": "CI_VERIFIED (PUBLIC SCOPE)",
+      "label": "LOCALLY VALIDATED",
+      "evidence": "Scan 24 PASS 7/7 on 15 locked repos (386/386 tests, 79 packs); 21/21 tamper attacks on generation checks detected.",
+      "blocker": "Hash/digest integrity proves byte identity, not truthfulness; full independent external certification remains NOT CLAIMED.",
+      "next_experiment": "Extend verifier red-teaming and publish raw artifacts for the Jan-2 reports that currently lack public evidence.",
+      "acceptance_criteria": "Raw artifacts for every material numeric claim are public and reproducible by an independent verifier."
+    },
+    {
+      "id": "now-10",
+      "title": "Integration of CAIN-EVO, VIVI, GVO and RSI-X",
+      "objective": "Wire the research components into a governed, verifiable loop rather than disconnected experiments.",
+      "maturity": "PROPOSED / PARTIAL",
+      "label": "PLANNED",
+      "evidence": "RSI-X↔MCPGate and CAIN-EVO↔FALSEWORK links are marked proposed_unconnected; components are not jointly integrated into a production autonomous loop.",
+      "blocker": "Each engine has its own execution/verification maturity; the end-to-end proposal→permit→execute→verify→preserve path is not yet operational.",
+      "next_experiment": "A single end-to-end governed fixture exercising all four engines under one signed evidence chain.",
+      "acceptance_criteria": "The full loop runs with independent verification and ClawX preservation, with no unauthorized execution."
+    }
+  ],
+  "directive_results": {
+    "note": "Directive 007–014 and the B0–B4 vertical-slice / GVO / VIVI version records are published below as DOCUMENTED (from the directive record). For items whose raw public artifact has not yet been located, that limitation is stated explicitly rather than citing a non-existent source. These synthetic/toy findings do NOT establish sustained second-order RSI, five-generation compounding intelligence, or a performance breakthrough.",
+    "directives": [
+      { "id": "D007", "title": "Five-generation toy-harness experiment", "status": "COMPLETED WITH LIMITATIONS (EXPERIMENTAL / TOY)", "notes": "Deterministic synthetic harness; numerical findings below; compounding NOT ESTABLISHED." },
+      { "id": "D008", "title": "Second-order breakthrough validation", "status": "NOT ESTABLISHED (NO BREAKTHROUGH)", "notes": "Available evidence did not establish the claimed breakthrough; independent numerical recompute passed arithmetic only, not scientific compounding." },
+      { "id": "D009", "title": "Real second-order RSI research", "status": "PLANNED / PREREGISTERED ONLY", "notes": "Prerequisites identified; a confirmatory experiment was NOT run." },
+      { "id": "D011", "title": "Competitive reconnaissance", "status": "COMPLETED WITH LIMITATIONS (RECON ONLY)", "notes": "Reconnaissance and baseline verification, NOT a completed competitive experiment." },
+      { "id": "D012", "title": "Directive 012", "status": "PRIVATE-REPO SYNC", "notes": "README synchronization in a private research context; NOT proof that a public main README was updated." },
+      { "id": "D013", "title": "Vertical-slice B0–B4 re-audit", "status": "COMPLETED WITH LIMITATIONS (EXPLORATORY)", "notes": "B4 did not beat B2 (tie); see table below." },
+      { "id": "D014", "title": "Public README publication action", "status": "OPEN / UNMERGED", "notes": "PR #24 (readme-d014-public-recovery-2027-01-02, commit 0052dd1) is OPEN and NOT merged; a separate later PR (#25) was merged. This website does not state that PR #24 merged." }
+    ],
+    "toy_harness_d007": {
+      "evidence_maturity": "DOCUMENTED",
+      "date": "2027-01-02",
+      "conclusion": "These synthetic toy-harness figures do NOT establish sustained second-order RSI or five-generation compounding intelligence.",
+      "means": [
+        { "label": "G", "mean": 0.883616 },
+        { "label": "B", "mean": 0.762750 },
+        { "label": "E", "mean": 0.888295 },
+        { "label": "H", "mean": 0.485447 }
+      ],
+      "g_trajectory": [0.951896, 0.791943, 0.808264, 0.936671, 0.929306],
+      "last_minus_first_G": -0.022590,
+      "note": "Raw public artifact not yet located; figures reproduced from the directive record and labeled DOCUMENTED (not locally or independently reproduced)."
+    },
+    "vertical_slice_b0_b4": {
+      "evidence_maturity": "DOCUMENTED",
+      "date": "2027-01-02",
+      "note": "Synthetic JSSP / assignment makespan smoke and exploratory results. B4 tied B2 and did NOT beat it in the five-seed exploratory study; knowledge benefit was NOT demonstrated; causal recursive improvement was NOT tested or established.",
+      "variants": [
+        { "variant": "B0 · round-robin", "result": "79.20" },
+        { "variant": "B1 · hill climb", "result": "65.60" },
+        { "variant": "B2 · fixed + knowledge reuse", "result": "65.60" },
+        { "variant": "B3 · random", "result": "67.93" },
+        { "variant": "B4 · CAIN adaptive", "result": "65.60" }
+      ]
+    },
+    "gvo_lineage": {
+      "evidence_maturity": "DOCUMENTED",
+      "note": "GVO-001 through GVO-004 lineage. GVO-002 has a public preview with 720 runs / 23,040 matched calls (CAIN arm NOT RUN). GVO-004's raw local evidence package and tests were not found in any public artifact.",
+      "entries": [
+        { "version": "GVO-001", "status": "PRIOR LINEAGE (DOCUMENTED)", "note": "Earlier governed-optimization work; superseded by GVO-002 preview." },
+        { "version": "GVO-002", "status": "PUBLIC PREVIEW (LOCALLY REPRODUCED)", "note": "Archive regret 0.103 vs Frozen 0.327 (+0.224); CAIN arm NOT RUN; no OSS license." },
+        { "version": "GVO-003", "status": "DOCUMENTED (LOCAL)", "note": "Interim lineage record; raw public artifact not independently located." },
+        { "version": "GVO-004", "status": "LOCAL ONLY / AWAITING PUBLIC ARTIFACT", "note": "Local evidence package, validation, and tests are reported but NOT found in public; local success is NOT independent replication or certification." }
+      ]
+    },
+    "vivi_versions": {
+      "evidence_maturity": "DOCUMENTED",
+      "note": "VIVI version history. Only v2 has a public negative finding summary; v3–v5 were not found in any public artifact and are recorded as DOCUMENTED (from the directive) with no raw public source.",
+      "entries": [
+        { "version": "VIVI v2", "status": "NEGATIVE (UNSEEN FAMILIES)", "note": "I0→I1, stalled at I2, regressed vs baselines on both unseen families; 7 arms, 14 adversarial vectors, Ed25519-signed." },
+        { "version": "VIVI v3", "status": "DOCUMENTED ONLY (NO PUBLIC ARTIFACT)", "note": "Referenced in the directive; no public raw evidence located." },
+        { "version": "VIVI v4", "status": "DOCUMENTED ONLY (NO PUBLIC ARTIFACT)", "note": "Referenced in the directive; no public raw evidence located." },
+        { "version": "VIVI v5", "status": "DOCUMENTED ONLY (NO PUBLIC ARTIFACT)", "note": "Referenced in the directive; no public raw evidence located." }
+      ]
+    },
+    "scan24": {
+      "result": "PASS 7/7",
+      "scope": "Narrowed public-evidence scope only",
+      "caveats": "Owner-commissioned external AI audit (Jan 1, 2027). NOT a security certification, NOT a release certification, NOT an independent scientific replication. Private engines were not tested.",
+      "url": "https://github.com/cainstudio/cain-42-public-evidence"
+    }
+  },
   "blockers": [
     {
       "id": "D6",

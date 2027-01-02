@@ -201,6 +201,8 @@
         }
       }
     },
-    "demo_fixtures": { "type": "object" }
+    "demo_fixtures": { "type": "object" },
+    "now": { "type": "array" },
+    "directive_results": { "type": "object" }
   }
 }

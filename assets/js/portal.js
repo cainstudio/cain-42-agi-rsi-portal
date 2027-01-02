@@ -637,6 +637,141 @@
     }
   }
 
+  /* ========================= SECTION 01b: WHAT CAIN-42 IS WORKING ON NOW ========================= */
+  function labelClass(label) {
+    const l = String(label || "").toLowerCase();
+    if (l.includes("blocked")) return "badge-neg";
+    if (l.includes("planned")) return "badge-warn";
+    if (l.includes("awaiting")) return "badge-warn";
+    if (l.includes("experimental")) return "badge-info";
+    if (l.includes("validated")) return "badge-ok";
+    if (l.includes("active")) return "badge-cyan";
+    return "badge";
+  }
+
+  function renderNow(eco) {
+    const grid = document.getElementById("now-grid");
+    if (!grid || !eco.now) return;
+    grid.innerHTML = eco.now
+      .map(
+        (p) => `
+      <article class="card">
+        <div class="card-meta">
+          <span class="mono">${esc(p.id)}</span>
+          <span class="badge ${labelClass(p.label)}">${esc(p.label)}</span>
+        </div>
+        <h3>${esc(p.title)}</h3>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">Objective</span><span class="kv-v">${esc(p.objective)}</span></div>
+          <div class="kv-row"><span class="kv-k">Current maturity</span><span class="kv-v mono">${esc(p.maturity)}</span></div>
+          <div class="kv-row"><span class="kv-k">Latest evidence</span><span class="kv-v" style="color:var(--text-1);">${esc(p.evidence)}</span></div>
+          <div class="kv-row"><span class="kv-k">Remaining blocker</span><span class="kv-v" style="color:var(--warn);">${esc(p.blocker)}</span></div>
+          <div class="kv-row"><span class="kv-k">Next experiment</span><span class="kv-v">${esc(p.next_experiment)}</span></div>
+          <div class="kv-row"><span class="kv-k">Acceptance criteria</span><span class="kv-v" style="color:var(--text-2);">${esc(p.acceptance_criteria)}</span></div>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  /* ========================= SECTION 02b: CURRENT RESEARCH AND EXPERIMENTAL RESULTS ========================= */
+  function renderDirectiveResults(eco) {
+    const root = document.getElementById("directive-results");
+    if (!root || !eco.directive_results) return;
+    const d = eco.directive_results;
+
+    const directivesRows = d.directives
+      .map(
+        (x) => `
+      <tr>
+        <td class="mono">${esc(x.id)}</td>
+        <td>${esc(x.title)}</td>
+        <td><span class="badge ${x.status.includes("NOT ESTABLISHED") || x.status.includes("OPEN") ? "badge-neg" : x.status.includes("PLANNED") ? "badge-warn" : "badge-cyan"}">${esc(x.status)}</span></td>
+        <td style="color:var(--text-2);">${esc(x.notes)}</td>
+      </tr>`
+      )
+      .join("");
+
+    const toy = d.toy_harness_d007;
+    const meansRows = toy.means
+      .map((m) => `<tr><td class="mono">${esc(m.label)}</td><td class="mono">${esc(String(m.mean))}</td></tr>`)
+      .join("");
+
+    const b0b4 = d.vertical_slice_b0_b4;
+    const bRows = b0b4.variants
+      .map((v) => `<tr><td>${esc(v.variant)}</td><td class="mono">${esc(v.result)}</td></tr>`)
+      .join("");
+
+    const gvoRows = d.gvo_lineage.entries
+      .map((e) => `<tr><td class="mono">${esc(e.version)}</td><td><span class="badge ${e.status.includes("AWAITING") ? "badge-warn" : e.status.includes("LOCAL") ? "badge-warn" : "badge-cyan"}">${esc(e.status)}</span></td><td style="color:var(--text-2);">${esc(e.note)}</td></tr>`)
+      .join("");
+
+    const viviRows = d.vivi_versions.entries
+      .map((e) => `<tr><td class="mono">${esc(e.version)}</td><td><span class="badge ${e.status.includes("NEGATIVE") ? "badge-neg" : e.status.includes("NO PUBLIC") ? "badge-warn" : "badge-cyan"}">${esc(e.status)}</span></td><td style="color:var(--text-2);">${esc(e.note)}</td></tr>`)
+      .join("");
+
+    root.innerHTML = `
+      <div class="callout" role="note">${esc(d.note)}</div>
+
+      <h3 style="margin:1.5rem 0 0.5rem;">Directive 007–014 Status</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Directive</th><th>Topic</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>${directivesRows}</tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.5rem;">
+        <article class="card card-warn">
+          <div class="card-meta"><span>Directive 007 · Five-Generation Toy Harness</span><span class="badge badge-violet">${esc(toy.evidence_maturity)}</span></div>
+          <h3>Means &amp; Trajectory</h3>
+          <div class="table-wrap" style="margin-top:0.5rem;">
+            <table>
+              <thead><tr><th>Metric</th><th>Mean</th></tr></thead>
+              <tbody>${meansRows}</tbody>
+            </table>
+          </div>
+          <p class="mono" style="font-size:0.82rem; margin:0.6rem 0;">G trajectory: ${esc(toy.g_trajectory.map((x) => x.toFixed ? x.toFixed(6) : x).join(", "))}</p>
+          <p class="mono" style="font-size:0.82rem; margin:0 0 0.6rem;">Last-generation minus first-generation G: ${esc(String(toy.last_minus_first_G))}</p>
+          <p style="margin:0; font-size:0.86rem; color:var(--neg);"><strong>${esc(toy.conclusion)}</strong></p>
+          <p style="margin:0.4rem 0 0; font-size:0.8rem; color:var(--text-2);">${esc(toy.note)}</p>
+        </article>
+
+        <article class="card card-warn">
+          <div class="card-meta"><span>CAIN Vertical Slice B0–B4</span><span class="badge badge-violet">${esc(b0b4.evidence_maturity)}</span></div>
+          <h3>Synthetic JSSP / Assignment Makespan</h3>
+          <div class="table-wrap" style="margin-top:0.5rem;">
+            <table>
+              <thead><tr><th>Variant</th><th>Measured result</th></tr></thead>
+              <tbody>${bRows}</tbody>
+            </table>
+          </div>
+          <p style="margin:0.6rem 0 0; font-size:0.84rem; color:var(--text-1);">${esc(b0b4.note)}</p>
+        </article>
+      </div>
+
+      <h3 style="margin:1.5rem 0 0.5rem;">GVO Lineage (GVO-001 → GVO-004)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Version</th><th>Status</th><th>Note</th></tr></thead>
+          <tbody>${gvoRows}</tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:1.5rem 0 0.5rem;">VIVI Version History</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Version</th><th>Status</th><th>Note</th></tr></thead>
+          <tbody>${viviRows}</tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-warn" style="margin-top:1.25rem;">
+        <strong>Scan 24 (external audit):</strong> ${esc(d.scan24.result)} on a ${esc(d.scan24.scope)}. ${esc(d.scan24.caveats)} <a href="${esc(d.scan24.url)}" target="_blank" rel="noopener noreferrer">Public evidence record ↗</a>
+      </div>
+    `;
+  }
+
   /* ========================= BOOTSTRAP ========================= */
   document.addEventListener("DOMContentLoaded", async () => {
     const toggle = document.getElementById("nav-toggle");
@@ -662,6 +797,8 @@
       const eco = await ecoRes.json();
       const repoData = await repoRes.json();
 
+      renderNow(eco);
+      renderDirectiveResults(eco);
       renderScoreboard(eco);
       renderEcosystemMap(eco);
       renderPrograms(eco);

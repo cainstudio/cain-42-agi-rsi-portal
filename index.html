@@ -64,7 +64,9 @@
       <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
 
       <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a href="#now">Now</a>
         <a href="#scoreboard">Evidence</a>
+        <a href="#results">Results</a>
         <a href="#ecosystem">Ecosystem</a>
         <a href="#programs">Programs</a>
         <a href="#directory">Directory (803)</a>
@@ -136,6 +138,18 @@
       </div>
     </section>
 
+    <!-- SECTION 01b: WHAT CAIN-42 IS WORKING ON NOW -->
+    <section class="section" id="now" aria-labelledby="now-title">
+      <div class="wrap">
+        <p class="section-eyebrow">Current Focus · Measurable Research Priorities</p>
+        <h2 class="section-title" id="now-title">What CAIN-42 Is Working On Now</h2>
+        <p class="section-lead">
+          The active research program, each priority with its objective, current maturity, latest evidence, remaining blocker, next measurable experiment, and acceptance criteria. <strong>Labels are honest and are never invented progress.</strong> A priority marked <span class="badge badge-warn">PLANNED</span> or <span class="badge badge-neg">BLOCKED</span> has not started or cannot yet proceed.
+        </p>
+        <div class="grid-2" id="now-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
     <!-- SECTION 02: BEST VERIFIED EVIDENCE -->
     <section class="section" id="scoreboard" aria-labelledby="scoreboard-title">
       <div class="wrap">
@@ -175,6 +189,18 @@
             </table>
           </div>
         </details>
+      </div>
+    </section>
+
+    <!-- SECTION 02b: CURRENT RESEARCH AND EXPERIMENTAL RESULTS -->
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <p class="section-eyebrow">Directives 007–014 · Vertical Slice B0–B4 · GVO · VIVI · Scan 24</p>
+        <h2 class="section-title" id="results-title">Current Research and Experimental Results</h2>
+        <p class="section-lead">
+          Directive-level results and lineage records, updated to the latest available evidence. Findings without a located public artifact are labeled <strong>DOCUMENTED</strong> and the limitation is stated — never a fabricated citation. Synthetic and toy results do not establish compounding intelligence or a performance breakthrough.
+        </p>
+        <div id="directive-results" aria-live="polite"></div>
       </div>
     </section>
 
